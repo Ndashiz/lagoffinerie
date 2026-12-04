@@ -343,6 +343,7 @@
   footer .logo{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:700;}
   footer .logo .mark{width:26px;height:24px;}
   footer p{font-size:12.5px;color:var(--ink-2);}
+  footer .fid{width:100%;}
   footer .flinks{display:flex;gap:18px;flex-wrap:wrap;}
   footer .flinks a{font-family:var(--disp);font-weight:600;font-size:13px;color:var(--ink-2);text-decoration:none;border-bottom:2px solid transparent;}
   footer .flinks a:hover{color:var(--ink);border-color:var(--blue);}
@@ -508,6 +509,7 @@
     </span>
     <nav class="flinks"><a href="mentions-legales.html" data-i18n="foot_legal">Legal notice</a><a href="cgu.html" data-i18n="foot_cgu">Terms of use</a><a href="donnees-personnelles.html" data-i18n="foot_privacy">Data protection</a><a href="cookies.html" data-i18n="foot_cookies">Cookies</a><a href="mailto:info@lagoffinerie.be">info@lagoffinerie.be</a></nav>
     <p data-i18n="foot">© 2026 La Goffinerie · Belgium-based.</p>
+    <p class="fid" data-i18n="foot_id">Company no. 1043.733.460 · VAT-exempt business · IBAN BE73 6500 7648 7860</p>
   </div>
 </footer>
 
@@ -589,7 +591,8 @@ const FR = {
   foot_cgu:"CGU",
   foot_privacy:"Protection des données",
   foot_cookies:"Cookies",
-  foot:"© 2026 La Goffinerie · Basée en Belgique."
+  foot:"© 2026 La Goffinerie · Basée en Belgique.",
+  foot_id:"N° d'entreprise 1043.733.460 · Entreprise exonérée de TVA · IBAN BE73 6500 7648 7860"
 };
 /* Prices come from config.js through estimator.js: every element carrying data-price gets its amount in the page's language. */
 function applyPrices(){ if(window.LGEstimator) window.LGEstimator.fill(); }

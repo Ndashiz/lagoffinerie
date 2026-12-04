@@ -34,7 +34,7 @@ generated from the English pages (see « French pages » below).
   a full-screen maintenance screen (fresh answers only, re-checked every 60 s, fail-open) and an announcement
   banner above the top bar (three tones, optional link, period, × for the visit). Keys `lg_site_cfg` and
   `lg_banner` are listed on `cookies.html`. `404.html` is the GitHub Pages not-found page, in the site's style.
-- **Config**: `config.js` holds **every price** of the site (euros excl. VAT, `[TBC]` marks the defaults
+- **Config**: `config.js` holds **every price** of the site (euros, no VAT added: the business is VAT-exempt, `[TBC]` marks the defaults
   still to confirm): `packages` (the three packages shown on the home page: Essentiel and Pro, a build
   price and an indicative monthly fee each; Sur mesure on quote), `addons` (SEO basics, visual identity,
   professional e-mail), `rates` (hourly rate, 5-hour pack, domain name) and

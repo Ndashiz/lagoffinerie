@@ -1,5 +1,5 @@
 /* La Goffinerie — site configuration, read by estimator.js (and nav.js, index.html for BOOKING_URL).
-   Every price on the site lives here, in euros excluding VAT; nothing in the HTML repeats a number:
+   Every price on the site lives here, in euros, with no VAT added (the business is VAT-exempt); nothing in the HTML repeats a number:
    the pages show them through data-price="key" (see PRICE in estimator.js), and
    tools/prerender-prices.mjs writes them into the HTML source.
    [TBC] marks the defaults Simon still has to confirm before going live.
