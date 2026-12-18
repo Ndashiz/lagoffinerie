@@ -188,6 +188,7 @@
 .similar{display:inline-block;margin-top:24px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px}
 #virtualcoffee .badge{border:1px dashed currentColor}
 </style>
+<link rel="stylesheet" href="/enhance.css">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
@@ -236,6 +237,9 @@
       <button type="button" aria-pressed="true" data-filter="all" data-i18n="allCases">Tous</button>
       <button type="button" aria-pressed="false" data-filter="client" data-i18n="clientCases">Clients</button>
       <button type="button" aria-pressed="false" data-filter="personal" data-i18n="personalCases">Projet personnel</button>
+      <button type="button" aria-pressed="false" data-filter="web" data-i18n="webFilter">Sites web</button>
+      <button type="button" aria-pressed="false" data-filter="app" data-i18n="appFilter">Applications</button>
+      <button type="button" aria-pressed="false" data-filter="auto" data-i18n="autoFilter">Automatisation</button>
     </div>
     <nav class="pidx" aria-label="Projets">
       <a href="#bravoreno"><i></i>Bravo Reno</a>
@@ -272,7 +276,7 @@
             <li><b data-i18n="b_f4h">La gestion des demandes de contact</b><span data-i18n="b_f4p">Lorsqu'un visiteur utilise le formulaire de contact, le client reçoit automatiquement un e-mail et un lead est créé automatiquement, ce qui facilite le suivi des prospects.</span></li>
             <li><b data-i18n="b_f5h">Google Analytics</b><span data-i18n="b_f5p">Le site est équipé d'outils d'analyse permettant de suivre les interactions des visiteurs, leur comportement et les performances des différentes pages.</span></li>
           </ol>
-          <a class="similar" href="./?project=Bravo%20Reno#contact" data-i18n="similar">Je veux un projet similaire →</a>
+          <a class="similar" href="/read/fr/bravoreno.html" data-i18n="seePage">Voir le projet →</a> · <a class="similar" href="https://www.bravoreno.be/" data-i18n="seeLive">Visiter le site ↗</a> · <a class="similar" href="./?project=Bravo%20Reno#contact" data-i18n="similar">Je veux un projet similaire →</a>
         </div>
       </article>
     </section>
@@ -298,7 +302,7 @@
             <li><b data-i18n="l_f3h">Automatiser les invitations aux assemblées générales</b><span data-i18n="l_f3p">Envoi automatique des convocations aux assemblées générales (AG), afin de simplifier leur organisation et d'éviter les oublis.</span></li>
             <li><b data-i18n="l_f4h">Centraliser les décisions et conclusions des AG</b><span data-i18n="l_f4p">Enregistrement des conclusions et décisions prises lors des assemblées générales, avec intégration d'un outil de signature électronique permettant de faire signer les documents directement en ligne.</span></li>
           </ol>
-          <a class="similar" href="./?project=LazySyndic#contact" data-i18n="similar">Je veux un projet similaire →</a>
+          <a class="similar" href="/read/fr/lazysyndic.html" data-i18n="seePage">Voir le projet →</a> · <a class="similar" href="./?project=LazySyndic#contact" data-i18n="similar">Je veux un projet similaire →</a>
         </div>
       </article>
     </section>
@@ -327,7 +331,7 @@
             <li><b data-i18n="hy_f2h">Automatiser le suivi de l'historique</b><span data-i18n="hy_f2p">Les opérations d'achat et de vente sont automatiquement récupérées afin de maintenir un historique complet et à jour du portefeuille.</span></li>
             <li><b data-i18n="hy_f3h">Intégrer l'actualité financière</b><span data-i18n="hy_f3p">Une intégration avec Yahoo permet de récupérer les actualités pertinentes liées aux actifs détenus dans le portefeuille et de les inclure dans le rapport quotidien.</span></li>
           </ol>
-          <a class="similar" href="./?project=Henry#contact" data-i18n="similar">Je veux un projet similaire →</a>
+          <a class="similar" href="/read/fr/henry.html" data-i18n="seePage">Voir le projet →</a> · <a class="similar" href="./?project=Henry#contact" data-i18n="similar">Je veux un projet similaire →</a>
         </div>
       </article>
     </section>
@@ -355,7 +359,7 @@
             <div class="stat"><div class="v" data-i18n="s_s3v">Historique</div><div class="k" data-i18n="s_s3k">Les scores des estimations précédentes</div></div>
             <div class="stat"><div class="v" data-i18n="s_s4v">Équipe</div><div class="k" data-i18n="s_s4k">Chacun consulte les estimations des autres</div></div>
           </div>
-          <a class="similar" href="./?project=Scrum%20Poker#contact" data-i18n="similar">Je veux un projet similaire →</a>
+          <a class="similar" href="/read/fr/scrumpoker.html" data-i18n="seePage">Voir le projet →</a> · <a class="similar" href="./?project=Scrum%20Poker#contact" data-i18n="similar">Je veux un projet similaire →</a>
         </div>
       </article>
     </section>
@@ -382,7 +386,7 @@
             <div class="stat"><div class="v" data-i18n="v_s3v">1 geste</div><div class="k" data-i18n="v_s3k">PDF et LinkedIn, toujours à portée</div></div>
             <div class="stat"><div class="v" data-i18n="v_s4v">Téléphone</div><div class="k" data-i18n="v_s4k">Touchez le sol pour marcher, un seul doigt</div></div>
           </div>
-          <a class="similar" href="./?project=Virtual%20Coffee#contact" data-i18n="similar">Je veux un projet similaire →</a>
+          <a class="similar" href="/read/fr/virtualcoffee.html" data-i18n="seePage">Voir le projet →</a> · <a class="similar" href="./?project=Virtual%20Coffee#contact" data-i18n="similar">Je veux un projet similaire →</a>
         </div>
       </article>
     </section>
@@ -416,6 +420,7 @@
 
 <script>
 const FR = {
+  seePage:"Voir le projet →",seeLive:"Visiter le site ↗", webFilter:"Sites web", appFilter:"Applications",autoFilter:"Automatisation",
   similar:'Je veux un projet similaire →', allCases:'Tous',clientCases:'Clients',personalCases:'Projet personnel',
   title:"Réalisations : sites web et applications — La Goffinerie",
   desc:"Du vrai travail pour de vraies entreprises : quatre études de cas clients (Bravo Reno, LazySyndic, Henry, Scrum Poker) et Virtual Coffee, un CV interactif en 3D.",
@@ -536,7 +541,9 @@ addEventListener('scroll',()=>{ document.documentElement.classList.toggle('scrol
     links.forEach(a=>{
       const section=document.getElementById(a.hash.slice(1));
       const kind=section.id==='virtualcoffee'?'personal':'client';
-      section.hidden=a.hidden=value!=='all' && kind!==value;
+      const tags=[kind,section.id==='bravoreno'?'web':'app'];
+      if(['bravoreno','lazysyndic','henry'].includes(section.id))tags.push('auto');
+      section.hidden=a.hidden=value!=='all' && !tags.includes(value);
     });
   }
   filters.hidden=false;

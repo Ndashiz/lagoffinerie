@@ -188,6 +188,7 @@
 .similar{display:inline-block;margin-top:24px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px}
 #virtualcoffee .badge{border:1px dashed currentColor}
 </style>
+<link rel="stylesheet" href="/enhance.css">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -236,6 +237,9 @@
       <button type="button" aria-pressed="true" data-filter="all" data-i18n="allCases">All</button>
       <button type="button" aria-pressed="false" data-filter="client" data-i18n="clientCases">Clients</button>
       <button type="button" aria-pressed="false" data-filter="personal" data-i18n="personalCases">Personal project</button>
+      <button type="button" aria-pressed="false" data-filter="web" data-i18n="webFilter">Websites</button>
+      <button type="button" aria-pressed="false" data-filter="app" data-i18n="appFilter">Apps</button>
+      <button type="button" aria-pressed="false" data-filter="auto" data-i18n="autoFilter">Automation</button>
     </div>
     <nav class="pidx" aria-label="Projects">
       <a href="#bravoreno"><i></i>Bravo Reno</a>
@@ -272,7 +276,7 @@
             <li><b data-i18n="b_f4h">Contact requests handled automatically</b><span data-i18n="b_f4p">When a visitor uses the contact form, the client automatically receives an e-mail and a lead is created automatically, which makes following up prospects easy.</span></li>
             <li><b data-i18n="b_f5h">Google Analytics</b><span data-i18n="b_f5p">The site is equipped with analysis tools to follow visitors' interactions, their behaviour and the performance of each page.</span></li>
           </ol>
-          <a class="similar" href="./?project=Bravo%20Reno#contact" data-i18n="similar">I want a similar project →</a>
+          <a class="similar" href="/read/en/bravoreno.html" data-i18n="seePage">View project →</a> · <a class="similar" href="https://www.bravoreno.be/" data-i18n="seeLive">Visit the site ↗</a> · <a class="similar" href="./?project=Bravo%20Reno#contact" data-i18n="similar">I want a similar project →</a>
         </div>
       </article>
     </section>
@@ -298,7 +302,7 @@
             <li><b data-i18n="l_f3h">Automate the invitations to general meetings</b><span data-i18n="l_f3p">The convocations to the general meetings are sent automatically, which simplifies their organisation and avoids oversights.</span></li>
             <li><b data-i18n="l_f4h">Centralise the decisions and conclusions of the meetings</b><span data-i18n="l_f4p">The conclusions and decisions taken at the general meetings are recorded, with a built-in e-signature tool so the documents are signed directly online.</span></li>
           </ol>
-          <a class="similar" href="./?project=LazySyndic#contact" data-i18n="similar">I want a similar project →</a>
+          <a class="similar" href="/read/en/lazysyndic.html" data-i18n="seePage">View project →</a> · <a class="similar" href="./?project=LazySyndic#contact" data-i18n="similar">I want a similar project →</a>
         </div>
       </article>
     </section>
@@ -327,7 +331,7 @@
             <li><b data-i18n="hy_f2h">Automate the tracking of the history</b><span data-i18n="hy_f2p">Buy and sell operations are retrieved automatically, to keep a complete, up-to-date history of the portfolio.</span></li>
             <li><b data-i18n="hy_f3h">Bring in the financial news</b><span data-i18n="hy_f3p">An integration with Yahoo retrieves the relevant news about the assets held in the portfolio and includes it in the daily report.</span></li>
           </ol>
-          <a class="similar" href="./?project=Henry#contact" data-i18n="similar">I want a similar project →</a>
+          <a class="similar" href="/read/en/henry.html" data-i18n="seePage">View project →</a> · <a class="similar" href="./?project=Henry#contact" data-i18n="similar">I want a similar project →</a>
         </div>
       </article>
     </section>
@@ -355,7 +359,7 @@
             <div class="stat"><div class="v" data-i18n="s_s3v">History</div><div class="k" data-i18n="s_s3k">The scores of previous estimates</div></div>
             <div class="stat"><div class="v" data-i18n="s_s4v">Team</div><div class="k" data-i18n="s_s4k">Everyone sees the others' estimates</div></div>
           </div>
-          <a class="similar" href="./?project=Scrum%20Poker#contact" data-i18n="similar">I want a similar project →</a>
+          <a class="similar" href="/read/en/scrumpoker.html" data-i18n="seePage">View project →</a> · <a class="similar" href="./?project=Scrum%20Poker#contact" data-i18n="similar">I want a similar project →</a>
         </div>
       </article>
     </section>
@@ -382,7 +386,7 @@
             <div class="stat"><div class="v" data-i18n="v_s3v">1 tap</div><div class="k" data-i18n="v_s3k">PDF and LinkedIn, always within reach</div></div>
             <div class="stat"><div class="v" data-i18n="v_s4v">Phone</div><div class="k" data-i18n="v_s4k">Tap the floor to walk, one finger</div></div>
           </div>
-          <a class="similar" href="./?project=Virtual%20Coffee#contact" data-i18n="similar">I want a similar project →</a>
+          <a class="similar" href="/read/en/virtualcoffee.html" data-i18n="seePage">View project →</a> · <a class="similar" href="./?project=Virtual%20Coffee#contact" data-i18n="similar">I want a similar project →</a>
         </div>
       </article>
     </section>
@@ -416,6 +420,7 @@
 
 <script>
 const FR = {
+  seePage:"Voir le projet →",seeLive:"Visiter le site ↗", webFilter:"Sites web", appFilter:"Applications",autoFilter:"Automatisation",
   similar:'Je veux un projet similaire →', allCases:'Tous',clientCases:'Clients',personalCases:'Projet personnel',
   title:"Réalisations : sites web et applications — La Goffinerie",
   desc:"Du vrai travail pour de vraies entreprises : quatre études de cas clients (Bravo Reno, LazySyndic, Henry, Scrum Poker) et Virtual Coffee, un CV interactif en 3D.",
@@ -536,7 +541,9 @@ addEventListener('scroll',()=>{ document.documentElement.classList.toggle('scrol
     links.forEach(a=>{
       const section=document.getElementById(a.hash.slice(1));
       const kind=section.id==='virtualcoffee'?'personal':'client';
-      section.hidden=a.hidden=value!=='all' && kind!==value;
+      const tags=[kind,section.id==='bravoreno'?'web':'app'];
+      if(['bravoreno','lazysyndic','henry'].includes(section.id))tags.push('auto');
+      section.hidden=a.hidden=value!=='all' && !tags.includes(value);
     });
   }
   filters.hidden=false;

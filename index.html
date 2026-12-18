@@ -13,6 +13,7 @@
 <link rel="canonical" href="https://lagoffinerie.be/">
 <link rel="alternate" hreflang="en" href="https://lagoffinerie.be/">
 <link rel="alternate" hreflang="fr" href="https://lagoffinerie.be/fr/">
+<link rel="alternate" hreflang="nl" href="https://lagoffinerie.be/nl/">
 <link rel="alternate" hreflang="x-default" href="https://lagoffinerie.be/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="La Goffinerie">
@@ -125,7 +126,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
-     LA GOFFINERIE v2.49 — Estimate review and printing, first-year budgets, project links and founder profile.
+     LA GOFFINERIE v2.50 — Project pages, Dutch overview, local guides, film and call preferences.
+     v2.49 — Estimate review and printing, first-year budgets, project links and founder profile.
      v2.48 — Google Analytics 4 is switched on: GA_ID is set in consent.js, so the cookie banner now asks
      every visitor, and only those who accept are measured. Google Ads stays dormant (its ids are still empty).
      (v2.47: cookies: consent.js is ready for Google Ads, a second and separate choice (« advertising
@@ -1045,6 +1047,7 @@
 #rotation{background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:#444;font:inherit;font-size:14px;cursor:pointer;padding:10px 0}
 :focus-visible{outline:3px solid #2521d6;outline-offset:4px;box-shadow:0 0 0 4px white}
 </style>
+<link rel="stylesheet" href="/enhance.css">
 </head>
 <body>
 <!-- ================= INTRO : apparition 3D du logo ================= -->
@@ -1088,8 +1091,8 @@
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const force=/[?&]intro=1/.test(location.search);
   let seen=false; try{ seen=sessionStorage.getItem('lg_intro')==='1'; }catch(e){}
-  const booking=/[?&]book=1/.test(location.search);   /* opened to book a call (from the pricing page or an e-mail): straight to the form */
-  if(RM || booking || !ov.animate || !window.fetch || (seen && !force)){ ov.remove(); ready(); return; }
+  const booking=location.hash==='#contact'||/[?&]book=1/.test(location.search);   /* opened to book a call (from the pricing page or an e-mail): straight to the form */
+  if(RM || booking || (!force && matchMedia('(max-width:600px)').matches) || !ov.animate || !window.fetch || (seen && !force)){ ov.remove(); ready(); return; }
 
   const CFG_URL='https://jarvis.ndashiz.be/api/gf/config', CFG_KEY='lg_intro_cfg', WAIT=700;
   function norm(c){
@@ -1228,15 +1231,22 @@
 </nav>
 
 <!-- ================= HERO ================= -->
+<main>
 <header class="hero" id="top" tabindex="-1" data-svc="sites">
   <div class="hbg" aria-hidden="true"><i data-svc="sites"></i><i data-svc="auto"></i><i data-svc="strat"></i></div>
   <div class="wrap">
+    <a id="nl-offer" lang="nl" href="/nl/" hidden>Bekijk de website in het Nederlands →</a>
     <div class="hgrid">
       <div class="hhead">
         <div class="kick" data-i18n="hero_kick">Websites, AI &amp; digital strategy · Belgium</div>
         <h1 data-i18n="hero_h1"><span class="vh">Websites and apps, AI tools and digital strategies that get to work for you.</span><span aria-hidden="true"><span class="rot"><b class="on" data-svc="sites">Websites &amp; apps</b><b data-svc="auto">AI tools</b><b data-svc="strat">Digital strategies</b></span><br><span class="u">that get to work for you.<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M4 10 Q 75 2, 150 8 T 296 6"/></svg></span></span></h1>
       </div>
       <div class="hvis">
+        <a class="showcase" href="/read/en/bravoreno.html">
+          <img width="320" height="180" src="/assets/work/bravoreno.jpg" alt="Bravo Reno" data-i18n-alt="brandAlt" loading="lazy" decoding="async">
+          <img width="78" height="154" src="/assets/work/bravoreno-mobile.jpg" alt="Bravo Reno mobile" data-i18n-alt="phoneAlt" loading="lazy" decoding="async">
+          <span data-i18n="previewHint">Explore Bravo Reno →</span>
+        </a>
         <svg class="hillu" viewBox="0 0 300 270" aria-hidden="true">
           <path class="s-shape s-tri" d="M150 8 L264 204 L36 204 Z" fill="#EDAF2F"/>
           <rect class="s-shape s-sq" x="34" y="98" width="150" height="150" rx="36" fill="#2823EE"/>
@@ -1253,6 +1263,7 @@
           <a class="btn ghost" href="work.html" data-track="cta_hero_work" data-i18n="hero_cta2">See our work</a>
         </div>
         <p class="note" data-i18n="hero_note">About 2 minutes. See your estimate immediately, no email required.</p>
+        <button type="button" id="film" data-i18n="clip">Watch the 60-second overview</button>
         <button type="button" id="rotation" hidden data-i18n="pauseHero">Pause animation</button>
       </div>
       <nav class="hsvc" aria-label="Our three services">
@@ -1265,6 +1276,18 @@
 </header>
 
 
+<dialog id="player" aria-labelledby="film">
+  <form method="dialog"><button data-i18n="closeFilm">Close</button></form>
+  <video controls playsinline preload="none" src="/assets/intro-en.mp4"></video>
+  <p data-i18n="demoCaption">Illustrative example. A request on the website becomes a lead to call back in the CRM. The client keeps the code and access.</p>
+</dialog>
+<script>
+(()=>{
+ const modal=document.getElementById('player'),video=modal.querySelector('video');
+ document.getElementById('film').onclick=()=>{modal.showModal();video.play().catch(()=>{});};
+ modal.onclose=()=>video.pause();
+})();
+</script>
 <!-- ================= WORK — a carousel, one project at a time; the full page is work.html ================= -->
 <section id="work" class="wk" aria-roledescription="carousel" aria-label="Work">
   <div class="wk-bg" aria-hidden="true"><i class="on" data-svc="sites"></i><i data-svc="auto"></i><i data-svc="auto"></i><i data-svc="auto"></i><i data-svc="auto"></i></div>
@@ -1285,7 +1308,7 @@
           <h3>Bravo Reno</h3>
           <p data-i18n="cs1_p">A modern site the client runs himself: content he edits without technical tools, a local SEO campaign, and contact requests that create a lead automatically.</p>
           <ul class="wk-pts"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs1_l1">Content the client edits himself</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs1_l2">A local SEO campaign</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs1_l3">Every contact request creates a lead</span></li></ul>
-          <a class="wk-btn" href="work.html#bravoreno" data-track="case_open"><span data-i18n="cs_btn">See the case</span><svg class="barr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="wk-btn" href="/read/en/bravoreno.html" data-track="case_open"><span data-i18n="cs_btn">See the case</span><svg class="barr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="wk-ctl"><span class="wk-count" aria-hidden="true"><b>01</b> / 05</span><span class="wk-bars"><button type="button" data-go="0" aria-current="true" aria-label="1 / 5"></button><button type="button" data-go="1" aria-label="2 / 5"></button><button type="button" data-go="2" aria-label="3 / 5"></button><button type="button" data-go="3" aria-label="4 / 5"></button><button type="button" data-go="4" aria-label="5 / 5"></button></span><span class="wk-arrows"><button type="button" class="wk-prev" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button type="button" class="wk-next" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></span></div>
         </div>
       </div>
@@ -1302,7 +1325,7 @@
           <h3>LazySyndic</h3>
           <p data-i18n="cs2_p">The whole job of a volunteer syndic in one place: the accounts keep themselves, the reports write themselves, general meetings are called and decided online.</p>
           <ul class="wk-pts"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs2_l1">Transactions tracked and categorised</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs2_l2">Financial reports generated automatically</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs2_l3">Meeting invitations and decisions online</span></li></ul>
-          <a class="wk-btn" href="work.html#lazysyndic" data-track="case_open"><span data-i18n="cs_btn">See the case</span><svg class="barr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="wk-btn" href="/read/en/lazysyndic.html" data-track="case_open"><span data-i18n="cs_btn">See the case</span><svg class="barr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="wk-ctl"><span class="wk-count" aria-hidden="true"><b>02</b> / 05</span><span class="wk-bars"><button type="button" data-go="0" aria-label="1 / 5"></button><button type="button" data-go="1" aria-current="true" aria-label="2 / 5"></button><button type="button" data-go="2" aria-label="3 / 5"></button><button type="button" data-go="3" aria-label="4 / 5"></button><button type="button" data-go="4" aria-label="5 / 5"></button></span><span class="wk-arrows"><button type="button" class="wk-prev" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button type="button" class="wk-next" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></span></div>
         </div>
       </div>
@@ -1319,7 +1342,7 @@
           <h3>Henry</h3>
           <p data-i18n="cs3_p">All his investment accounts in a single view: several platforms brought together, a history that keeps itself up to date, and a report every morning.</p>
           <ul class="wk-pts"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs3_l1">Several platforms, one interface</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs3_l2">A history kept up to date automatically</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs3_l3">A daily report with news on his assets</span></li></ul>
-          <a class="wk-btn" href="work.html#henry" data-track="case_open"><span data-i18n="cs_btn">See the case</span><svg class="barr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="wk-btn" href="/read/en/henry.html" data-track="case_open"><span data-i18n="cs_btn">See the case</span><svg class="barr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="wk-ctl"><span class="wk-count" aria-hidden="true"><b>03</b> / 05</span><span class="wk-bars"><button type="button" data-go="0" aria-label="1 / 5"></button><button type="button" data-go="1" aria-label="2 / 5"></button><button type="button" data-go="2" aria-current="true" aria-label="3 / 5"></button><button type="button" data-go="3" aria-label="4 / 5"></button><button type="button" data-go="4" aria-label="5 / 5"></button></span><span class="wk-arrows"><button type="button" class="wk-prev" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button type="button" class="wk-next" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></span></div>
         </div>
       </div>
@@ -1336,7 +1359,7 @@
           <h3>Scrum Poker</h3>
           <p data-i18n="cs4_p">An online game to estimate tasks as a team: everyone proposes a complexity, the estimates are compared, and the team gets more accurate.</p>
           <ul class="wk-pts"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs4_l1">Estimates with the Fibonacci sequence</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs4_l2">The team's votes compared</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs4_l3">A history of the scores</span></li></ul>
-          <a class="wk-btn" href="work.html#scrumpoker" data-track="case_open"><span data-i18n="cs_btn">See the case</span><svg class="barr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="wk-btn" href="/read/en/scrumpoker.html" data-track="case_open"><span data-i18n="cs_btn">See the case</span><svg class="barr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="wk-ctl"><span class="wk-count" aria-hidden="true"><b>04</b> / 05</span><span class="wk-bars"><button type="button" data-go="0" aria-label="1 / 5"></button><button type="button" data-go="1" aria-label="2 / 5"></button><button type="button" data-go="2" aria-label="3 / 5"></button><button type="button" data-go="3" aria-current="true" aria-label="4 / 5"></button><button type="button" data-go="4" aria-label="5 / 5"></button></span><span class="wk-arrows"><button type="button" class="wk-prev" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button type="button" class="wk-next" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></span></div>
         </div>
       </div>
@@ -1353,7 +1376,7 @@
           <h3>Virtual Coffee</h3>
           <p data-i18n="cs5_p">An interactive 3D résumé: walk into the café, take the seat across from me, and I talk you through my CV out loud.</p>
           <ul class="wk-pts"><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs5_l1">A 3D café in the browser</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs5_l2">My background, told out loud</span></li><li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cs5_l3">Works on a phone too</span></li></ul>
-          <a class="wk-btn" href="work.html#virtualcoffee" data-track="case_open"><span data-i18n="cs_btn">See the case</span><svg class="barr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="wk-btn" href="/read/en/virtualcoffee.html" data-track="case_open"><span data-i18n="cs_btn">See the case</span><svg class="barr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <div class="wk-ctl"><span class="wk-count" aria-hidden="true"><b>05</b> / 05</span><span class="wk-bars"><button type="button" data-go="0" aria-label="1 / 5"></button><button type="button" data-go="1" aria-label="2 / 5"></button><button type="button" data-go="2" aria-label="3 / 5"></button><button type="button" data-go="3" aria-label="4 / 5"></button><button type="button" data-go="4" aria-current="true" aria-label="5 / 5"></button></span><span class="wk-arrows"><button type="button" class="wk-prev" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button><button type="button" class="wk-next" data-step="1" aria-label="Next project"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button></span></div>
         </div>
       </div>
@@ -1509,6 +1532,7 @@
 <p data-i18n="compareHelp">Build plus estimated monthly costs, excluding extras. Assumes prices stay the same.</p>
 <label><span data-i18n="durationLabel">Number of months</span> <select id="duration"><option>12</option><option>24</option><option>36</option></select></label>
 <div class="totals" aria-live="polite"><b>Essentiel <output id="ess-total"></output></b><b>Pro <output id="pro-total"></output></b><b data-i18n="customBudget">Custom · on quote</b></div></details>
+    <p class="pk-note" data-i18n="scopeInfo">Technical maintenance keeps the website working. New features and content changes are specified separately in your quote.</p>
     <div class="pk-common rv"><span data-i18n="pk_c1">A fixed price, written before we start</span><span data-i18n="pk_c2">The code, the data and every access are yours</span><span data-i18n="pk_c3">No licence, no per-user fees</span></div>
     <p class="pk-foot rv"><span data-i18n="pk_unsure">Not sure which one?</span> <button class="pk-link" type="button" data-estimator="pricing" data-track="cta_estimate"><span data-i18n="pk_est">Estimate your project in two minutes</span> →</button></p>
     <p class="pk-note" data-i18n="pk_note">No VAT is added to these prices: La Goffinerie is VAT-exempt. Monthly amounts are indicative and confirmed in writing.</p>
@@ -1535,7 +1559,7 @@
     <div class="fe-ask rv">
       <h3 data-i18n="faq_ask_h">Other questions?</h3>
       <p data-i18n="faq_ask_p">Write to me, I reply personally within one business day.</p>
-      <a class="fe-btn" href="#contact" data-track="faq_more_contact" data-open="faq"><span data-i18n="faq_ask_btn">Ask me a question</span><svg class="barr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="audit" href="/read/en/guide.html" data-i18n="auditLink">Review my website</a> <a class="fe-btn" href="#contact" data-track="faq_more_contact" data-open="faq"><span data-i18n="faq_ask_btn">Ask me a question</span><svg class="barr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
    </div>
     <p class="fe-more rv" data-i18n="faq_more">A question about a specific service? <a href="websites.html">Websites &amp; apps</a> <span class="fe-dot" aria-hidden="true">·</span> <a href="digital-strategy.html">Digital strategy</a> <span class="fe-dot" aria-hidden="true">·</span> <a href="ai-automation.html">AI automation</a></p>
@@ -1551,6 +1575,7 @@
         <h2 class="rv" data-i18n="ct_h2">Let's talk about your project.</h2>
         <p class="sub rv" data-i18n="ct_sub">A free 30-minute call or a simple message: tell me what you want to build, and I'll tell you honestly what's worth doing.</p>
         <a class="founder" href="about.html"><img src="assets/simon.jpg" width="64" height="64" loading="lazy" alt="Simon Goffin" data-i18n-alt="simonAlt"><span><strong>Simon Goffin</strong><br><span data-i18n="founderLink">Founder · Get to know me →</span></span></a>
+        <p class="quick-note" data-i18n="contactTime">I reply within one business day.</p>
         <div class="clinks rv">
           <a class="call" href="tel:+32479487608" data-track="cta_phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="vh" data-i18n="ct_call_l">Call +32 479 48 76 08</span></a>
           <a class="wa" href="https://wa.me/32479487608" target="_blank" rel="noopener" data-track="cta_whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 8.1c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.8 2.6 2.3.3.1.4.1.6-.1l.6-.7c.2-.2.3-.2.6-.1l1.5.7c.3.1.4.2.4.4 0 .5-.2 1.1-.6 1.4-.4.4-1.2.6-2 .4-1.4-.4-3.2-1.5-4.4-3-.8-1-1.3-2.1-1.4-2.9-.1-.8.2-1.5.4-1.9z" fill="currentColor"/></svg><span class="vh" data-i18n="ct_wa_l">WhatsApp, +32 479 48 76 08 (opens a new tab)</span></a>
@@ -1588,6 +1613,8 @@
                 </select>
               </div>
             </div>
+            <div class="days"><span data-i18n="early">Next working days</span><div id="day-choices"></div>
+            <small data-i18n="timeHint">Suggest a 30-minute slot. I'll confirm by email. Times shown in Brussels time.</small></div>
             <div><label for="f-phone" data-i18n="f_phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" placeholder="+32 ..." autocomplete="tel" inputmode="tel" enterkeyhint="next"></div>
             <div><label for="f-message" data-i18n="f_msg">Your project in a few words <span class="opt">(optional)</span></label><textarea id="f-message" name="message" data-i18n-ph="f_msg_ph" placeholder="Tell me about your business and what takes up your time…" autocomplete="off" enterkeyhint="send"></textarea></div>
             <button class="btn primary send" type="submit" data-track="cta_form_submit"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M14.5 1.5L1.5 7l5 2 2 5 6-12.5zM6.5 9l8-7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="f_send">Send my request</span></button>
@@ -1599,6 +1626,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap">
     <span class="logo">
@@ -1609,6 +1637,7 @@
       </svg>
       La Goffinerie
     </span>
+    <nav class="resources"><a href="/read/en/guide.html" data-i18n="guideLink">Check my site in four questions →</a><span data-i18n="goLocal">Web design in</span> <a href="/read/en/bruxelles.html">Bruxelles</a> · <a href="/read/en/liege.html">Liège</a> · <a href="/nl/" lang="nl">Nederlands</a></nav>
     <nav class="flinks"><a href="mentions-legales.html" data-track="foot_legal" data-i18n="foot_legal">Legal notice</a><a href="cgu.html" data-track="foot_legal" data-i18n="foot_cgu">Terms of use</a><a href="donnees-personnelles.html" data-track="foot_legal" data-i18n="foot_privacy">Data protection</a><a href="cookies.html" data-track="foot_cookies" data-i18n="foot_cookies">Cookies</a><a href="mailto:info@lagoffinerie.be">info@lagoffinerie.be</a></nav>
     <p data-i18n="foot">© 2026 La Goffinerie · Belgium-based.</p>
     <p class="fid" data-i18n="foot_id">Company no. 1043.733.460 · VAT-exempt business · IBAN BE73 6500 7648 7860</p>
@@ -1624,6 +1653,11 @@
    browser language; manual toggle top-right.
    ========================================================= */
 const FR = {
+  brandAlt:"Bravo Reno sur ordinateur",phoneAlt:"Bravo Reno sur mobile",clip:"Voir le parcours en 60 secondes", closeFilm:"Fermer",demoCaption:"Exemple fictif. Une demande de devis envoyée depuis un site devient une fiche à rappeler dans le CRM. Le client conserve le code et ses accès.",
+  guideLink:"Tester mon site en quatre questions →",goLocal:"Création de sites à", contactTime:"Je réponds sous un jour ouvrable.",timeHint:"Proposez un créneau de 30 minutes. Je vous le confirmerai par e-mail. Heure de Bruxelles.",
+  early:"Prochains jours ouvrables", scopeInfo:"La maintenance technique concerne le fonctionnement du site. Les évolutions et changements de contenu sont précisés séparément dans votre devis.",
+  auditLink:"Faire le point sur mon site",previewLabel:"Voir un exemple sur ordinateur et mobile",previewHint:"Cliquez pour explorer Bravo Reno",
+
   pauseHero:"Mettre en pause",
  compareTitle:'Comparer les budgets', durationLabel:'Durée en mois', customBudget:'Sur mesure · sur devis', compareHelp:'Création et mensualités indicatives, hors options. Les montants supposent des tarifs constants.',
   founderLink:"Fondateur · Découvrir mon parcours →", simonAlt:"Simon Goffin",
@@ -1772,6 +1806,8 @@ function setLang(l, silent){
   }
   LANG = (l==='fr') ? 'fr' : 'en';
   document.documentElement.lang = LANG;
+  // Both pages ship translated. Avoid replacing a whole DOM tree on initial load.
+  if(!silent || LANG!==PAGE_LANG){
   document.title = (LANG==='fr') ? FR.title : EN_TITLE;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k = el.getAttribute('data-i18n');
@@ -1785,8 +1821,13 @@ function setLang(l, silent){
     const k = el.getAttribute('data-i18n-alt');
     el.setAttribute('alt', (LANG==='fr' && FR[k]!==undefined) ? FR[k] : EN_ALT[k]);
   });
+  }
+  if(LANG!==PAGE_LANG){
+    for(const a of document.querySelectorAll('a[href^="/read/en/"]')) a.pathname=a.pathname.replace('/read/en/','/read/fr/');
+    document.querySelector('#player video').src='/assets/intro-fr.mp4';
+  }
   if(window.LGEstimator) window.LGEstimator.fill();   // the prices in the re-rendered text (FAQ), from config.js
-  if(typeof heroRot==='function') heroRot();
+  if(!silent && typeof heroRot==='function') heroRot();
   document.getElementById('lang-en').classList.toggle('active', LANG==='en');
   document.getElementById('lang-fr').classList.toggle('active', LANG==='fr');
   document.getElementById('lang-en').setAttribute('aria-pressed', String(LANG==='en'));
@@ -1804,6 +1845,7 @@ function setLang(l, silent){
   if(l!=='en' && l!=='fr'){ try{ l = localStorage.getItem('lg_lang'); }catch(e){ l = null; } }
   if(l!=='en' && l!=='fr'){
     const nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+    if(/^nl/i.test(nav)) document.getElementById('nl-offer').hidden=false;
     l = String(nav).toLowerCase().startsWith('fr') ? 'fr' : 'en';
   }
   setLang(l, true);
@@ -1925,20 +1967,41 @@ function nextBusinessDay(from){ const d=new Date(from); d.setDate(d.getDate()+1)
 function setupSlot(f){
   const date=f.querySelector('input[name=date]'), time=f.querySelector('select[name=time]');
   if(!date||!time) return;
-  const min=nextBusinessDay(new Date()), max=new Date(); max.setDate(max.getDate()+60);
+  const today=new Date(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Brussels'}).format(new Date())+'T12:00:00');
+  const min=nextBusinessDay(today), max=new Date(today); max.setDate(max.getDate()+60);
   date.min=isoDate(min); date.max=isoDate(max);   // optional: no day is proposed until the visitor picks one
   if(time.options.length<=1) SLOT_TIMES.forEach(t=>{ const o=document.createElement('option'); o.value=t; o.textContent=t; time.appendChild(o); });
+  const choices=document.getElementById('day-choices');
+  if(choices){
+    const fmt=new Intl.DateTimeFormat(LANG==='fr'?'fr-BE':'en-GB',{weekday:'short',day:'numeric',month:'short'});
+    let day=min;
+    for(let i=0;i<5;i++,day=nextBusinessDay(day)){
+      const btn=document.createElement('button');btn.type='button';btn.value=isoDate(day);btn.textContent=fmt.format(day);
+      btn.onclick=()=>{date.value=btn.value;date.dispatchEvent(new Event('input',{bubbles:true}));time.focus();};
+      choices.append(btn);
+    }
+    function syncDate(){
+      for(const b of choices.children)b.setAttribute('aria-pressed',String(b.value===date.value));
+      time.required=!!date.value;date.required=!!time.value;
+    }
+    date.addEventListener('input',syncDate);time.addEventListener('change',syncDate);syncDate();
+  }
   const empty=()=>date.classList.toggle('empty', !date.value); empty();
   date.addEventListener('input', ()=>{ empty(); const d=new Date(date.value+'T12:00:00'); const wk=!isNaN(d)&&(d.getDay()===0||d.getDay()===6); date.setCustomValidity(wk?(FS[LANG]||FS.en).weekday:''); if(wk) date.reportValidity(); });
 }
 /* A slot as the visitor typed it → ISO local start, UTC stamps for the calendar links, and a readable label. */
 function slotInfo(dateStr, timeStr){
   if(!dateStr||!timeStr) return null;
-  const start=new Date(dateStr+'T'+timeStr+':00'); if(isNaN(start)) return null;
+  // All offered times are daytime, outside Belgium's DST transition window.
+  const utc=Date.parse(dateStr+'T'+timeStr+':00Z'); if(!Number.isFinite(utc)) return null;
+  const zone='Europe/Brussels';
+  const clock=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const offset=Date.parse(dateStr+'T'+clock.format(utc)+':00Z')-utc;
+  const start=new Date(utc-offset);
   const end=new Date(start.getTime()+30*60000);
   const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  const label=start.toLocaleDateString(LANG==='fr'?'fr-BE':'en-GB',{weekday:'long',day:'numeric',month:'long'})+', '+timeStr;
-  return { start, end, z0:z(start), z1:z(end), label, availability: dateStr+' '+timeStr+'–'+String(end.getHours()).padStart(2,'0')+':'+String(end.getMinutes()).padStart(2,'0') };
+  const label=start.toLocaleDateString(LANG==='fr'?'fr-BE':'en-GB',{timeZone:zone,weekday:'long',day:'numeric',month:'long'})+', '+timeStr+(LANG==='fr'?' (Bruxelles)':' (Brussels)');
+  return { start, end, z0:z(start), z1:z(end), label, availability: dateStr+' '+timeStr+'–'+clock.format(end)+' Europe/Brussels' };
 }
 function calendarLinks(slot){
   const t=FS[LANG]||FS.en;
@@ -2111,6 +2174,10 @@ function onArrival(fn){
 try{
   const q=new URLSearchParams(location.search);
   const project=q.get('project'), subject=document.getElementById('f-subject');
+  if(q.get('audit')==='1' && !subject.value){
+    subject.value=LANG==='fr'?'Faire le point sur mon site':'Review my website';
+    onArrival(()=>toForm(null,'link',true));
+  }
   if(['Bravo Reno','LazySyndic','Henry','Scrum Poker','Virtual Coffee'].includes(project) && !subject.value){
     subject.value=(LANG==='fr'?'Projet similaire à ':'Project similar to ')+project;
     onArrival(()=>toForm(null,'link',true));

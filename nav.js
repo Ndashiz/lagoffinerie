@@ -152,6 +152,8 @@
   var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st);
 
   var nav=document.querySelector('.topnav'); if(!nav) return;
+  const switcher=nav.querySelector('.langsw');
+  if(switcher) switcher.insertAdjacentHTML('beforeend','<a class="nl-link" lang="nl" href="/nl/">NL</a>');
   var root=document.documentElement;
   var trig=nav.querySelector('.nsvc');
   var lang=function(){ return root.lang==='fr' ? 'fr' : 'en'; };
@@ -257,7 +259,7 @@
     +  '</div>'
     +  big('work','menu_work')+big('pricing','menu_pricing')+big('faq','menu_faq')
     +  '<div class="ns-lang"><span class="ns-lab" id="ns-lang-h" data-k="lang"></span>'
-    +    '<div class="ns-sw" role="group" aria-labelledby="ns-lang-h"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="fr" lang="fr">FR</button></div></div>'
+    +    '<div class="ns-sw" role="group" aria-labelledby="ns-lang-h"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="fr" lang="fr">FR</button><a class="nl-link" href="/nl/" lang="nl">NL</a></div></div>'
     +  '<div class="ns-ctas">'
     +    '<a class="ns-cta pri" href="'+esc(hrefs.quote)+'" data-estimator="menu" data-track="menu_quote">'+DOC+'<span data-k="quote"></span></a>'
     +    '<a class="ns-cta sec" href="'+esc(hrefs.book)+'"'+(onHome ? ' data-open="menu"' : '')+' data-track="menu_book"><span data-k="book"></span></a>'
