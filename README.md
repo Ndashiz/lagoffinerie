@@ -110,3 +110,18 @@ generated from the English pages (see « French pages » below).
   accepts it lets Google Ads know that a request was sent (and nothing else, no remarketing). See `docs/google-ads.md`.
 
 Whatever changes in what the page measures must first be reflected in `cookies.html`.
+
+### Additional public pages
+
+After the usual price and French builds, run `node tools/extra.mjs` to refresh the Dutch overview, the English and French project pages, the local guides and their separate sitemap. Edit the source in that script. The generated files in `read/en`, `read/fr` and `nl` are published directly. The shared stylesheet for those pages is `read/layout.css`. The main site also uses `enhance.css`.
+
+Before publishing, run the following checks from the repository root.
+
+```sh
+node tools/prerender-prices.mjs --check
+node tools/build-fr.mjs --check
+node tools/extra.mjs --check
+node tools/check-pages.mjs
+```
+
+The silent MP4 illustrations use fictional data. Keep their text equivalents near the videos. The five suggested weekdays in the contact form use Brussels time. A request requires confirmation. A real booking link can be configured through `BOOKING_URL` in the site configuration.

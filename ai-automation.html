@@ -371,7 +371,13 @@
     .ctas .btn{width:100%;justify-content:center;}
     .cta{padding:24px 20px;}
   }
+.calc{border:2px solid;border-radius:24px;padding:clamp(18px,4vw,48px);background:#fffaf0;box-shadow:0 6px currentColor}
+.calc p{margin:18px 0;max-width:70ch}.roi-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px;margin-top:24px}
+.roi-fields input{display:block;width:100%;margin-top:6px;border:1px solid #888;border-radius:10px;font:inherit;color:#171717;padding:12px;background:white}
+.calc output{display:block;font:700 clamp(22px,3vw,34px) Sora,sans-serif;color:#2823bc;overflow-wrap:anywhere}
+.service-wa{color:inherit;text-underline-offset:4px;font-weight:600}.cta .reach{flex-wrap:wrap}
 </style>
+<link rel="stylesheet" href="/enhance.css">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -452,6 +458,10 @@
     </div>
   </section>
 
+  <section id="roi" hidden><div class="wrap"><div class="calc">
+<h2 data-i18n="roiTitle">What would the time saved be worth?</h2>
+<p data-i18n="roiInfo">Try your own figures. These examples are illustrative, not a quote. Time saved only translates into revenue if you can put it to paid use.</p>
+<div class="roi-fields"><label><span data-i18n="hoursLabel">Hours saved per month</span><input id="roi-hours" type="number" min="0" step="any" value="8" required></label><label><span data-i18n="rateLabel">Value of an hour (€)</span><input id="roi-rate" type="number" min="0" step="any" value="45" required></label><label><span data-i18n="costLabel">Setup cost (€)</span><input id="roi-cost" type="number" min="0" step="any" value="1200" required></label><label><span data-i18n="feeLabel">Monthly costs (€)</span><input id="roi-fee" type="number" min="0" step="any" value="30" required></label></div><div class="roi-fields" role="status"><div><span data-i18n="net">Net value over 12 months</span><output id="net"></output></div><div><span data-i18n="delay">Payback period</span><output id="delay"></output></div></div></div></div></section>
   <section id="faq" class="faq-ed">
     <div class="wrap">
      <div class="fe-grid">
@@ -486,6 +496,7 @@
         </div>
         <a class="btn" href="./?book=1#contact" data-track="svc_cta_book" data-i18n="cta_btn">Book my free call</a>
         <div class="reach"><span data-i18n="cta_reach">Or reach me directly</span>
+          <a class="service-wa" href="https://wa.me/32479487608" target="_blank" rel="noopener">WhatsApp ↗</a>
           <a class="ricon" href="tel:+32479487608" aria-label="Call +32 479 48 76 08" data-i18n-aria="r_call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
           <a class="ricon" href="mailto:info@lagoffinerie.be" aria-label="E-mail info@lagoffinerie.be" data-i18n-aria="r_mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
           <a class="ricon" href="https://www.linkedin.com/in/ndashiz/" target="_blank" rel="noopener" aria-label="Simon Goffin on LinkedIn" data-i18n-aria="r_li"><span class="li" aria-hidden="true">in</span></a>
@@ -517,6 +528,8 @@
 <script src="estimator.js"></script>
 <script>
 const FR = {
+"roiTitle": "Que vaut le temps gagné ?", "roiInfo": "Modifiez les chiffres de cet exemple pour tester votre projet. Ce calcul ne constitue pas un devis. Le temps libéré ne génère du chiffre d’affaires que si vous pouvez le facturer.", "net": "Valeur nette sur 12 mois", "delay": "Délai de récupération", "hoursLabel": "Heures gagnées par mois", "rateLabel": "Valeur d’une heure (€)", "costLabel": "Coût de mise en place (€)", "feeLabel": "Frais mensuels (€)",
+
   title:"Automatisation IA pour PME en Belgique — La Goffinerie",
   desc:"Automatisation IA pour PME belges : votre site branché sur votre agenda, votre facturation et votre CRM, avec un résumé IA chaque matin. Dans la formule Sur mesure, sur devis, avec un prix fixé par écrit.",
   ld_name:"Automatisation IA", ld_type:"Automatisation des processus métier",
@@ -635,5 +648,22 @@ addEventListener('scroll',()=>{ document.documentElement.classList.toggle('scrol
 <script src="nav.js" defer></script>
 <script src="site-state.js" defer></script>
 <script src="consent.js" defer></script>
+<script>
+(()=>{
+ const box=document.getElementById('roi'), fields=[...box.querySelectorAll('input')];
+ const fr=document.documentElement.lang==='fr', locale=fr?'fr-BE':'en-IE';
+ const money=new Intl.NumberFormat(locale,{style:'currency',currency:'EUR'});
+ function update(){
+   const [hours,rate,cost,fee]=fields.map(f=>f.valueAsNumber), gain=hours*rate-fee;
+   const valid=fields.every(f=>f.validity.valid) && Number.isFinite(gain*12-cost);
+   box.querySelector('#net').value=valid?money.format(gain*12-cost):'—';
+   box.querySelector('#delay').value=!valid?'—':gain>0?Math.ceil(cost/gain)+(fr?' mois':' mo.'):(fr?'Non atteint':'Not reached');
+ }
+ box.addEventListener('input',update);update();box.hidden=false;
+})();
+</script>
+<script>
+document.querySelector('.service-wa').href+='?text='+encodeURIComponent(document.documentElement.lang==='fr'?'Bonjour Simon, je voudrais discuter d’une automatisation IA.':'Hi Simon, I would like to discuss AI automation.');
+</script>
 </body>
 </html>

@@ -58,6 +58,7 @@ const url = (file, L) => SITE + (L === 'fr' ? 'fr/' : '') + name(file);
 const alternates = (file, indent) => [
   `<link rel="alternate" hreflang="en" href="${url(file, 'en')}">`,
   `<link rel="alternate" hreflang="fr" href="${url(file, 'fr')}">`,
+  ...(file==='index.html'?['<link rel="alternate" hreflang="nl" href="https://lagoffinerie.be/nl/">']:[]),
   `<link rel="alternate" hreflang="x-default" href="${url(file, 'en')}">`
 ].map((l) => indent + l).join('\n');
 
@@ -238,7 +239,7 @@ function build(file, src, problems) {
   // 5. The prices, in French.
   const r = renderPrices('fr/' + file, out);
   for (const [msg, lines] of r.problems) problems.set(msg, lines);
-  return { out: r.out, missing: [...missing] };
+  return { out: r.out.replaceAll('/read/en/', '/read/fr/').replaceAll('/assets/intro-en.mp4','/assets/intro-fr.mp4'), missing: [...missing] };
 }
 
 /* The hreflang links, right after the canonical one, the same on both versions. */
