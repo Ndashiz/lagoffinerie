@@ -596,6 +596,9 @@
     +'.lg-est-ok p{margin:6px 0 0;font-size:14.5px;color:#3d4046;}'
     +'.lg-est-again{margin:18px 0 0;text-align:center;}'
     +'.lg-est-link{border:0;background:none;padding:6px;cursor:pointer;font-family:"Sora",system-ui,sans-serif;font-weight:600;font-size:13.5px;color:#3d4046;text-decoration:underline;text-underline-offset:3px;}'
+    +'.lg-review{margin:18px 0;overflow-wrap:anywhere;font-size:15px}.lg-review p{margin:5px 0}.lg-actions{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0}.lg-actions button{min-height:40px}'
+    +'@media print{html.lg-est-lock,html.lg-est-lock body,.lg-est:not([hidden]),.lg-est .lg-est-card,.lg-est .lg-est-body,.lg-est .lg-est-step{display:block!important;position:static!important;height:auto!important;max-height:none!important;width:100%!important;overflow:visible!important;padding:0!important;transform:none!important;animation:none!important;box-shadow:none!important;border:none!important;background:white!important;color:black!important}'
+    +'html.lg-est-lock body>:not(.lg-est),.lg-est-head,.lg-est-foot,.lg-est-cap,.lg-est-again,.lg-review button,.lg-actions{display:none!important}.lg-est-res:before{content:"La Goffinerie · lagoffinerie.be";display:block;margin-bottom:16px}.lg-est-res *{color:black!important;background:white!important}.lg-est-figs,.lg-review p{break-inside:avoid}}'
     +'html.lg-est-lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden;}'
     +'@keyframes lgEstBg{from{opacity:0}to{opacity:1}}@keyframes lgEstBgOut{to{opacity:0}}'
     +'@keyframes lgEstIn{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}'
@@ -716,6 +719,10 @@
       +(c.items.length>1 ? '<div class="lg-est-items"><span class="lg-est-fl">'+esc(t.r_items)+'</span><ul>'
       +c.items.map(function(it){ return '<li><span>'+esc(itemLabel(it,L))+'</span><b>'+esc(amount(it,L))+'</b></li>'; }).join('')+'</ul></div>' : '')
       +'<p class="lg-est-disc">'+esc(t.disc)+'</p>'
+      +'<div class="lg-review"><h4>'+(L==='fr'?'Vos réponses':'Your answers')+'</h4>'
+      +answerRows(L).map(function(r){return '<p><b>'+esc(r[0])+'</b> · '+esc(r[1])+'</p>';}).join('')
+      +'<div class="lg-actions"><b>'+(L==='fr'?'Modifier':'Edit')+'</b>'+path().map(function(n){return '<button type="button" class="lg-est-link" data-edit-step="'+n+'">'+esc((L==='fr'?['','Services','Projet','Identité','Site existant','Besoins','Options']:['','Services','Project','Brand','Existing site','Needs','Options'])[n])+'</button>';}).join('')
+      +'</div><button type="button" class="lg-est-btn" data-print-est>'+(L==='fr'?'Imprimer ou enregistrer en PDF':'Print or save as PDF')+'</button></div>'
       +'<div class="lg-est-cap" id="lg-est-cap">'+capHTML(L)+'</div>'
       +'<p class="lg-est-again"><button type="button" class="lg-est-link" data-est-restart>'+esc(t.restart)+'</button></p>'
       +'</div>';
@@ -935,6 +942,9 @@
     });
     body.addEventListener('click', function(e){
       var t=e.target.closest ? e.target : null; if(!t) return;
+      if(t.closest('[data-print-est]')){ window.print(); return; }
+      var edit=t.closest('[data-edit-step]');
+      if(edit){ SENT=false; go(edit.getAttribute('data-edit-step'),'back'); return; }
       if(t.closest('[data-est-book]')){ e.preventDefault(); toBooking(); }
       else if(t.closest('[data-est-restart]')){ A={}; SENT=false; go('1', 'back'); }
     });

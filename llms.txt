@@ -14,6 +14,8 @@ Ce fichier résume le site https://lagoffinerie.be pour les assistants IA. Chaqu
 
 ## Formules
 
+Le comparateur calcule le budget indicatif sur 12, 24 ou 36 mois, hors options. Création et douze mensualités représentent environ 940 € pour Essentiel ou 1 600 € pour Pro. Le simulateur permet de revoir les réponses et d’imprimer une estimation sans adresse e-mail.
+
 - [Les trois formules et leurs prix](https://lagoffinerie.be/fr/#pricing): Essentiel, Pro et Sur mesure, sur la page d'accueil.
 - Essentiel, 700 € : un site d'une page dessiné pour vous, pensé pour le mobile, avec un formulaire de contact ; nom de domaine, hébergement HTTPS, sauvegardes et trois mois de maintenance compris, puis environ 20 € par mois.
 - Pro, 1 000 € : tout Essentiel, avec en plus la surveillance 24/7 et ses alertes, la maintenance technique illimitée et une nouvelle fonctionnalité par trimestre, puis environ 50 € par mois.

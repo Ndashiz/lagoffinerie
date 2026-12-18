@@ -181,6 +181,12 @@
     .next{padding:22px 18px;} .next .btn{width:100%;justify-content:center;}
     footer .wrap{flex-direction:column;align-items:flex-start;gap:12px;}
   }
+.filters{margin-top:24px;display:flex;gap:6px;flex-wrap:wrap}
+.filters button{cursor:pointer;font:inherit;font-weight:600;border:1px solid #bbb;border-radius:22px;background:white;color:#222;padding:9px 16px}
+.filters button[aria-pressed=true]{background:#2722db;color:white;border-color:transparent}
+.filters[hidden],.pidx a[hidden],main section[hidden]{display:none!important}
+.similar{display:inline-block;margin-top:24px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px}
+#virtualcoffee .badge{border:1px dashed currentColor}
 </style>
 </head>
 <body>
@@ -226,6 +232,11 @@
     <div class="kick" data-i18n="kick">They trust us</div>
     <h1 data-i18n="h1">Real work, for real businesses.</h1>
     <p class="sub" data-i18n="sub">Not mock-ups: sites and tools that run every day. Here they are, one by one, starting with a client.</p>
+    <div class="filters" hidden>
+      <button type="button" aria-pressed="true" data-filter="all" data-i18n="allCases">All</button>
+      <button type="button" aria-pressed="false" data-filter="client" data-i18n="clientCases">Clients</button>
+      <button type="button" aria-pressed="false" data-filter="personal" data-i18n="personalCases">Personal project</button>
+    </div>
     <nav class="pidx" aria-label="Projects">
       <a href="#bravoreno"><i></i>Bravo Reno</a>
       <a href="#lazysyndic"><i></i>LazySyndic</a>
@@ -261,6 +272,7 @@
             <li><b data-i18n="b_f4h">Contact requests handled automatically</b><span data-i18n="b_f4p">When a visitor uses the contact form, the client automatically receives an e-mail and a lead is created automatically, which makes following up prospects easy.</span></li>
             <li><b data-i18n="b_f5h">Google Analytics</b><span data-i18n="b_f5p">The site is equipped with analysis tools to follow visitors' interactions, their behaviour and the performance of each page.</span></li>
           </ol>
+          <a class="similar" href="./?project=Bravo%20Reno#contact" data-i18n="similar">I want a similar project →</a>
         </div>
       </article>
     </section>
@@ -286,6 +298,7 @@
             <li><b data-i18n="l_f3h">Automate the invitations to general meetings</b><span data-i18n="l_f3p">The convocations to the general meetings are sent automatically, which simplifies their organisation and avoids oversights.</span></li>
             <li><b data-i18n="l_f4h">Centralise the decisions and conclusions of the meetings</b><span data-i18n="l_f4p">The conclusions and decisions taken at the general meetings are recorded, with a built-in e-signature tool so the documents are signed directly online.</span></li>
           </ol>
+          <a class="similar" href="./?project=LazySyndic#contact" data-i18n="similar">I want a similar project →</a>
         </div>
       </article>
     </section>
@@ -314,6 +327,7 @@
             <li><b data-i18n="hy_f2h">Automate the tracking of the history</b><span data-i18n="hy_f2p">Buy and sell operations are retrieved automatically, to keep a complete, up-to-date history of the portfolio.</span></li>
             <li><b data-i18n="hy_f3h">Bring in the financial news</b><span data-i18n="hy_f3p">An integration with Yahoo retrieves the relevant news about the assets held in the portfolio and includes it in the daily report.</span></li>
           </ol>
+          <a class="similar" href="./?project=Henry#contact" data-i18n="similar">I want a similar project →</a>
         </div>
       </article>
     </section>
@@ -341,6 +355,7 @@
             <div class="stat"><div class="v" data-i18n="s_s3v">History</div><div class="k" data-i18n="s_s3k">The scores of previous estimates</div></div>
             <div class="stat"><div class="v" data-i18n="s_s4v">Team</div><div class="k" data-i18n="s_s4k">Everyone sees the others' estimates</div></div>
           </div>
+          <a class="similar" href="./?project=Scrum%20Poker#contact" data-i18n="similar">I want a similar project →</a>
         </div>
       </article>
     </section>
@@ -367,6 +382,7 @@
             <div class="stat"><div class="v" data-i18n="v_s3v">1 tap</div><div class="k" data-i18n="v_s3k">PDF and LinkedIn, always within reach</div></div>
             <div class="stat"><div class="v" data-i18n="v_s4v">Phone</div><div class="k" data-i18n="v_s4k">Tap the floor to walk, one finger</div></div>
           </div>
+          <a class="similar" href="./?project=Virtual%20Coffee#contact" data-i18n="similar">I want a similar project →</a>
         </div>
       </article>
     </section>
@@ -400,6 +416,7 @@
 
 <script>
 const FR = {
+  similar:'Je veux un projet similaire →', allCases:'Tous',clientCases:'Clients',personalCases:'Projet personnel',
   title:"Réalisations : sites web et applications — La Goffinerie",
   desc:"Du vrai travail pour de vraies entreprises : quatre études de cas clients (Bravo Reno, LazySyndic, Henry, Scrum Poker) et Virtual Coffee, un CV interactif en 3D.",
   skip:"Aller au contenu",
@@ -511,5 +528,21 @@ addEventListener('scroll',()=>{ document.documentElement.classList.toggle('scrol
 <script src="nav.js" defer></script>
 <script src="site-state.js" defer></script>
 <script src="consent.js" defer></script>
+<script>
+(()=>{
+  const filters=document.querySelector('.filters'), links=[...document.querySelectorAll('.pidx a')];
+  function filter(value){
+    filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===value)));
+    links.forEach(a=>{
+      const section=document.getElementById(a.hash.slice(1));
+      const kind=section.id==='virtualcoffee'?'personal':'client';
+      section.hidden=a.hidden=value!=='all' && kind!==value;
+    });
+  }
+  filters.hidden=false;
+  filters.addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.dataset.filter)});
+  window.addEventListener('hashchange',()=>{const el=document.getElementById(location.hash.slice(1));if(el && el.hidden){filter('all');el.scrollIntoView()}});
+})();
+</script>
 </body>
 </html>

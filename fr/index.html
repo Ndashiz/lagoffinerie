@@ -125,7 +125,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
-     LA GOFFINERIE v2.48 — Google Analytics 4 is switched on: GA_ID is set in consent.js, so the cookie banner now asks
+     LA GOFFINERIE v2.49 — Estimate review and printing, first-year budgets, project links and founder profile.
+     v2.48 — Google Analytics 4 is switched on: GA_ID is set in consent.js, so the cookie banner now asks
      every visitor, and only those who accept are measured. Google Ads stays dormant (its ids are still empty).
      (v2.47: cookies: consent.js is ready for Google Ads, a second and separate choice (« advertising
      measurement »); once ADS_ID and ADS_LEAD are set, a visitor who accepts it lets Google Ads know that a request was sent,
@@ -1037,6 +1038,12 @@
   .lg-flat{position:absolute;inset:0;width:100%;height:100%;opacity:0;}
   .lg-word{overflow:hidden;font-family:var(--disp);font-weight:800;font-size:clamp(26px,6vw,44px);letter-spacing:-.02em;line-height:1.15;color:var(--ink);padding:0 .1em;}
   .lg-word span{display:inline-block;transform:translateY(115%);}
+.founder{display:inline-flex;align-items:center;gap:14px;margin-top:20px;text-decoration:none;color:inherit}
+.founder img{border-radius:50%;object-fit:cover}.founder:hover strong{text-decoration:underline}
+@media(max-width:600px){.hero .note{font-size:14px;color:#383838}}
+.budget{background:#fff;border:1px solid #ccc;padding:20px;margin-top:24px;border-radius:20px}.budget summary{cursor:pointer;font-weight:700}.budget p{margin:12px 0}.budget select{padding:9px;font:inherit;border-radius:8px}.totals{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:18px}.totals output{color:#2823bc}
+#rotation{background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:#444;font:inherit;font-size:14px;cursor:pointer;padding:10px 0}
+:focus-visible{outline:3px solid #2521d6;outline-offset:4px;box-shadow:0 0 0 4px white}
 </style>
 </head>
 <body>
@@ -1227,7 +1234,7 @@
     <div class="hgrid">
       <div class="hhead">
         <div class="kick" data-i18n="hero_kick">Sites web, IA &amp; stratégie digitale · Belgique</div>
-        <h1 data-i18n="hero_h1"><span class="vh">Des sites web et applis, des outils IA automatisés et des stratégies digitales qui travaillent pour vous.</span><span aria-hidden="true"><span class="rot"><b class="on" data-svc="sites">Des sites web &amp; applis</b><b data-svc="auto">Des outils IA automatisés</b><b data-svc="strat">Des stratégies digitales</b></span><br><span class="u">qui travaillent pour vous.<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M4 10 Q 75 2, 150 8 T 296 6"/></svg></span></span></h1>
+        <h1 data-i18n="hero_h1"><span class="vh">Des sites web et applis, des outils IA automatisés et des stratégies digitales qui travaillent pour vous.</span><span aria-hidden="true"><span class="rot"><b class="on" data-svc="sites">Des sites web &amp; applis</b><b data-svc="auto">Des outils IA</b><b data-svc="strat">Des stratégies web</b></span><br><span class="u">qui travaillent pour vous.<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M4 10 Q 75 2, 150 8 T 296 6"/></svg></span></span></h1>
       </div>
       <div class="hvis">
         <svg class="hillu" viewBox="0 0 300 270" aria-hidden="true">
@@ -1246,6 +1253,7 @@
           <a class="btn ghost" href="work.html" data-track="cta_hero_work" data-i18n="hero_cta2">Voir nos réalisations</a>
         </div>
         <p class="note" data-i18n="hero_note">Environ 2 minutes. Le prix estimé s’affiche immédiatement, sans adresse e-mail.</p>
+        <button type="button" id="rotation" hidden data-i18n="pauseHero">Mettre en pause</button>
       </div>
       <nav class="hsvc" aria-label="Nos trois services">
         <a class="hrow on" data-svc="sites" href="websites.html" data-track="hero_card"><svg class="hm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#2823EE"/></svg><b data-i18n="hc1_t">Sites web &amp; applications</b><svg class="harr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hdw"><span class="hd" data-i18n="hc1_d">Site vitrine, petite application, hébergement et maintenance, identité visuelle.</span></span><i class="hbar" aria-hidden="true"></i></a>
@@ -1485,7 +1493,7 @@
         <p class="pk-once" data-i18n="pk_once">Création, une seule fois</p>
         <div class="pk-month"><b data-i18n="pk2_m">puis environ <span data-price="pro_m">50 €</span>/mois</b><small data-i18n="pk2_mn">Le mensuel couvre l'hébergement, le domaine, la surveillance et la maintenance.</small><strong data-i18n="year2">Première année ≈ <span data-price="pro_year">1 600 €</span></strong></div>
         <a class="pk-btn" href="#contact" data-pack-en="Pro" data-pack-fr="Pro" data-track="pack_pro"><span data-i18n="pk2_btn">Choisir Pro</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div><ul class="pk-list"><li data-i18n="pk2_i1">Tout l'Essentiel</li><li data-i18n="pk2_i2">Surveillance 24h/24, avec alerte en cas de panne</li><li data-i18n="pk2_i3">Je gère vos services en ligne pour vous</li><li data-i18n="pk2_i4">Maintenance technique illimitée</li><li data-i18n="pk2_i5">Une nouvelle fonctionnalité par trimestre</li></ul></div>
+        <div><ul class="pk-list"><li data-i18n="pk2_i1">Tout l'Essentiel</li><li data-i18n="pk2_i2">Surveillance 24h/24, avec alerte en cas de panne</li><li data-i18n="pk2_i3">Je gère vos services en ligne pour vous</li><li data-i18n="pk2_i4">Maintenance technique illimitée</li><li data-i18n="pk2_i5">Une fonctionnalité par trimestre, par exemple un filtre ou un formulaire, à convenir ensemble</li></ul></div>
       </article>
       <article class="pk rv">
         <div class="pk-top"><h3 data-i18n="pk3_name">Sur mesure</h3></div>
@@ -1497,6 +1505,10 @@
         <div><ul class="pk-list"><li data-i18n="pk3_i1">Boutique en ligne, réservation, espace membre</li><li data-i18n="pk3_i2">Des outils IA intégrés pour automatiser votre travail</li><li data-i18n="pk3_i3">Vos demandes suivies dans un CRM intégré (Odoo)</li><li data-i18n="pk3_i4">Modifications illimitées et nouvelles fonctionnalités</li><li data-i18n="pk3_i5">Un chatbot sur votre site</li><li data-i18n="pk3_i6">Des fonctionnalités ajoutées à votre site existant</li></ul></div>
       </article>
     </div>
+    <details class="budget" hidden><summary data-i18n="compareTitle">Comparer les budgets</summary>
+<p data-i18n="compareHelp">Création et mensualités indicatives, hors options. Les montants supposent des tarifs constants.</p>
+<label><span data-i18n="durationLabel">Durée en mois</span> <select id="duration"><option>12</option><option>24</option><option>36</option></select></label>
+<div class="totals" aria-live="polite"><b>Essentiel <output id="ess-total"></output></b><b>Pro <output id="pro-total"></output></b><b data-i18n="customBudget">Sur mesure · sur devis</b></div></details>
     <div class="pk-common rv"><span data-i18n="pk_c1">Un prix fixe, écrit avant de commencer</span><span data-i18n="pk_c2">Le code, les données et tous les accès sont à vous</span><span data-i18n="pk_c3">Pas de licence, pas de frais par utilisateur</span></div>
     <p class="pk-foot rv"><span data-i18n="pk_unsure">Pas sûr de la formule ?</span> <button class="pk-link" type="button" data-estimator="pricing" data-track="cta_estimate"><span data-i18n="pk_est">Estimez votre projet en deux minutes</span> →</button></p>
     <p class="pk-note" data-i18n="pk_note">Aucune TVA ne s'ajoute à ces prix : La Goffinerie est exonérée de TVA. Les montants mensuels sont indicatifs et confirmés par écrit.</p>
@@ -1538,6 +1550,7 @@
         <div class="kick rv" data-i18n="ct_kick">Contact</div>
         <h2 class="rv" data-i18n="ct_h2">Parlons de votre projet.</h2>
         <p class="sub rv" data-i18n="ct_sub">Un appel gratuit de 30 minutes ou un simple message : racontez-moi ce que vous voulez construire, je vous dirai honnêtement ce qui vaut la peine d'être fait.</p>
+        <a class="founder" href="about.html"><img src="../assets/simon.jpg" width="64" height="64" loading="lazy" alt="Simon Goffin" data-i18n-alt="simonAlt"><span><strong>Simon Goffin</strong><br><span data-i18n="founderLink">Fondateur · Découvrir mon parcours →</span></span></a>
         <div class="clinks rv">
           <a class="call" href="tel:+32479487608" data-track="cta_phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="vh" data-i18n="ct_call_l">Appeler le +32 479 48 76 08</span></a>
           <a class="wa" href="https://wa.me/32479487608" target="_blank" rel="noopener" data-track="cta_whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 8.1c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.8 2.6 2.3.3.1.4.1.6-.1l.6-.7c.2-.2.3-.2.6-.1l1.5.7c.3.1.4.2.4.4 0 .5-.2 1.1-.6 1.4-.4.4-1.2.6-2 .4-1.4-.4-3.2-1.5-4.4-3-.8-1-1.3-2.1-1.4-2.9-.1-.8.2-1.5.4-1.9z" fill="currentColor"/></svg><span class="vh" data-i18n="ct_wa_l">WhatsApp, +32 479 48 76 08 (nouvel onglet)</span></a>
@@ -1611,6 +1624,9 @@
    browser language; manual toggle top-right.
    ========================================================= */
 const FR = {
+  pauseHero:"Mettre en pause",
+ compareTitle:'Comparer les budgets', durationLabel:'Durée en mois', customBudget:'Sur mesure · sur devis', compareHelp:'Création et mensualités indicatives, hors options. Les montants supposent des tarifs constants.',
+  founderLink:"Fondateur · Découvrir mon parcours →", simonAlt:"Simon Goffin",
   title:"Sites web et automatisation IA pour PME belges — La Goffinerie",
   desc:"Sites web, applications, automatisation IA et SEO pour PME belges : trois formules, Essentiel dès {ess} et Pro dès {pro} TTC, Sur mesure sur devis. Tout vous appartient.",
   og_title:"La Goffinerie — Des sites web qui se mettent au travail",
@@ -1627,7 +1643,7 @@ const FR = {
   alt_v_m:"Virtual Coffee sur téléphone : l'entrée dans le café en 3D",
   nav_alive:"Services", nav_work:"Réalisations", nav_about:"À propos", nav_faq:"FAQ", nav_pricing:"Tarifs", nav_book:"Demander un devis", nav_call:"Appeler", skip:"Aller au contenu", nav_contact:"Contact",
   hero_kick:"Sites web, IA &amp; stratégie digitale · Belgique",
-  hero_h1:'<span class="vh">Des sites web et applis, des outils IA automatisés et des stratégies digitales qui travaillent pour vous.</span><span aria-hidden="true"><span class="rot"><b class="on" data-svc="sites">Des sites web &amp; applis</b><b data-svc="auto">Des outils IA automatisés</b><b data-svc="strat">Des stratégies digitales</b></span><br><span class="u">qui travaillent pour vous.<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M4 10 Q 75 2, 150 8 T 296 6"/></svg></span></span>',
+  hero_h1:'<span class="vh">Des sites web et applis, des outils IA automatisés et des stratégies digitales qui travaillent pour vous.</span><span aria-hidden="true"><span class="rot"><b class="on" data-svc="sites">Des sites web &amp; applis</b><b data-svc="auto">Des outils IA</b><b data-svc="strat">Des stratégies web</b></span><br><span class="u">qui travaillent pour vous.<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M4 10 Q 75 2, 150 8 T 296 6"/></svg></span></span>',
   hero_sub:'Un site qui vous amène des clients, puis des outils qui vous font gagner du temps. Dès <span data-price="ess">700 €</span> TTC, prix fixé par écrit. <strong>Tout vous appartient.</strong>',
   hero_cta1:"Estimer mon projet", hero_cta2:"Voir nos réalisations",
   hero_note:"Environ 2 minutes. Le prix estimé s’affiche immédiatement, sans adresse e-mail.",
@@ -1690,7 +1706,7 @@ const FR = {
   pk2_i2:"Surveillance 24h/24, avec alerte en cas de panne",
   pk2_i3:"Je gère vos services en ligne pour vous",
   pk2_i4:"Maintenance technique illimitée",
-  pk2_i5:"Une nouvelle fonctionnalité par trimestre",
+  pk2_i5:"Une fonctionnalité par trimestre, par exemple un filtre ou un formulaire, à convenir ensemble",
   pk3_name:"Sur mesure",
   pk3_sub:"Pour les projets avec des besoins spécifiques.",
   pk3_price:"Sur devis",
@@ -2094,6 +2110,11 @@ function onArrival(fn){
    hand-over, if any), or from the link in the estimate e-mail. Filled in at once, scrolled to and focused on load. */
 try{
   const q=new URLSearchParams(location.search);
+  const project=q.get('project'), subject=document.getElementById('f-subject');
+  if(['Bravo Reno','LazySyndic','Henry','Scrum Poker','Virtual Coffee'].includes(project) && !subject.value){
+    subject.value=(LANG==='fr'?'Projet similaire à ':'Project similar to ')+project;
+    onArrival(()=>toForm(null,'link',true));
+  }
   if(q.get('book')==='1'){
     q.delete('book'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);
     const pre=window.LGEstimator ? window.LGEstimator.takeHandoff() : null, f=prefill(pre);
@@ -2233,7 +2254,7 @@ const rvObs = new IntersectionObserver(es=>{
 },{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
 
-/* The hero: websites & apps → automated AI tools → digital strategies, every 3.5 s, paused while the tab is hidden.
+/* The hero: websites & apps → AI tools → digital strategies, every 3.5 s, paused while the tab is hidden.
    The service's block slides in, its logo shape grows and takes its pictogram, and its line opens in the list of
    services, where a thin bar of its colour fills during the 3.5 s (.turning on the hero runs the bar).
    Hovering or focusing a line shows that service and holds the turn until the pointer or the focus leaves the list.
@@ -2254,7 +2275,7 @@ function heroRot(){
   };
   const turn=()=>{
     clearInterval(heroRot.t); hero.classList.remove('turning');
-    if(RM || heroRot.held || document.hidden) return;
+    if(RM || heroRot.paused || heroRot.held || document.hidden) return;
     void hero.offsetWidth; hero.classList.add('turning');
     heroRot.t=setInterval(()=>show((i+1)%ws.length, true), 3500);
   };
@@ -2264,6 +2285,13 @@ function heroRot(){
   show(i, false); turn();
   if(heroRot.bound) return;
   heroRot.bound=true;
+  const toggle=document.getElementById('rotation');
+  toggle.hidden=RM;
+  toggle.addEventListener('click',()=>{
+    heroRot.paused=!heroRot.paused;
+    toggle.textContent=heroRot.paused?(LANG==='fr'?'Reprendre l’animation':'Resume animation'):(LANG==='fr'?'Mettre en pause':'Pause animation');
+    heroRot.turn();
+  });
   const list=hero.querySelector('.hsvc');
   rs.forEach(r=>{
     r.addEventListener('pointerenter', e=>{ if(e.pointerType==='mouse') heroRot.pick(r.dataset.svc); });
@@ -2280,5 +2308,18 @@ heroRot();
 <script src="../nav.js" defer></script>
 <script src="../site-state.js" defer></script>
 <script src="../consent.js" defer></script>
+<script>
+(()=>{
+ const box=document.querySelector('.budget'), months=box.querySelector('select');
+ const fmt=new Intl.NumberFormat(document.documentElement.lang==='fr'?'fr-BE':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+ function update(){
+   for(const name of ['essentiel','pro']){
+     const plan=window.LG_CONFIG.packages[name];
+     document.getElementById(name.slice(0,3)+'-total').value=fmt.format(plan.build+plan.monthly*Number(months.value));
+   }
+ }
+ months.addEventListener('change',update);update();box.hidden=false;
+})();
+</script>
 </body>
 </html>
