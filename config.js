@@ -39,3 +39,9 @@ window.LG_CONFIG = {
   },
   BOOKING_URL: ''
 };
+
+// Indicative first year: one build and twelve monthly payments.
+['essentiel', 'pro'].forEach(function(key){
+  var plan = window.LG_CONFIG.packages[key];
+  plan.firstYear = plan.build + 12 * plan.monthly;
+});

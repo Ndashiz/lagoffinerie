@@ -253,7 +253,8 @@
   function at(path){ return path.split('.').reduce(function(o,k){ return o==null ? undefined : o[k]; }, CFG); }
   /* The keys of data-price="…" and of data-price-tpl="… {key} …", and where config.js keeps each value.
      tools/prerender-prices.mjs reads this very object: keep it a plain literal of 'key':'path' pairs. */
-  var PRICE={ ess:'packages.essentiel.build', ess_m:'packages.essentiel.monthly',
+  var PRICE={ ess_year:'packages.essentiel.firstYear', pro_year:'packages.pro.firstYear',
+              ess:'packages.essentiel.build', ess_m:'packages.essentiel.monthly',
               pro:'packages.pro.build', pro_m:'packages.pro.monthly',
               seo:'addons.seo_google', hourly:'rates.hourly', pack:'rates.pack_price', pack_hours:'rates.pack_hours',
               domain:'rates.domain_per_year' };
@@ -742,11 +743,11 @@
     if(!noFocus){ var q=$('lg-est-q'); if(q) try{ q.focus({preventScroll:true}); }catch(e){} }
     if(STEP==='r') evOnce('estimator_result_shown', compute().quote ? 'quote' : 'range'); else evOnce('estimator_step', stepNo());
   }
-  /* « Étape 1 » alone: how many steps follow depends on the services ticked there. */
+  /* Service and project type can both change the remaining path. */
   function paintProg(){
     var t=TXT[lang()], p=path(), i=p.indexOf(STEP);
-    prog.textContent = STEP==='r' ? t.result : STEP==='1' ? fmt(t.step1, {n:1}) : fmt(t.step, {n:i+1, t:p.length});
-    bar.style.width = (STEP==='r' ? 100 : STEP==='1' ? 100/ORDER.length : (i+1)/p.length*100)+'%';
+    prog.textContent = STEP==='r' ? t.result : (STEP==='1' || STEP==='2') ? fmt(t.step1, {n:i+1}) : fmt(t.step, {n:i+1, t:p.length});
+    bar.style.width = (STEP==='r' ? 100 : (i+1)*100/((STEP==='1' || STEP==='2') ? ORDER.length : p.length))+'%';
   }
   function paintNext(){
     var t=TXT[lang()];
