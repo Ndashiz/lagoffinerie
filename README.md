@@ -100,11 +100,13 @@ generated from the English pages (see « French pages » below).
   template, never `llms.txt`. Keep it true when a service, a case, the contact details or the area change. No engine has
   said it reads it; it costs nothing and some AI tools fetch it.
 
-- **Cookies & Google Analytics**: `consent.js`, loaded by every page, asks before Google Analytics 4 runs: a banner
+- **Cookies, Google Analytics & Google Ads**: `consent.js`, loaded by every page, asks before Google Analytics 4 runs: a banner
   (Refuse and Accept alike, Customize opens a settings panel), `gtag.js` only loaded after « Accept », the choice in
   `lg_consent` for six months, « Cookie settings » added to every footer and a button on `cookies.html#choices`.
   `GA_ID` at the top of the file is the measurement id: empty, the whole thing is dormant. Pages send their own
   events through `window.lgGa()` (`generate_lead` from the contact form and the estimator). The events and the
-  setup on Google's side are in `docs/google-analytics.md`.
+  setup on Google's side are in `docs/google-analytics.md`. The same file holds the Google Ads conversion
+  measurement, a second and separate choice: `ADS_ID` and `ADS_LEAD` empty, it does not exist; set, a visitor who
+  accepts it lets Google Ads know that a request was sent (and nothing else, no remarketing). See `docs/google-ads.md`.
 
 Whatever changes in what the page measures must first be reflected in `cookies.html`.

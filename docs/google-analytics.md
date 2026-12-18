@@ -2,13 +2,15 @@
 
 The site part is done in `consent.js` (loaded by every page). It stays dormant until `GA_ID` holds a real
 measurement id: no banner, no « Cookie settings » link, nothing sent to Google, and `cookies.html` says that
-Google Analytics is not switched on. Once the id is in, it works like this:
+Google Analytics is not switched on. Google Ads has its own id and its own switch in the same file: see
+[`google-ads.md`](google-ads.md). Once the id is in, it works like this:
 
 - On the first visit a banner asks. **Refuse** and **Accept** look the same (two blue buttons); **Customize**
-  opens the settings panel (strictly necessary: always on; audience measurement: a switch, off by default).
+  opens the settings panel (strictly necessary: always on; audience measurement: a switch, off by default; advertising
+  measurement: a second switch, only when Google Ads is on).
 - Until « Accept », `gtag.js` is not even loaded (Consent Mode « basic »): no request to Google, no cookie.
   A Do Not Track / Global Privacy Control signal counts as a refusal and the banner is not shown.
-- The choice lives in `localStorage.lg_consent` (`{v, a, t}`) for six months, then the banner asks again.
+- The choice lives in `localStorage.lg_consent` (`{v, a, ad, t}`, `a` for Google Analytics) for six months, then the banner asks again.
   Bump `VERSION` in `consent.js` when the cookie policy adds a tool, so everybody is asked again.
 - « Cookie settings » / « Gérer les cookies » is added to every footer, next to « Cookies », and
   `cookies.html#choices` has a button and a status line. Withdrawing stops Google at once and deletes `_ga*`.
@@ -29,7 +31,8 @@ Google Analytics is not switched on. Once the id is in, it works like this:
 | `estimator_result_shown` | `detail`: `range` \| `quote` | the estimate is shown |
 | `estimator_to_booking` | | « book the call » from the estimate |
 
-Pages send their own events with `window.lgGa(name, params)`: it does nothing before consent.
+Pages send their own events with `window.lgGa(name, params)`: it does nothing before consent, and sends to
+Google Analytics only (`send_to: GA_ID`), whatever else the Google tag knows.
 
 ## On Google's side (once, about 15 minutes)
 

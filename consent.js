@@ -1,42 +1,59 @@
 /* =========================================================
    LA GOFFINERIE — consent.js (site v2.40)
-   The cookie choice and Google Analytics 4, loaded by every page.
-     · GA_ID below is the GA4 measurement id (G-…). Empty → this
-       file does nothing: no banner, no link, nothing sent to Google
-       (cookies.html then says that Google Analytics is not on).
-     · Nothing reaches Google before the visitor clicks « Accept »:
-       gtag.js is not even loaded until then (Consent Mode « basic »).
-       Refusing, or a Do Not Track / Global Privacy Control signal,
-       keeps Google out entirely; the site works the same.
+   The cookie choice, Google Analytics 4 and the Google Ads conversion
+   measurement, loaded by every page.
+     · GA_ID below is the GA4 measurement id (G-…); ADS_ID is the Google
+       Ads conversion id (AW-…) and ADS_LEAD the label of its « lead »
+       conversion action. A tool whose id is empty does not exist: no
+       switch for it, nothing sent. Both empty → this file does nothing:
+       no banner, no link, nothing sent to Google (cookies.html then
+       says that neither is on).
+     · Two separate choices: « audience measurement » (Google Analytics)
+       and « advertising measurement » (Google Ads). Nothing reaches
+       Google before the visitor accepts at least one: gtag.js is not
+       even loaded until then (Consent Mode « basic »). Refusing, or a
+       Do Not Track / Global Privacy Control signal, keeps Google out
+       entirely; the site works the same.
+     · Google Ads hears one thing, and only from who accepted it: a
+       request was sent (generate_lead → the ADS_LEAD conversion). No
+       remarketing hit, ad personalization always denied, nothing of
+       what the visitor typed. Google Analytics never serves ads: its
+       events go to GA_ID only.
      · The banner asks once. The choice is kept in localStorage
        lg_consent for 6 months, then asked again (or when VERSION
        changes: bump it when the policy adds a tool). It can be changed
        at any time from « Cookie settings », added by this file to
        every footer next to « Cookies », or from any [data-consent-open]
        element (the button of cookies.html).
-     · Withdrawing stops Google on the spot (ga-disable + consent
-       update) and deletes the _ga / _ga_* cookies.
+     · Withdrawing stops the tool on the spot (ga-disable + consent
+       update) and deletes its cookies (_ga / _ga_* for Google
+       Analytics, _gcl_* / _gac_* for Google Ads).
      · Simon's devices (localhost, lg_crew) send with traffic_type
        « internal » and debug_mode: GA's data filters keep them out of
-       the reports, DebugView still shows them.
+       the reports, DebugView still shows them. They never send the
+       Google Ads conversion.
      · Events: page_view (automatic), cta_click {cta_id} for any
        [data-track], contact_click {method} for tel:, mailto:, wa.me and
        LinkedIn links, and what the pages hand to window.lgGa(name,
        params): generate_lead {lead_source} (contact form sent, estimate
        e-mailed), estimator_open / estimator_result_shown /
        estimator_to_booking {detail}. Before consent lgGa drops them.
-   The storage key and the GA cookies are listed on cookies.html; the
-   setup on Google's side is in docs/google-analytics.md.
+   The storage key and the cookies are listed on cookies.html; the setup
+   on Google's side is in docs/google-analytics.md and docs/google-ads.md.
    ========================================================= */
 (function(){
   'use strict';
   var GA_ID='';                                         // the GA4 measurement id, e.g. 'G-AB12CD34EF'
-  var KEY='lg_consent', VERSION=1, KEEP=183*864e5;      // the choice, asked again after about six months
+  var ADS_ID='';                                        // the Google Ads conversion id, e.g. 'AW-1234567890'
+  var ADS_LEAD='';                                      // the label of the « lead » conversion action, e.g. 'AbC-D_efG-h12_34-567'
+  var KEY='lg_consent', VERSION=2, KEEP=183*864e5;      // the choice, asked again after about six months
   var COOKIE_LIFE=390*86400;                            // _ga and _ga_* live 13 months, not Google's default 2 years
   var root=document.documentElement;
   var T={
     en:{ kick:'Cookies', title:'Cookies? Only if you agree.',
          text:'With your agreement, I use <strong>Google Analytics</strong> to see which pages are read and which buttons are useful. It sets cookies and sends your visit to Google. Refusing changes nothing on the site. <a href="/cookies.html">Cookie policy</a>',
+         text_ads:'With your agreement, I use <strong>Google Ads</strong> to know which of my ads lead to a request. It sets cookies and tells Google about your visit. Refusing changes nothing on the site. <a href="/cookies.html">Cookie policy</a>',
+         text_both:'With your agreement, I use <strong>Google Analytics</strong> to see which pages are read and which buttons are useful, and <strong>Google Ads</strong> to know which of my ads lead to a request. Both set cookies and send your visit to Google. Refusing changes nothing on the site. <a href="/cookies.html">Cookie policy</a>',
          no:'Refuse', yes:'Accept', custom:'Customize',
          p_title:'Cookie settings',
          p_intro:'Choose what this site may store on your device. You can change your mind at any time with « Cookie settings », at the bottom of every page.',
@@ -44,16 +61,21 @@
          c1_p:'Your language, this choice, the estimator\'s answers for the tab. Kept in your browser, never sent to anyone, and no cookie.',
          c2_h:'Audience measurement · Google Analytics',
          c2_p:'Pages viewed, buttons clicked, the site that sent you, your device and an approximate location (from your IP address, which Google does not keep). Cookies <code>_ga</code> and <code>_ga_…</code>, 13 months. Processed by Google Ireland, possibly in the United States (EU-US Data Privacy Framework). Never used for advertising.',
+         c3_h:'Advertising measurement · Google Ads',
+         c3_p:'Tells Google Ads when one of my ads has led to a request: the contact form or the estimate was sent, never what you wrote in them. Cookies <code>_gcl_au</code> and <code>_gcl_aw</code>, 90 days. Received by Google Ireland, possibly in the United States (EU-US Data Privacy Framework). No advertising profile, and no ad that follows you from site to site.',
          p_no:'Refuse all', p_yes:'Accept all', p_save:'Save my choices', p_close:'Close',
          p_pol:'Everything in detail: <a href="/cookies.html">cookie policy</a>.',
          link:'Cookie settings',
-         st_off:'Google Analytics is not switched on on this site at the moment: there is nothing to accept or refuse.',
-         st_none:'You have not chosen yet: Google Analytics stays off until you accept.',
-         st_signal:'Your browser sends a privacy signal (Do Not Track or Global Privacy Control): Google Analytics stays off unless you switch it on yourself.',
-         st_yes:'Your choice: Google Analytics <strong>accepted</strong> on {d}.',
-         st_no:'Your choice: Google Analytics <strong>refused</strong> on {d}.' },
+         st_off:'Neither Google Analytics nor Google Ads is switched on on this site at the moment: there is nothing to accept or refuse.',
+         st_none:'You have not chosen yet: Google\'s measurement tools stay off until you accept.',
+         st_signal:'Your browser sends a privacy signal (Do Not Track or Global Privacy Control): Google\'s measurement tools stay off unless you switch them on yourself.',
+         st_choice:'Your choice of {d}: {l}.', n_ga:'Google Analytics', n_ads:'Google Ads', w_yes:'accepted', w_no:'refused',
+         st_ga_off:'Google Analytics is not switched on on this site at the moment.',
+         st_ads_off:'Google Ads is not switched on on this site at the moment.' },
     fr:{ kick:'Cookies', title:'Des cookies ? Seulement si vous êtes d\'accord.',
          text:'Avec votre accord, j\'utilise <strong>Google Analytics</strong> pour savoir quelles pages sont lues et quels boutons servent. Il dépose des cookies et transmet votre visite à Google. Refuser ne change rien au site. <a href="/fr/cookies.html">Politique cookies</a>',
+         text_ads:'Avec votre accord, j\'utilise <strong>Google Ads</strong> pour savoir lesquelles de mes annonces amènent une demande. Il dépose des cookies et signale votre visite à Google. Refuser ne change rien au site. <a href="/fr/cookies.html">Politique cookies</a>',
+         text_both:'Avec votre accord, j\'utilise <strong>Google Analytics</strong> pour savoir quelles pages sont lues et quels boutons servent, et <strong>Google Ads</strong> pour savoir lesquelles de mes annonces amènent une demande. Tous deux déposent des cookies et transmettent votre visite à Google. Refuser ne change rien au site. <a href="/fr/cookies.html">Politique cookies</a>',
          no:'Refuser', yes:'Accepter', custom:'Personnaliser',
          p_title:'Gérer les cookies',
          p_intro:'Choisissez ce que ce site peut enregistrer sur votre appareil. Vous pouvez changer d\'avis à tout moment avec « Gérer les cookies », en bas de chaque page.',
@@ -61,24 +83,36 @@
          c1_p:'Votre langue, ce choix-ci, les réponses de l\'outil d\'estimation pour l\'onglet. Gardés dans votre navigateur, jamais envoyés à personne, et sans cookie.',
          c2_h:'Mesure d\'audience · Google Analytics',
          c2_p:'Pages vues, boutons cliqués, le site qui vous a envoyé ici, votre appareil et une localisation approximative (déduite de votre adresse IP, que Google ne conserve pas). Cookies <code>_ga</code> et <code>_ga_…</code>, 13 mois. Traité par Google Ireland, éventuellement aux États-Unis (cadre de protection des données UE-États-Unis). Jamais utilisé pour la publicité.',
+         c3_h:'Mesure publicitaire · Google Ads',
+         c3_p:'Indique à Google Ads qu\'une de mes annonces a mené à une demande : le formulaire de contact ou l\'estimation a été envoyé, jamais ce que vous y avez écrit. Cookies <code>_gcl_au</code> et <code>_gcl_aw</code>, 90 jours. Reçu par Google Ireland, éventuellement aux États-Unis (cadre de protection des données UE-États-Unis). Aucun profil publicitaire, et aucune annonce qui vous suit de site en site.',
          p_no:'Tout refuser', p_yes:'Tout accepter', p_save:'Enregistrer mes choix', p_close:'Fermer',
          p_pol:'Tout le détail : <a href="/fr/cookies.html">politique relative aux cookies</a>.',
          link:'Gérer les cookies',
-         st_off:'Google Analytics n\'est pas activé sur ce site pour le moment : il n\'y a rien à accepter ni à refuser.',
-         st_none:'Vous n\'avez pas encore choisi : Google Analytics reste éteint tant que vous n\'acceptez pas.',
-         st_signal:'Votre navigateur envoie un signal de confidentialité (Do Not Track ou Global Privacy Control) : Google Analytics reste éteint, sauf si vous l\'activez vous-même.',
-         st_yes:'Votre choix : Google Analytics <strong>accepté</strong> le {d}.',
-         st_no:'Votre choix : Google Analytics <strong>refusé</strong> le {d}.' }
+         st_off:'Ni Google Analytics ni Google Ads ne sont activés sur ce site pour le moment : il n\'y a rien à accepter ni à refuser.',
+         st_none:'Vous n\'avez pas encore choisi : les outils de mesure de Google restent éteints tant que vous n\'acceptez pas.',
+         st_signal:'Votre navigateur envoie un signal de confidentialité (Do Not Track ou Global Privacy Control) : les outils de mesure de Google restent éteints, sauf si vous les activez vous-même.',
+         st_choice:'Votre choix du {d} : {l}.', n_ga:'Google Analytics', n_ads:'Google Ads', w_yes:'accepté', w_no:'refusé',
+         st_ga_off:'Google Analytics n\'est pas activé sur ce site pour le moment.',
+         st_ads_off:'Google Ads n\'est pas activé sur ce site pour le moment.' }
   };
   function L(){ return root.lang==='fr' ? 'fr' : 'en'; }
   function t(k){ return T[L()][k]; }
 
-  var ON=/^G-[A-Z0-9]{4,}$/.test(GA_ID);
-  var started=false;
-  /* the pages call it without waiting for this file: a no-op until Google Analytics runs */
+  var GA_ON=/^G-[A-Z0-9]{4,}$/.test(GA_ID), ADS_ON=/^AW-[0-9]{6,}$/.test(ADS_ID), ON=GA_ON || ADS_ON;
+  var TEXT=GA_ON && ADS_ON ? 'text_both' : ADS_ON ? 'text_ads' : 'text';   // the banner names the tools that exist
+  var started=false, gaSet=false, adsSet=false, adsLive=false;            // gtag.js loaded; each tool configured; Google Ads accepted
+  /* the pages call it without waiting for this file: a no-op until the visitor has accepted */
   window.lgGa=function(name, params){
-    if(!started || window['ga-disable-'+GA_ID]) return;
-    try{ window.gtag('event', name, params||{}); }catch(e){}
+    if(!started) return;
+    try{
+      if(gaSet && !window['ga-disable-'+GA_ID]){
+        var p={send_to:GA_ID};                            // to Google Analytics only, never to Google Ads
+        for(var k in (params||{})) p[k]=params[k];
+        window.gtag('event', name, p);
+      }
+      /* the one thing Google Ads hears: a request was sent */
+      if(name==='generate_lead' && adsLive && ADS_LEAD && !crew()) window.gtag('event', 'conversion', {send_to:ADS_ID+'/'+ADS_LEAD});
+    }catch(e){}
   };
 
   if(!ON || !document.body){
@@ -97,7 +131,7 @@
   function read(){
     try{
       var c=JSON.parse(localStorage.getItem(KEY)||'null');
-      if(c && c.v===VERSION && typeof c.a==='boolean' && typeof c.t==='number' && Date.now()-c.t < KEEP) return c;
+      if(c && c.v===VERSION && typeof c.a==='boolean' && typeof c.ad==='boolean' && typeof c.t==='number' && Date.now()-c.t < KEEP) return c;
     }catch(e){}
     return MEM;
   }
@@ -106,41 +140,53 @@
     try{ return localStorage.getItem('lg_crew')==='1'; }catch(e){ return false; }
   }
 
-  /* ---------- Google Analytics: loaded on « Accept », never before ---------- */
-  function startGa(){
-    window['ga-disable-'+GA_ID]=false;
-    if(started){ window.gtag('consent', 'update', {analytics_storage:'granted'}); return; }
-    started=true;
-    window.dataLayer=window.dataLayer || [];
-    window.gtag=window.gtag || function(){ window.dataLayer.push(arguments); };
-    window.gtag('consent', 'default', {analytics_storage:'granted', ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
-    window.gtag('js', new Date());
-    var cfg={ allow_google_signals:false, allow_ad_personalization_signals:false,
-              cookie_expires:COOKIE_LIFE, cookie_flags:'SameSite=Lax'+(location.protocol==='https:' ? ';Secure' : '') };
-    if(crew()){ cfg.traffic_type='internal'; cfg.debug_mode=true; }
-    window.gtag('config', GA_ID, cfg);
-    var s=document.createElement('script');
-    s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(GA_ID);
-    document.head.appendChild(s);
-  }
-  function stopGa(){
-    window['ga-disable-'+GA_ID]=true;
-    if(started) window.gtag('consent', 'update', {analytics_storage:'denied'});
-    /* GA writes on the registrable domain (.lagoffinerie.be): try the host and each of its parents */
-    var names=document.cookie.split(';').map(function(c){ return c.split('=')[0].trim(); })
-      .filter(function(n){ return n==='_ga' || n.indexOf('_ga_')===0; });
+  /* ---------- Google: loaded on the first « yes », never before; each tool follows its own switch ---------- */
+  function wipe(mine){
+    /* Google writes on the registrable domain (.lagoffinerie.be): try the host and each of its parents */
+    var names=document.cookie.split(';').map(function(c){ return c.split('=')[0].trim(); }).filter(mine);
     if(!names.length) return;
     var parts=location.hostname.split('.'), domains=[''];
     for(var i=0;i<parts.length-1;i++) domains.push('.'+parts.slice(i).join('.'));
     names.forEach(function(n){ domains.forEach(function(d){ document.cookie=n+'=; Max-Age=0; path=/'+(d ? '; domain='+d : ''); }); });
   }
+  function apply(c){
+    var a=GA_ON && !!(c && c.a), ad=ADS_ON && !!(c && c.ad), load=false;
+    if(GA_ON) window['ga-disable-'+GA_ID]=!a;
+    adsLive=ad;
+    var state={analytics_storage:a ? 'granted' : 'denied', ad_storage:ad ? 'granted' : 'denied',
+               ad_user_data:ad ? 'granted' : 'denied', ad_personalization:'denied'};
+    if(started) window.gtag('consent', 'update', state);
+    else if(a || ad){
+      started=load=true;
+      window.dataLayer=window.dataLayer || [];
+      window.gtag=window.gtag || function(){ window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', state);
+      window.gtag('js', new Date());
+    }
+    if(a && !gaSet){
+      gaSet=true;
+      var cfg={ allow_google_signals:false, allow_ad_personalization_signals:false,
+                cookie_expires:COOKIE_LIFE, cookie_flags:'SameSite=Lax'+(location.protocol==='https:' ? ';Secure' : '') };
+      if(crew()){ cfg.traffic_type='internal'; cfg.debug_mode=true; }
+      window.gtag('config', GA_ID, cfg);
+    }
+    /* Google Ads: the click id of the ad is kept (_gcl_*) so the conversion can be counted; no page hit, no remarketing */
+    if(ad && !adsSet){ adsSet=true; window.gtag('config', ADS_ID, {send_page_view:false, allow_ad_personalization_signals:false}); }
+    if(load){
+      var s=document.createElement('script');
+      s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(a ? GA_ID : ADS_ID);
+      document.head.appendChild(s);
+    }
+    if(GA_ON && !a) wipe(function(n){ return n==='_ga' || n.indexOf('_ga_')===0; });
+    if(ADS_ON && !ad) wipe(function(n){ return n.indexOf('_gcl_')===0 || n.indexOf('_gac_')===0; });
+  }
 
-  function choose(a){
-    var c={v:VERSION, a:!!a, t:Date.now()};
+  function choose(a, ad){
+    var c={v:VERSION, a:GA_ON && !!a, ad:ADS_ON && !!ad, t:Date.now()};
     MEM=c;
     try{ localStorage.setItem(KEY, JSON.stringify(c)); }catch(e){}
     hideBanner(); closePanel();
-    if(c.a) startGa(); else stopGa();
+    apply(c);
     paint();
   }
 
@@ -212,7 +258,7 @@
     banner=el('section', 'lg-cc', null, {'aria-labelledby':'lg-cc-t'});
     banner.appendChild(el('div', 'lg-cc-kick', 'kick'));
     banner.appendChild(el('h2', '', 'title', {id:'lg-cc-t'}));
-    banner.appendChild(el('p', '', 'text'));
+    banner.appendChild(el('p', '', TEXT));
     var row=el('div', 'lg-cc-row');
     row.appendChild(el('button', 'lg-cc-btn', 'no', {type:'button', 'data-cc':'no', 'data-track':'consent_refuse'}));
     row.appendChild(el('button', 'lg-cc-btn', 'yes', {type:'button', 'data-cc':'yes', 'data-track':'consent_accept'}));
@@ -221,15 +267,15 @@
     banner.addEventListener('click', function(e){
       var b=e.target.closest('[data-cc]'); if(!b) return;
       var k=b.getAttribute('data-cc');
-      if(k==='custom') openPanel(b); else choose(k==='yes');
+      if(k==='custom') openPanel(b); else choose(k==='yes', k==='yes');
     });
     document.body.insertBefore(banner, document.body.firstChild);   // first in the tab order
     paint();
   }
   function hideBanner(){ if(banner) banner.hidden=true; }
 
-  /* ---------- the panel: the two categories, the switch, refuse / accept / save ---------- */
-  var panel=null, sw=null, lastFocus=null;
+  /* ---------- the panel: what is always on, a switch per tool that exists, refuse / accept / save ---------- */
+  var panel=null, swGa=null, swAds=null, lastFocus=null;
   function buildPanel(){
     panel=el('div', 'lg-ccp', null, {role:'dialog', 'aria-modal':'true', 'aria-labelledby':'lg-ccp-t'});
     panel.hidden=true;
@@ -242,13 +288,19 @@
     var c1=el('div', 'lg-ccp-cat'), h1=el('div', 'lg-ccp-head');
     h1.appendChild(el('h3', '', 'c1_h')); h1.appendChild(el('span', 'lg-ccp-always', 'c1_on'));
     c1.appendChild(h1); c1.appendChild(el('p', '', 'c1_p'));
-    var c2=el('div', 'lg-ccp-cat'), h2=el('div', 'lg-ccp-head'), lab=el('label', 'lg-sw');
-    h2.appendChild(el('h3', '', 'c2_h', {id:'lg-ccp-ga'}));
-    sw=el('input', '', null, {type:'checkbox', role:'switch', 'aria-labelledby':'lg-ccp-ga'});
-    lab.appendChild(sw); lab.appendChild(el('span'));
-    h2.appendChild(lab);
-    c2.appendChild(h2); c2.appendChild(el('p', '', 'c2_p'));
-    card.appendChild(c1); card.appendChild(c2);
+    card.appendChild(c1);
+    function tool(h, p, id){                              // a category with its switch; returns the switch
+      var c=el('div', 'lg-ccp-cat'), hd=el('div', 'lg-ccp-head'), lab=el('label', 'lg-sw');
+      hd.appendChild(el('h3', '', h, {id:id}));
+      var i=el('input', '', null, {type:'checkbox', role:'switch', 'aria-labelledby':id});
+      lab.appendChild(i); lab.appendChild(el('span'));
+      hd.appendChild(lab);
+      c.appendChild(hd); c.appendChild(el('p', '', p));
+      card.appendChild(c);
+      return i;
+    }
+    if(GA_ON) swGa=tool('c2_h', 'c2_p', 'lg-ccp-ga');
+    if(ADS_ON) swAds=tool('c3_h', 'c3_p', 'lg-ccp-ads');
     var row=el('div', 'lg-ccp-row');
     row.appendChild(el('button', 'lg-cc-btn', 'p_no', {type:'button', 'data-cc':'no', 'data-track':'consent_refuse'}));
     row.appendChild(el('button', 'lg-cc-btn', 'p_yes', {type:'button', 'data-cc':'yes', 'data-track':'consent_accept'}));
@@ -261,8 +313,8 @@
       var b=e.target.closest('[data-cc]'); if(!b) return;
       var k=b.getAttribute('data-cc');
       if(k==='close') closePanel();
-      else if(k==='save') choose(sw.checked);
-      else choose(k==='yes');
+      else if(k==='save') choose(swGa && swGa.checked, swAds && swAds.checked);
+      else choose(k==='yes', k==='yes');
     });
     panel.addEventListener('keydown', function(e){
       if(e.key==='Escape'){ e.preventDefault(); closePanel(); return; }
@@ -279,11 +331,12 @@
   function openPanel(from){
     if(!panel) buildPanel();
     var c=read();
-    sw.checked=!!(c && c.a);
+    if(swGa) swGa.checked=!!(c && c.a);
+    if(swAds) swAds.checked=!!(c && c.ad);
     lastFocus=from || document.activeElement;
     hideBanner();
     panel.hidden=false; root.classList.add('lg-ccp-on');
-    try{ sw.focus({preventScroll:true}); }catch(e){}
+    try{ (swGa || swAds).focus({preventScroll:true}); }catch(e){}
   }
   function closePanel(){
     if(!panel || panel.hidden) return;
@@ -307,7 +360,7 @@
 
   /* ---------- what Google Analytics hears, once accepted ---------- */
   document.addEventListener('click', function(e){
-    if(!started || !e.target.closest) return;
+    if(!gaSet || !e.target.closest) return;
     var tr=e.target.closest('[data-track]');
     if(tr) window.lgGa('cta_click', {cta_id:tr.getAttribute('data-track')});
     var a=e.target.closest('a[href]'); if(!a) return;
@@ -323,15 +376,20 @@
     var c=read(), s;
     if(c){
       var d=new Date(c.t).toLocaleDateString(L()==='fr' ? 'fr-BE' : 'en-GB', {day:'numeric', month:'long', year:'numeric'});
-      s=t(c.a ? 'st_yes' : 'st_no').replace('{d}', d);
+      var l=[];
+      if(GA_ON) l.push(t('n_ga')+' <strong>'+t(c.a ? 'w_yes' : 'w_no')+'</strong>');
+      if(ADS_ON) l.push(t('n_ads')+' <strong>'+t(c.ad ? 'w_yes' : 'w_no')+'</strong>');
+      s=t('st_choice').replace('{d}', d).replace('{l}', l.join(', '));
     } else s=t(SIGNAL ? 'st_signal' : 'st_none');
+    if(!GA_ON) s+=' '+t('st_ga_off');
+    if(!ADS_ON) s+=' '+t('st_ads_off');
     [].forEach.call(document.querySelectorAll('[data-consent-status]'), function(n){ n.innerHTML=s; });
   }
 
   /* ---------- start ---------- */
   var c0=read();
-  if(c0 && c0.a) startGa();
-  else if(!c0 && !SIGNAL) showBanner();               // a privacy signal counts as a refusal: no question asked
+  if(c0) apply(c0);
+  else if(!SIGNAL) showBanner();               // a privacy signal counts as a refusal: no question asked
   paint();
   if(window.MutationObserver) new MutationObserver(paint).observe(root, {attributes:true, attributeFilter:['lang']});
   /* a choice made in another tab applies here too */
@@ -339,7 +397,7 @@
     if(e.key!==KEY) return;
     var c=read(); if(!c) return;
     hideBanner(); closePanel();
-    if(c.a) startGa(); else stopGa();
+    apply(c);
     paint();
   });
 })();
