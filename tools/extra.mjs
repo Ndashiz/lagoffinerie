@@ -19,9 +19,12 @@ function write(lang, slug, title, desc, content, type = "Article") {
     nl = lang === "nl",
     home = fr ? "/fr/" : nl ? "/nl/" : "/",
     path = nl ? home : "/read/" + lang + "/" + slug + ".html";
-  const url = base + path,
-    other = fr ? "en" : "fr",
-    otherUrl = path.replace("/" + lang + "/", "/" + other + "/");
+  const url = base + path;
+  const languages = ["en", "fr", "nl"].map(code => {
+    const target = code === "nl" ? "/nl/" : nl ? (code === "fr" ? "/fr/" : "/?lang=en") : path.replace("/"+lang+"/", "/"+code+"/");
+    const state = code === lang ? ' aria-current="page"' : '';
+    return `<a href="${target}" lang="${code}" hreflang="${code}"${state}>${code.toUpperCase()}</a>`;
+  }).join("");
   const contact = nl ? "mailto:info@lagoffinerie.be" : home + "#contact";
   const back = fr ? "Accueil" : nl ? "Start" : "Home",
     quote = fr
@@ -86,8 +89,8 @@ function write(lang, slug, title, desc, content, type = "Article") {
   const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · La Goffinerie</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${alt}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${base}/assets/og.png">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/read/layout.css"><script type="application/ld+json">${JSON.stringify(data)}</script></head>
-<body><header><a class="brand" href="${home}"><img width="34" height="34" src="/favicon.svg" alt="">La Goffinerie</a><nav>${nl ? '<a href="/?lang=en">EN</a> <a href="/fr/">FR</a>' : `<a href="${otherUrl}" lang="${other}">${other.toUpperCase()}</a>`} <a href="${home}#contact">Contact ↗</a></nav></header>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/read/layout.css?v=251"><script type="application/ld+json">${JSON.stringify(data)}</script></head>
+<body><header><a class="brand" href="${home}"><img width="34" height="34" src="/favicon.svg" alt="">La Goffinerie</a><nav><span class="languages">${languages}</span> <a href="${home}#contact">Contact ↗</a></nav></header>
 <main><p class="label">${fr ? "Belgique" : nl ? "België" : "Belgium"} / ${type === "CreativeWork" ? (fr ? "Réalisations" : "Work") : type === "Article" ? (fr ? "Conseils" : "Guides") : "La Goffinerie"}</p><h1>${esc(title)}</h1><p class="intro">${esc(desc)}</p>${content}
 <a class="primary" href="${contact}">${quote} →</a></main>
 <footer><a href="${home}">${back}</a>${nl ? "" : `<a href="${home}work.html">${fr ? "Réalisations" : "Work"}</a><a href="/read/${lang}/guide.html">${fr ? "Conseils" : "Guides"}</a>`}<a href="${nl ? "/" : home}donnees-personnelles.html">${fr ? "Vie privée" : "Privacy"}</a><a href="${nl ? "/" : home}mentions-legales.html">${fr ? "Mentions légales" : nl ? "Legal (EN)" : "Legal"}</a></footer></body></html>\n`;

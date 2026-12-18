@@ -139,3 +139,8 @@ output {
     --blue: #b2b4ff;
   }
 }
+.languages {display:inline-flex;overflow:hidden;border:1px solid currentColor;border-radius:999px}
+.languages a {padding:8px 11px;font:600 12px monospace;letter-spacing:.06em;text-decoration:none;color:var(--ink)}
+.languages a[aria-current] {background:var(--ink);color:var(--paper)}
+.languages a:hover {text-decoration:underline}
+.languages a:focus-visible {outline-offset:-3px}
