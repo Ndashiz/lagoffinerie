@@ -43,7 +43,7 @@
    ========================================================= */
 (function(){
   'use strict';
-  var GA_ID='';                                         // the GA4 measurement id, e.g. 'G-AB12CD34EF'
+  var GA_ID='G-BZ0HBNF78Q';                             // the GA4 measurement id
   var ADS_ID='';                                        // the Google Ads conversion id, e.g. 'AW-1234567890'
   var ADS_LEAD='';                                      // the label of the « lead » conversion action, e.g. 'AbC-D_efG-h12_34-567'
   var KEY='lg_consent', VERSION=2, KEEP=183*864e5;      // the choice, asked again after about six months
