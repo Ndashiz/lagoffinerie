@@ -152,8 +152,6 @@
   var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st);
 
   var nav=document.querySelector('.topnav'); if(!nav) return;
-  const switcher=nav.querySelector('.langsw');
-  if(switcher) switcher.insertAdjacentHTML('beforeend','<a class="nl-link" lang="nl" href="/nl/">NL</a>');
   var root=document.documentElement;
   var trig=nav.querySelector('.nsvc');
   var lang=function(){ return root.lang==='fr' ? 'fr' : 'en'; };

@@ -80,7 +80,7 @@
   footer .flinks a:hover{color:var(--ink);border-color:var(--blue);}
   @media(max-width:640px){table,thead,tbody,tr,th,td{display:block;} thead{display:none;} td{border-top:0;padding:4px 12px;} tr{border-top:1px solid var(--line);padding:8px 0;} td:first-child{padding-top:10px;} td:last-child{padding-bottom:10px;}}
 </style>
-<link rel="stylesheet" href="/enhance.css">
+<link rel="stylesheet" href="/enhance.css?v=251">
 </head>
 <body>
 <nav class="topnav">
@@ -97,6 +97,7 @@
       <div class="langsw" role="group" aria-label="Langue">
         <button id="lang-en" onclick="setLang('en')">EN</button>
         <button id="lang-fr" onclick="setLang('fr')">FR</button>
+        <a class="nl-link" lang="nl" hreflang="nl" href="/nl/">NL</a>
       </div>
       <a class="back" href="./" data-i18n="back">← Retour</a>
     </div>
@@ -224,7 +225,7 @@ function setLang(l, init){
   setLang(l, true);
 })();
 </script>
-<script src="../nav.js" defer></script>
+<script src="../nav.js?v=251" defer></script>
 <script src="../site-state.js" defer></script>
 <script src="../consent.js" defer></script>
 </body>

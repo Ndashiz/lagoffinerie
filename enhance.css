@@ -1,8 +1,10 @@
 /* Shared interaction and contrast rules. */
 .nl-link {
-  font: 600 12px monospace;
-  align-self: center;
-  padding: 8px;
+  font: 600 11.5px var(--mono, monospace);
+  letter-spacing: .06em;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
   color: inherit;
   text-decoration: none;
 }
@@ -337,3 +339,7 @@ html.js .mstep:not(.on) :is(.ml, h3, p, .mn) {
 #nl-offer[hidden] {
   display: none;
 }
+
+.langsw .nl-link:focus-visible {outline-offset:-3px}
+html.floated .topnav .langsw .nl-link {color:rgba(250,248,242,.85)}
+.nl-link:hover {text-decoration:underline}

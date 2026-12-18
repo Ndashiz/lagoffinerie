@@ -188,7 +188,7 @@
 .similar{display:inline-block;margin-top:24px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px}
 #virtualcoffee .badge{border:1px dashed currentColor}
 </style>
-<link rel="stylesheet" href="/enhance.css">
+<link rel="stylesheet" href="/enhance.css?v=251">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -212,6 +212,7 @@
       <div class="langsw" role="group" aria-label="Language">
         <button id="lang-en" onclick="setLang('en')" aria-pressed="false">EN</button>
         <button id="lang-fr" onclick="setLang('fr')" aria-pressed="false">FR</button>
+        <a class="nl-link" lang="nl" hreflang="nl" href="/nl/">NL</a>
       </div>
       <a class="btn primary nquote" href="./#pricing" data-estimator="nav"><svg class="ndoc" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.2L12.5 5v9.25H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 1.75V5.2h3.4M6.3 8.4h3.9M6.3 11h3.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span data-i18n="nav_book">Get a quote</span></a>
     </div>
@@ -530,7 +531,7 @@ const rvObs=new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting
 document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
 addEventListener('scroll',()=>{ document.documentElement.classList.toggle('scrolled', scrollY>8); },{passive:true});
 </script>
-<script src="nav.js" defer></script>
+<script src="nav.js?v=251" defer></script>
 <script src="site-state.js" defer></script>
 <script src="consent.js" defer></script>
 <script>
