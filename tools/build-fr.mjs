@@ -24,7 +24,7 @@
        language field set to fr, and the few aria-labels no dictionary carries (ARIA below);
      · in the head: FR.title, FR.desc as the description (a {key} in it is a price, see
        prerender-prices.mjs), FR.og_title (else FR.title), FR.og_desc (else FR.desc), og:locale
-       fr_BE, canonical and og:url on itself, hreflang en / fr / x-default (= en);
+       fr_BE, canonical and og:url on itself, hreflang en / fr / x-default (= fr);
      · JSON-LD in French: FAQPage questions and answers from FR.qN / FR.aN, Service from FR.ld_name,
        FR.ld_type and FR.ld_desc, ProfilePage FR.ld_job, and the url of the page itself;
      · its relative URLs: links between pages are kept (every page here has its French twin, so
@@ -60,7 +60,7 @@ const alternates = (file, indent) => [
   `<link rel="alternate" hreflang="en" href="${url(file, 'en')}">`,
   `<link rel="alternate" hreflang="fr" href="${url(file, 'fr')}">`,
   `<link rel="alternate" hreflang="nl" href="${url(file, 'nl')}">`,
-  `<link rel="alternate" hreflang="x-default" href="${url(file, 'en')}">`
+  `<link rel="alternate" hreflang="x-default" href="${url(file, 'fr')}">`
 ].map((l) => indent + l).join('\n');
 
 /* ---------- reading a page ---------- */
@@ -275,7 +275,7 @@ function sitemap(src, problem) {
     const file = PAGES.find((f) => loc === url(f, 'en'));
     if (!file) { out.push(b[0]); continue; }
     const ind = b[1] + '  ';
-    const links = ['en', 'fr', 'nl', 'x-default'].map((h) => `${ind}<xhtml:link rel="alternate" hreflang="${h}" href="${url(file, h === 'x-default' ? 'en' : h)}"/>`).join('\n');
+    const links = ['en', 'fr', 'nl', 'x-default'].map((h) => `${ind}<xhtml:link rel="alternate" hreflang="${h}" href="${url(file, h === 'x-default' ? 'fr' : h)}"/>`).join('\n');
     let en = b[0].replace(/[ \t]*<xhtml:link [^>]*\/>\n/g, '');
     en = en.replace(/^[ \t]*(?:<image:image>|<\/url>)/m, (line) => links + '\n' + line);   // before the images
     out.push(en, en.replace(`<loc>${url(file, 'en')}</loc>`, `<loc>${url(file, 'nl')}</loc>`), en.replace(`<loc>${url(file, 'en')}</loc>`, `<loc>${url(file, 'fr')}</loc>`));

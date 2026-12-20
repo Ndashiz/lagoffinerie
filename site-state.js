@@ -107,14 +107,8 @@
     +'@media (prefers-reduced-motion: reduce){.lg-w-arm,.lg-w-body,.lg-w-sparks,.lg-w-sign{animation:none;}.lg-w-arm{transform:rotate(-12deg);}.lg-w-sparks{opacity:0;}}';
   var style=document.createElement('style'); style.textContent=CSS; document.head.appendChild(style);
 
-  /* The page's language (<html lang>: French under fr/, or as the page's setLang() chose); else English by default,
-     French only when the visitor picked it on the site: ?lang=fr, or the lg_lang choice the pages save. */
-  function lang(){
-    if(root.lang==='nl' || root.lang==='fr' || root.lang==='en') return root.lang;
-    var l=null; try{ l=new URLSearchParams(location.search).get('lang'); }catch(e){}
-    if(l!=='en' && l!=='fr'){ try{ l=localStorage.getItem('lg_lang'); }catch(e){ l=null; } }
-    return l==='fr' ? 'fr' : 'en';
-  }
+  // The shared language router has already selected the document locale.
+  function lang(){ return ['fr','nl','en'].includes(root.lang) ? root.lang : 'fr'; }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function loc(v){ if(!v) return {fr:'',en:''}; if(typeof v==='string') return {fr:v,en:v}; return {nl:String(v.nl||''),fr:String(v.fr||''), en:String(v.en||'')}; }
   function pick(t,L){ return (t[L]||t.fr||t.en||'').trim(); }

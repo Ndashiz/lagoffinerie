@@ -183,7 +183,7 @@
     loading=true;
     var href=el.getAttribute('href'), from=el.getAttribute('data-estimator')||'nav', svc=el.getAttribute('data-estimator-service');
     (window.LG_CONFIG ? Promise.resolve() : loadScript(files+'config.js'))
-      .then(function(){ return window.LGEstimator ? null : loadScript(files+'estimator.js?v=253'); })
+      .then(function(){ return window.LGEstimator ? null : loadScript(files+'estimator.js?v=254'); })
       .then(function(){ if(!window.LGEstimator) throw new Error('estimator'); window.LGEstimator.open(from, svc); })
       .catch(function(){ loading=false; location.href=href || ((base||'./')+'#pricing'); });
   });

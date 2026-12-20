@@ -25,7 +25,7 @@ for (const [loc, html] of byURL) {
   const language = current.pathname.match(/^\/(?:read\/)?(fr|nl|en)\//)?.[1] || "en";
   assert(html.includes('<html lang="' + language + '">'), "Language " + loc);
   for (const code of ["en", "fr", "nl", "x-default"]) {
-    const lang = code === "x-default" ? "en" : code;
+    const lang = code === "x-default" ? "fr" : code;
     const prefix = read ? "/read/" + lang + "/" : lang === "en" ? "/" : "/" + lang + "/";
     const target = current.origin + prefix + content;
     assert(byURL.has(target), "Missing translation " + target);

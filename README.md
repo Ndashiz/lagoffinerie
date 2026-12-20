@@ -25,7 +25,9 @@ Each language has ten core pages and eight articles, local pages and case studie
   ```
 
   The shared script `language.js` tries an explicit lang parameter, the language of a localized
-  path, a manual selection saved in lg_lang, the browser's ordered preferences and finally English.
+  path, a manual selection saved in lg_lang, the browser's ordered preferences and finally French.
+  An invalid or conflicting explicit language parameter falls back to French. The error page
+  uses the same decision in place, without redirecting the missing path.
   Only switches store a preference. Legacy unmarked values mixed guesses and manual choices.
   Every language switch preserves the current document, parameters and fragment.
   Legacy Dutch anchors still resolve to their matching sections.
@@ -80,7 +82,7 @@ Each language has ten core pages and eight articles, local pages and case studie
   visits out of the statistics (`?crew=off` to disarm). `localhost` is always excluded.
 - **SEO**: each language is its own indexable page: `/x.html` in English, `/fr/x.html` in French and `/nl/x.html` in Dutch, with translated
   text in the HTML itself (search engines, AI crawlers and link previews read it without JavaScript), each with a
-  self-canonical and hreflang en / fr / nl / x-default (English), all listed in `sitemap.xml` with their alternates; never
+  self-canonical and hreflang en / fr / nl / x-default (French), all listed in `sitemap.xml` with their alternates; never
   link `?lang=` URLs again. Every `<img>` carries an alt that says what the picture shows and for whom (« an electrician… »,
   « a volunteer syndic… »), in English in the HTML and in French under `data-i18n-alt="key"` in the page's `FR`
   dictionary; the phone screenshots too (their frame is `aria-hidden`, so screen readers skip them, but image

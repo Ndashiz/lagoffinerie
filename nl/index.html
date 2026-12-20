@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="light only">
 <title>Websites en AI-automatisering voor Belgische kmo’s — La Goffinerie</title>
 <meta name="description" data-price-tpl="Websites, apps, AI-automatisering en SEO voor Belgische kmo’s. Essentiel vanaf {ess}, Pro vanaf {pro} inclusief belastingen, maatwerk op aanvraag. Alles blijft van jou." content="Websites, apps, AI-automatisering en SEO voor Belgische kmo’s. Essentiel vanaf € 700, Pro vanaf € 1.000 inclusief belastingen, maatwerk op aanvraag. Alles blijft van jou.">
-<script src="/language.js?v=253"></script>
+<script src="/language.js?v=254"></script>
 <link rel="canonical" href="https://lagoffinerie.be/nl/">
 <link rel="alternate" hreflang="en" href="https://lagoffinerie.be/">
 <link rel="alternate" hreflang="fr" href="https://lagoffinerie.be/fr/">
 <link rel="alternate" hreflang="nl" href="https://lagoffinerie.be/nl/">
-<link rel="alternate" hreflang="x-default" href="https://lagoffinerie.be/">
+<link rel="alternate" hreflang="x-default" href="https://lagoffinerie.be/fr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="La Goffinerie">
 <meta property="og:url" content="https://lagoffinerie.be/nl/">
@@ -123,7 +123,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
-     LA GOFFINERIE v2.53 — Full Dutch pages, estimator and language routing.
+     LA GOFFINERIE v2.54 — French fallback for ambiguous language requests.
+     v2.53 — Full Dutch pages, estimator and language routing.
      v2.52 — Animated services, compact process and language selection.
      v2.51 — Static EN / FR / NL language switcher.
      v2.50 — Project pages, Dutch overview, local guides, film and call preferences.
@@ -1676,7 +1677,7 @@
 </footer>
 
 <script src="../config.js"></script>
-<script src="../estimator.js?v=253"></script>
+<script src="../estimator.js?v=254"></script>
 <script>
 /* =========================================================
    I18N — EN inline (snapshot at load), FR dictionary below.
@@ -1873,6 +1874,7 @@ function setLang(l, silent){
   document.getElementById('lang-en').setAttribute('aria-pressed', String(LANG==='en'));
   document.getElementById('lang-fr').setAttribute('aria-pressed', String(LANG==='fr'));
   const hsv=document.querySelector('.hsvc'); if(hsv) hsv.setAttribute('aria-label', LANG==='fr'?'Nos trois services':'Our three services');
+  if(LANG==='en') document.querySelector('input[name="_next"]').value='https://lagoffinerie.be/?sent=1&lang=en#contact';
   const fl = document.getElementById('f-lang'); if(fl) fl.value = LANG;
 
   // Not on the silent init call: these are declared further down the script.
@@ -2366,8 +2368,8 @@ function heroRot(){
 }
 heroRot();
 </script>
-<script src="../nav.js?v=253" defer></script>
-<script src="../site-state.js?v=253" defer></script>
+<script src="../nav.js?v=254" defer></script>
+<script src="../site-state.js?v=254" defer></script>
 <script src="../consent.js?v=253" defer></script>
 <script>
 (()=>{
