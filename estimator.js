@@ -642,7 +642,7 @@
     if(c.monthly!=null) parts.push(monthMain(c,L));
     return t.sum+parts.join(', ');
   }
-  function bookUrl(L){ return SITE+(L==='en'?'':L+'/')+'?book=1#contact'; }   // the home page in the visitor's language
+  function bookUrl(L){ return SITE+(L==='en'?'?book=1&lang=en':L+'/?book=1')+'#contact'; }   // the home page in the visitor's language
   function mailText(c, L){
     var t=TXT[L], first=String(CAP.name||'').trim().split(/\s+/)[0], note=proNote(c,L);
     return fmt(t.mail, { n:first?' '+first:'', p:answerRows(L).map(function(r){ return '• '+r[0]+t.sep+r[1]; }).join('\n'),
@@ -1104,7 +1104,7 @@
     if(typeof window.lgToContact==='function'){ close('booking'); window.lgToContact(pre); return; }
     var s=readStore(); s.v=2; s.a=A; s.step=STEP; s.book=pre; writeStore(s);
     close('booking');
-    location.href=HOME+'?book=1#contact';
+    location.href=HOME+(lang()==='en'?'?book=1&lang=en':'?book=1')+'#contact';
   }
   function takeHandoff(){
     var s=readStore(); if(!s.book) return null;

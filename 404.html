@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr" data-not-found>
 <head>
 <meta charset="utf-8">
+<script src="/language.js?v=254"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light only">
 <meta name="theme-color" content="#faf8f2">
@@ -117,15 +118,8 @@
   </div>
 </footer>
 <script>
-/* English by default; French under /fr/, or when the visitor picked it on the site (?lang=fr, or the lg_lang choice the
-   other pages save). In French the links lead to the French pages (/fr/…), and so do nav.js and estimator.js, which read
-   <html lang> and these links. The language switch (the phone menu of nav.js) goes to the same address in the other language. */
 (function(){
-  const path=location.pathname, rest=path.replace(/^\/(fr|nl)(?=\/|$)/,'')||'/';
-  let saved;
-  try {saved=(localStorage.getItem('lg_lang')||'').split('choice:')[1]} catch {}
-  const l=[new URLSearchParams(location.search).get('lang'),path.match(/^\/(fr|nl)\//)?.[1],saved,...navigator.languages,'en'].map(x=>x?.split('-')[0]).find(x=>['nl','fr','en'].includes(x));
-  document.documentElement.lang=l;
+  const l=document.documentElement.lang;
   if(l==='nl'){
     document.title='Pagina niet gevonden — La Goffinerie';
     document.querySelector('#art404')?.setAttribute('aria-label','Een scherm met fout 404 en een doorgesneden stroomkabel');
@@ -136,16 +130,11 @@
     var art=document.getElementById('art404'); if(art) art.setAttribute('aria-label', "Un écran affiche une erreur 404, son câble d'alimentation est coupé en deux");
     Array.prototype.forEach.call(document.querySelectorAll('a[href^="/"]'), function(a){ var h=a.getAttribute('href'); if(!/^\/fr(\/|$)/.test(h)) a.setAttribute('href', '/fr'+h); });
   }
-  window.setLang=function(n){
-    if(!['en','fr','nl'].includes(n)) return;
-    try{ localStorage.setItem('lg_lang', 'choice:'+n); }catch(e){}
-    var to=(n==='en'?'':'/'+n)+rest+'?lang='+n+location.hash;
-    if(to.split('#')[0]===path && !location.search) location.reload(); else location.href=to;
-  };
+  window.setLang=window.chooseSiteLanguage;
 })();
 </script>
-<script src="/nav.js?v=253" defer></script>
-<script src="/site-state.js?v=253" defer></script>
+<script src="/nav.js?v=254" defer></script>
+<script src="/site-state.js?v=254" defer></script>
 <script src="/consent.js?v=253" defer></script>
 </body>
 </html>

@@ -29,7 +29,7 @@ function write(lang, slug, title, desc, content, type = "Article") {
         ? "Mijn project bespreken"
         : "Discuss my project";
   const alt = ["en","fr","nl","x-default"].map(code => {
-    const target=path.replace("/"+lang+"/", "/"+(code==="x-default"?"en":code)+"/");
+    const target=path.replace("/"+lang+"/", "/"+(code==="x-default"?"fr":code)+"/");
     return `<link rel="alternate" hreflang="${code}" href="${base+target}">`;
   }).join("");
   const data = {
@@ -63,7 +63,7 @@ function write(lang, slug, title, desc, content, type = "Article") {
       },
     ],
   };
-  const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><script src="/language.js?v=253"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+  const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><script src="/language.js?v=254"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · La Goffinerie</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${alt}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${base}/assets/og.png">
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/read/layout.css?v=252"><script type="application/ld+json">${JSON.stringify(data)}</script></head>

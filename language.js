@@ -4,9 +4,19 @@
   const url = new URL(location.href);
   if (!/^https?:$/.test(url.protocol)) return;
   const known = ['fr','nl','en'];
-  const normalize = value => String(value || '').trim().toLowerCase().split(/[-_]/)[0];
-  const query = normalize(url.searchParams.get('lang'));
-  const explicit = known.includes(query) ? query : null;
+  const fallback = 'fr';
+  const notFound = document.documentElement.dataset?.notFound !== undefined;
+  function normalize(value){
+    try {
+      const tag = new Intl.Locale(String(value).trim().replaceAll('_','-'));
+      return known.includes(tag.language) ? tag.language : null;
+    } catch { return null; }
+  }
+  // Ambiguous or invalid explicit requests must not pick a language by accident.
+  const requested = url.searchParams.getAll('lang').map(normalize);
+  const explicit = requested.length
+    ? (requested[0] && requested.every(code=>code===requested[0]) ? requested[0] : fallback)
+    : null;
   let saved;
   try {
     const value = localStorage.getItem('lg_lang') || '';
@@ -15,8 +25,13 @@
   function remember(lang){
     try { localStorage.setItem('lg_lang','choice:'+lang); } catch {}
   }
-  const browser = Array.from(navigator.languages || [],normalize);
-  browser.push(normalize(navigator.language));
+  function browserPreference(){
+    try {
+      const list = navigator.languages;
+      if (Array.isArray(list) && list.length) return list.map(normalize).find(Boolean);
+      return normalize(navigator.language);
+    } catch { return null; }
+  }
   const path = url.pathname;
   const read = /^\/read\/(fr|en|nl)\//.exec(path);
   const local = read ? read[1] : /^\/fr\//.test(path) ? 'fr' : /^\/nl\//.test(path) ? 'nl' : null;
@@ -24,20 +39,29 @@
   const legacy = {'#prijzen':'#pricing','#werk':'#work','#diensten':'#services'};
   function target(code){
     const dest = new URL(location.href);
+    if(notFound){
+      if(read) dest.pathname=path.replace(/^\/read\/(fr|en|nl)\//,'/read/'+code+'/');
+      else dest.pathname=(code==='en'?'':'/'+code)+path.replace(/^\/(fr|nl)\//,'/');
+      return dest;
+    }
     dest.pathname = read ? path.replace(/^\/read\/(fr|en|nl)\//,'/read/'+code+'/')
       : (code==='en'?'/':'/'+code+'/')+(home?'':path.split('/').pop());
     if(home && legacy[dest.hash]) dest.hash=legacy[dest.hash];
     return dest;
   }
-  const selected = [explicit,local,saved,...browser,'en'].find(code=>known.includes(code));
+  const selected = explicit || local || (known.includes(saved) && saved) || browserPreference() || fallback;
   // A shared link overrides the choice for this visit only.
-  if(document.documentElement.lang!==selected || (home && legacy[url.hash])){
+  if(notFound){
+    // Localize the error page in place, never redirect an unknown URL.
+    document.documentElement.lang=selected;
+  } else if(document.documentElement.lang!==selected || (home && legacy[url.hash])){
     const dest=target(selected);
     window.LG_LEAVING=true;
     location.replace(dest.href);
     return;
   }
   function choose(code){
+    if(!known.includes(code)) return;
     remember(code);
     const dest=target(code);
     dest.searchParams.set('lang',code);
