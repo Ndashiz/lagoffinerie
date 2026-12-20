@@ -18,6 +18,19 @@ for (const [loc, html] of byURL) {
     html.includes('rel="canonical" href="' + loc + '"'),
     "Canonical " + loc,
   );
+  // Every indexed document must form a complete, reciprocal language group.
+  const current = new URL(loc);
+  const read = /^\/read\/(en|fr|nl)\//.test(current.pathname);
+  const content = current.pathname.replace(/^\/(?:read\/(?:en|fr|nl)\/|fr\/|nl\/)?/, "");
+  const language = current.pathname.match(/^\/(?:read\/)?(fr|nl|en)\//)?.[1] || "en";
+  assert(html.includes('<html lang="' + language + '">'), "Language " + loc);
+  for (const code of ["en", "fr", "nl", "x-default"]) {
+    const lang = code === "x-default" ? "en" : code;
+    const prefix = read ? "/read/" + lang + "/" : lang === "en" ? "/" : "/" + lang + "/";
+    const target = current.origin + prefix + content;
+    assert(byURL.has(target), "Missing translation " + target);
+    assert(html.includes('hreflang="' + code + '" href="' + target + '"'), "Alternate " + loc + " → " + target);
+  }
   for (const [, json] of html.matchAll(
     /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
   ))

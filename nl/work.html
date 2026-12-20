@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#faf8f2">
+<title>Projecten van La Goffinerie — Websites en apps</title>
+<meta name="description" content="Ontdek de projecten voor Bravo Reno, LazySyndic, Henry en Scrum Poker, en mijn interactieve 3D-cv Virtual Coffee.">
+<script src="/language.js?v=253"></script>
+<link rel="canonical" href="https://lagoffinerie.be/nl/work.html">
+<link rel="alternate" hreflang="en" href="https://lagoffinerie.be/work.html">
+<link rel="alternate" hreflang="fr" href="https://lagoffinerie.be/fr/work.html">
+<link rel="alternate" hreflang="nl" href="https://lagoffinerie.be/nl/work.html">
+<link rel="alternate" hreflang="x-default" href="https://lagoffinerie.be/work.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="La Goffinerie">
+<meta property="og:url" content="https://lagoffinerie.be/nl/work.html">
+<meta property="og:title" content="Projecten van La Goffinerie — Websites en apps">
+<meta property="og:description" content="Ontdek de projecten voor Bravo Reno, LazySyndic, Henry en Scrum Poker, en mijn interactieve 3D-cv Virtual Coffee.">
+<meta property="og:image" content="https://lagoffinerie.be/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Projecten van La Goffinerie — Websites en apps">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:locale:alternate" content="en_BE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:light only;
+    --paper:#faf8f2;--paper-2:#f3f0e6;--ink:#151515;--ink-2:#3d4046;--line:#15151522;
+    --blue:#2823EE;--red:#E2452C;--yellow:#EDAF2F;
+    --mono:"JetBrains Mono",monospace;--sans:"Instrument Sans",sans-serif;--disp:"Sora",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  [hidden]{display:none!important;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  html,body{overflow-x:hidden;}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.6;padding-top:66px;}
+  section[id],header[id]{scroll-margin-top:84px;}
+  ::selection{background:var(--yellow);color:var(--ink);}
+  a{color:inherit;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 28px;}
+  h1,h2,h3{font-family:var(--disp);line-height:1.12;letter-spacing:-.015em;}
+  .skip{position:absolute;left:-9999px;top:10px;z-index:300;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:10px;font-family:var(--disp);font-weight:700;text-decoration:none;}
+  .skip:focus{left:16px;}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px;}
+
+  /* ---------- nav, identical to the home page ---------- */
+  .topnav{position:fixed;top:0;left:0;right:0;z-index:80;background:rgba(250,248,242,.66);backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);border-bottom:2px solid var(--ink);transition:box-shadow .25s;}
+  html.scrolled .topnav{box-shadow:0 10px 24px -18px rgba(0,0,0,.45);}
+  .topnav .nwrap{max-width:1180px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;gap:26px;}
+  .topnav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);}
+  .topnav .logo .mark{width:32px;height:30px;flex:none;}
+  .topnav .logo-txt{font-family:var(--disp);font-weight:800;font-size:17px;line-height:1;letter-spacing:-.01em;}
+  .nlinks{display:flex;gap:2px;margin-left:auto;}
+  .nlinks a{font-family:var(--disp);font-weight:600;font-size:14px;color:var(--ink-2);text-decoration:none;padding:9px 13px;position:relative;transition:color .15s;}
+  .nlinks a::after{content:"";position:absolute;left:13px;right:13px;bottom:4px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:left;transition:transform .18s ease;}
+  .nlinks a:hover,.nlinks a[aria-current]{color:var(--ink);}
+  .nlinks a:hover::after,.nlinks a[aria-current]::after{transform:scaleX(1);}
+  .nright{display:flex;align-items:center;gap:14px;margin-left:auto;}
+  .nlinks + .nright{margin-left:0;}
+  /* buttons: flat, a soft shadow, a one-pixel lift under the mouse */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--disp);font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;cursor:pointer;border-radius:10px;padding:15px 22px;border:1px solid rgba(21,21,21,.18);background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(21,21,21,.06);transition:transform .15s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease;}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 1px 2px rgba(21,21,21,.2),0 10px 24px -10px rgba(40,35,238,.65);}
+  .btn:hover{transform:translateY(-1px);border-color:rgba(21,21,21,.32);box-shadow:0 2px 4px rgba(21,21,21,.08),0 12px 24px -14px rgba(21,21,21,.4);}
+  .btn.primary:hover{background:#1d19d8;border-color:#1d19d8;box-shadow:0 2px 4px rgba(21,21,21,.2),0 14px 28px -10px rgba(40,35,238,.75);}
+  .btn:active,.btn.primary:active{transform:none;box-shadow:0 1px 2px rgba(21,21,21,.14);}
+  .topnav .btn{padding:10px 16px;font-size:13.5px;border-radius:10px;white-space:nowrap;}
+  .nquote .ndoc{width:15px;height:15px;flex:none;}
+  .topnav .logo-txt{white-space:nowrap;}
+  .langsw{display:flex;border:1.5px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;}
+  .langsw button{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;border:none;background:transparent;color:var(--ink-2);padding:6px 11px;cursor:pointer;min-height:36px;}
+  .langsw button.active{background:var(--ink);color:var(--paper);}
+  .bottombar{display:none;}
+  @media(max-width:900px){
+    body{padding-top:60px;padding-bottom:calc(74px + env(safe-area-inset-bottom));}
+    .nlinks{display:none;} .nlinks + .nright{margin-left:auto;}
+    .topnav .nwrap{height:60px;gap:12px;}
+    .topnav .btn{padding:9px 14px;font-size:12.5px;}
+    .bottombar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;height:64px;background:rgba(250,248,242,.97);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border-top:2px solid var(--ink);align-items:stretch;justify-content:space-around;padding-bottom:env(safe-area-inset-bottom);}
+    .bottombar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1;font-family:var(--disp);font-weight:600;font-size:10.5px;color:var(--ink-2);text-decoration:none;}
+    .bottombar a svg{width:21px;height:21px;}
+    .bottombar a:hover,.bottombar a:active,.bottombar a[aria-current]{color:var(--blue);}
+  }
+  @media(max-width:560px){.topnav .logo-txt{display:none;}}
+  /* « Demander un devis » on a small phone: the icon goes first, then a little padding; the button always stays */
+  @media(max-width:380px){.nquote .ndoc{display:none;}}
+  @media(max-width:340px){.topnav .nwrap{padding:0 16px;} .nright{gap:10px;} .langsw button{padding:6px 9px;} .topnav .btn{padding:9px 12px;}}
+
+  /* ---------- page ---------- */
+  .kick{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+  .kick::before{content:"";width:26px;height:2px;background:var(--red);transform-origin:left;}
+  header.hero{padding:72px 0 10px;position:relative;overflow:hidden;}
+  h1{font-size:clamp(32px,5vw,52px);font-weight:800;max-width:18ch;}
+  .sub{margin-top:14px;font-size:18px;color:var(--ink-2);max-width:58ch;}
+  .geo{position:absolute;right:-40px;top:30px;width:220px;height:205px;--rot:8deg;transform:rotate(var(--rot));opacity:.85;pointer-events:none;z-index:0;animation:drift 10s ease-in-out infinite alternate;}
+  .geo *{mix-blend-mode:multiply;}
+  header .wrap{position:relative;z-index:1;}
+  main{padding:20px 0 80px;}
+  section{padding:26px 0;}
+  h2{font-size:clamp(22px,3vw,30px);font-weight:800;margin-bottom:14px;max-width:26ch;}
+  p{max-width:66ch;}
+
+  /* ---------- project index ---------- */
+  .pidx{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px;}
+  .pidx a{font-family:var(--disp);font-weight:700;font-size:13px;text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:8px 14px;background:#fff;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .15s;}
+  .pidx a i{width:9px;height:9px;border-radius:50%;background:var(--blue);display:inline-block;}
+  .pidx a:nth-child(2) i{background:var(--red);} .pidx a:nth-child(3) i{background:var(--yellow);} .pidx a:nth-child(5) i{background:var(--red);}
+  .pidx a:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink);}
+
+  /* ---------- case ---------- */
+  .case{display:grid;grid-template-columns:1fr 1.25fr;gap:28px 36px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:34px;box-shadow:8px 8px 0 var(--yellow);}
+  .case.c-blue{box-shadow:8px 8px 0 var(--blue);} .case.c-red{box-shadow:8px 8px 0 var(--red);}
+  @media(max-width:900px){.case{grid-template-columns:1fr;padding:26px;gap:22px;}}
+  @media(max-width:600px){.case{padding:18px 16px;box-shadow:6px 6px 0 var(--yellow);} .case.c-blue{box-shadow:6px 6px 0 var(--blue);} .case.c-red{box-shadow:6px 6px 0 var(--red);}}
+  .shot{grid-column:1/-1;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper-2);}
+  .shot .sbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:var(--paper-2);border-bottom:2px solid var(--ink);}
+  .shot .sbar i{width:10px;height:10px;border-radius:50%;background:var(--red);display:inline-block;}
+  .shot .sbar i:nth-child(2){background:var(--yellow);} .shot .sbar i:nth-child(3){background:var(--blue);}
+  .shot .sbar span{margin-left:8px;font-family:var(--mono);font-size:11px;color:var(--ink-2);}
+  /* every screenshot in the same window shape (the Bravo Reno capture's own 1200×617), full width, anchored on the top of the page */
+  .shot .frame{aspect-ratio:1200/617;overflow:hidden;background:var(--paper-2);}
+  .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transform-origin:top center;transition:transform .7s cubic-bezier(.2,.8,.2,1);}
+  .case:hover .shot img{transform:scale(1.025);}
+  .badge{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--yellow);border-radius:7px;padding:5px 10px;margin-bottom:16px;}
+  .c-blue .badge{color:#c9c7ff;} .c-red .badge{color:#ffd2ca;}
+  .case h2{font-size:clamp(21px,2.6vw,27px);font-weight:800;line-height:1.2;margin:0;max-width:none;}
+  .case .who{margin-top:14px;font-weight:600;}
+  .case .who span{display:block;font-size:13.5px;color:var(--ink-2);font-weight:400;}
+  .case .right p{font-size:15.5px;color:var(--ink-2);margin-bottom:12px;max-width:none;}
+  .case .right p strong{color:var(--ink);}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;}
+  .stat{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);}
+  .stat .v{font-family:var(--disp);font-weight:800;font-size:18px;color:var(--blue);}
+  .stat .k{font-size:12.5px;color:var(--ink-2);margin-top:2px;}
+  .tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;}
+  .feat{list-style:none;counter-reset:feat;display:grid;gap:14px;margin-top:4px;}
+  .feat li{counter-increment:feat;display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:start;font-size:15px;line-height:1.55;color:var(--ink-2);}
+  .feat li::before{content:counter(feat);grid-row:1 / span 2;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--yellow);font-family:var(--disp);font-weight:800;font-size:13.5px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+  .feat b{font-family:var(--disp);font-weight:700;font-size:15.5px;line-height:1.3;color:var(--ink);display:block;margin-bottom:2px;}
+  .feat span{display:block;}
+  .chip{font-family:var(--mono);font-size:11.5px;font-weight:500;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;background:#fff;}
+  .next{margin-top:26px;background:#fff;border:2px dashed var(--ink);border-radius:20px;padding:26px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
+  .next h2{margin:0;max-width:24ch;}
+  .next p{color:var(--ink-2);font-size:15px;margin-top:6px;}
+
+  footer{border-top:2px solid var(--ink);padding:30px 0 40px;background:var(--paper);}
+  footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}
+  footer .logo{display:flex;align-items:center;gap:9px;font-family:var(--disp);font-weight:700;}
+  footer .logo .mark{width:26px;height:24px;}
+  footer p{font-size:12.5px;color:var(--ink-2);}
+  footer .fid{width:100%;}
+  footer .flinks{display:flex;gap:18px;flex-wrap:wrap;}
+  footer .flinks a{font-family:var(--disp);font-weight:600;font-size:13px;color:var(--ink-2);text-decoration:none;border-bottom:2px solid transparent;}
+  footer .flinks a:hover{color:var(--ink);border-color:var(--blue);}
+
+  /* ---------- motion ---------- */
+  @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes drift{0%{transform:rotate(var(--rot)) translateY(0)}100%{transform:rotate(calc(var(--rot) + 4deg)) translateY(-14px)}}
+  header.hero .wrap > *{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * .09s);}
+  header.hero .wrap > :nth-child(2){--i:1} header.hero .wrap > :nth-child(3){--i:2} header.hero .wrap > :nth-child(4){--i:3}
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+  .rv.on{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){
+    .rv{opacity:1;transform:none;transition:none;}
+    header.hero .wrap > *,.geo{animation:none;}
+    .shot img,.btn,.pidx a{transition:none;}
+  }
+  @media(max-width:600px){
+    .wrap{padding:0 20px;} header.hero{padding:52px 0 6px;} .geo{width:130px;height:120px;right:-62px;top:-34px;opacity:.38;}
+    .next{padding:22px 18px;} .next .btn{width:100%;justify-content:center;}
+    footer .wrap{flex-direction:column;align-items:flex-start;gap:12px;}
+  }
+.filters{margin-top:24px;display:flex;gap:6px;flex-wrap:wrap}
+.filters button{cursor:pointer;font:inherit;font-weight:600;border:1px solid #bbb;border-radius:22px;background:white;color:#222;padding:9px 16px}
+.filters button[aria-pressed=true]{background:#2722db;color:white;border-color:transparent}
+.filters[hidden],.pidx a[hidden],main section[hidden]{display:none!important}
+.similar{display:inline-block;margin-top:24px;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:4px}
+#virtualcoffee .badge{border:1px dashed currentColor}
+</style>
+<link rel="stylesheet" href="/enhance.css?v=253">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Naar de inhoud</a>
+<nav class="topnav">
+  <div class="nwrap">
+    <a class="logo" href="./" data-i18n-title="home">
+      <svg class="mark" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" style="isolation:isolate" aria-hidden="true">
+        <path d="M62 6 L102 80 L22 80 Z" fill="#EDAF2F" style="mix-blend-mode:multiply"/>
+        <rect x="12" y="48" width="58" height="58" rx="15" fill="#2823EE" style="mix-blend-mode:multiply"/>
+        <circle cx="90" cy="78" r="27" fill="#E2452C" style="mix-blend-mode:multiply"/>
+      </svg>
+      <span class="logo-txt">La Goffinerie</span>
+    </a>
+    <div class="nlinks">
+      <a class="nsvc" href="./#top"><span data-i18n="nav_alive">Diensten</span></a>
+      <a href="work.html" aria-current="page" data-i18n="nav_work">Projecten</a>
+      <a href="./#pricing" data-i18n="nav_pricing">Tarieven</a>
+      <a href="./#faq" data-i18n="nav_faq">FAQ</a>
+    </div>
+    <div class="nright">
+      <div class="langsw" role="group" aria-label="Taal">
+        <button id="lang-en" onclick="setLang('en')" aria-pressed="false">EN</button>
+        <button id="lang-fr" onclick="setLang('fr')" aria-pressed="false">FR</button>
+        <a class="nl-link" lang="nl" hreflang="nl" href="/nl/work.html">NL</a>
+      </div>
+      <a class="btn primary nquote" href="./#pricing" data-estimator="nav"><svg class="ndoc" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.2L12.5 5v9.25H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 1.75V5.2h3.4M6.3 8.4h3.9M6.3 11h3.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span data-i18n="nav_book">Offerte aanvragen</span></a>
+    </div>
+  </div>
+</nav>
+
+<nav class="bottombar" aria-label="Mobiele navigatie">
+  <a href="tel:+32479487608"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span data-i18n="nav_call">Bellen</span></a>
+  <a href="work.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><span data-i18n="nav_work">Projecten</span></a>
+  <a href="./#pricing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.6"/></svg><span data-i18n="nav_pricing">Tarieven</span></a>
+  <a href="./#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5c-1.7 0-3.3-.5-4.6-1.3L3 20l1.3-4.9A8.5 8.5 0 1 1 21 11.5z"/></svg><span data-i18n="nav_contact">Contact</span></a>
+</nav>
+
+<header class="hero" id="main" tabindex="-1">
+  <svg class="geo" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" style="isolation:isolate" aria-hidden="true">
+    <path d="M62 6 L102 80 L22 80 Z" fill="#EDAF2F"/><rect x="12" y="48" width="58" height="58" rx="15" fill="#2823EE"/><circle cx="90" cy="78" r="27" fill="#E2452C"/>
+  </svg>
+  <div class="wrap">
+    <div class="kick" data-i18n="kick">Zij vertrouwen op mij</div>
+    <h1 data-i18n="h1">Echte projecten voor echte bedrijven.</h1>
+    <p class="sub" data-i18n="sub">Deze websites en tools worden dagelijks gebruikt. Ontdek hoe ze werken, te beginnen met een klant uit Wallonië.</p>
+    <div class="filters" hidden>
+      <button type="button" aria-pressed="true" data-filter="all" data-i18n="allCases">Alle</button>
+      <button type="button" aria-pressed="false" data-filter="client" data-i18n="clientCases">Klanten</button>
+      <button type="button" aria-pressed="false" data-filter="personal" data-i18n="personalCases">Eigen project</button>
+      <button type="button" aria-pressed="false" data-filter="web" data-i18n="webFilter">Websites</button>
+      <button type="button" aria-pressed="false" data-filter="app" data-i18n="appFilter">Apps</button>
+      <button type="button" aria-pressed="false" data-filter="auto" data-i18n="autoFilter">Automatisering</button>
+    </div>
+    <nav class="pidx" aria-label="Projecten">
+      <a href="#bravoreno"><i></i>Bravo Reno</a>
+      <a href="#lazysyndic"><i></i>LazySyndic</a>
+      <a href="#henry"><i></i>Henry</a>
+      <a href="#scrumpoker"><i></i>Scrum Poker</a>
+      <a href="#virtualcoffee"><i></i>Virtual Coffee</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- ================= BRAVO RENO ================= -->
+    <section id="bravoreno">
+      <article class="case rv">
+        <div class="shot"><div class="sbar"><i></i><i></i><i></i></div><div class="frame"><img src="../assets/work/bravoreno.jpg" alt="Homepage van Bravo Reno, elektricien, slotenmaker en plaatser van deuren in Wallonië" data-i18n-alt="b_alt" loading="lazy" width="1200" height="617"></div></div>
+        <div class="left">
+          <span class="badge" data-i18n="b_badge">Klantverhaal · Elektricien</span>
+          <h2 data-i18n="b_h">Een moderne website die de klant zelf beheert.</h2>
+          <div class="who">Bravo Reno<span data-i18n="b_who">Elektricien en slotenmaker · Wallonië en Brussel</span></div>
+          <div class="tools">
+            <span class="chip">Contentful</span><span class="chip" data-i18n="b_t2">Hosting</span><span class="chip" data-i18n="b_t3">Lokale SEO</span><span class="chip" data-i18n="b_t4">Automatische registratie van aanvragen</span><span class="chip">Google Analytics</span>
+          </div>
+        </div>
+        <div class="right">
+          <p data-i18n="b_p0">Bravo Reno is gespecialiseerd in elektriciteitswerken en slotenmakerij. Ik bouwde een overzichtelijke website met een uitgebreide beheeromgeving waarin de klant zelf de inhoud en de werking van de site aanpast.</p>
+          <p data-i18n="b_lead">De belangrijkste functies</p>
+          <ol class="feat">
+            <li><b data-i18n="b_f1h">Zelf inhoud aanpassen met Contentful</b><span data-i18n="b_f1p">Via een eenvoudige beheeromgeving past de klant alle teksten en beelden aan zonder technische kennis.</span></li>
+            <li><b data-i18n="b_f2h">Hosting van de website</b><span data-i18n="b_f2p">Ik host de website op eigen servers en zorg voor de beschikbaarheid en het onderhoud.</span></li>
+            <li><b data-i18n="b_f3h">Lokale SEO-campagne</b><span data-i18n="b_f3p">Ik verbeterde de zichtbaarheid van de website in de zoekresultaten voor Hoei en omstreken.</span></li>
+            <li><b data-i18n="b_f4h">Contactaanvragen beheren</b><span data-i18n="b_f4p">Wanneer een bezoeker het contactformulier invult, krijgt de klant automatisch een e-mail en verschijnt de aanvraag in zijn opvolgingssysteem.</span></li>
+            <li><b data-i18n="b_f5h">Google Analytics</b><span data-i18n="b_f5p">Met de analysetools volgt de klant hoe bezoekers de website gebruiken en hoe elke pagina presteert.</span></li>
+          </ol>
+          <a class="similar" href="/read/nl/bravoreno.html" data-i18n="seePage">Bekijk het project →</a> · <a class="similar" href="https://www.bravoreno.be/" data-i18n="seeLive">Bezoek de website ↗</a> · <a class="similar" href="./?project=Bravo%20Reno#contact" data-i18n="similar">Ik wil een gelijkaardig project →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= LAZYSYNDIC ================= -->
+    <section id="lazysyndic">
+      <article class="case c-blue rv">
+        <div class="shot"><div class="sbar"><i></i><i></i><i></i><span data-i18n="l_bar">LazySyndic · Demogegevens</span></div><div class="frame"><img src="../assets/work/lazysyndic.jpg?v=16" alt="LazySyndic voor vrijwillige syndici met het gebouw, snelkoppelingen en de eerste cijfers" data-i18n-alt="l_alt" loading="lazy" width="1200" height="750"></div></div>
+        <div class="left">
+          <span class="badge" data-i18n="l_badge">Klantverhaal · Vrijwillige syndicus</span>
+          <h2 data-i18n="l_h">Mede-eigendom op automatische piloot.</h2>
+          <div class="who">LazySyndic<span data-i18n="l_who">Platform voor het beheer van een mede-eigendom · In gebruik</span></div>
+          <div class="tools">
+            <span class="chip" data-i18n="l_t1">Transacties en categorieën</span><span class="chip" data-i18n="l_t2">Financiële rapporten</span><span class="chip" data-i18n="l_t3">Uitnodigingen voor de algemene vergadering</span><span class="chip" data-i18n="l_t4">Elektronische handtekening</span>
+          </div>
+        </div>
+        <div class="right">
+          <p data-i18n="l_p0">Mijn klant is vrijwillig syndicus. Om het beheer van de mede-eigendom te vereenvoudigen en te automatiseren, bracht ik al zijn taken samen op één website.</p>
+          <p data-i18n="l_lead">Met het platform kun je onder meer</p>
+          <ol class="feat">
+            <li><b data-i18n="l_f1h">Financiële transacties beheren</b><span data-i18n="l_f1p">De syndicus volgt de verrichtingen op de zicht- en reserverekening. Elke transactie krijgt automatisch een kostencategorie, wat de boekhouding vereenvoudigt.</span></li>
+            <li><b data-i18n="l_f2h">Automatisch financiële rapporten opstellen</b><span data-i18n="l_f2p">De rapporten bundelen alle transacties en tonen het saldo van elke rekening. Zo zien de mede-eigenaars meteen hoe de vereniging er financieel voor staat.</span></li>
+            <li><b data-i18n="l_f3h">Uitnodigingen voor algemene vergaderingen automatiseren</b><span data-i18n="l_f3p">Het platform verstuurt de oproepingen voor de algemene vergadering automatisch. Dat vereenvoudigt de organisatie en voorkomt dat iemand wordt vergeten.</span></li>
+            <li><b data-i18n="l_f4h">Beslissingen en verslagen samen bewaren</b><span data-i18n="l_f4p">Het platform bewaart de conclusies en beslissingen van algemene vergaderingen. Mede-eigenaars kunnen documenten meteen online ondertekenen.</span></li>
+          </ol>
+          <a class="similar" href="/read/nl/lazysyndic.html" data-i18n="seePage">Bekijk het project →</a> · <a class="similar" href="./?project=LazySyndic#contact" data-i18n="similar">Ik wil een gelijkaardig project →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= HENRY ================= -->
+    <!-- #jarvis stays as an alias: the case used to be the Jarvis back office, old links land here -->
+    <section id="henry">
+      <span id="jarvis" aria-hidden="true"></span>
+      <article class="case rv">
+        <div class="shot"><div class="sbar"><i></i><i></i><i></i><span data-i18n="hy_bar">Henry · Demogegevens</span></div><div class="frame"><img src="../assets/work/henry.jpg" alt="Het beleggingsdashboard van Henry met de portefeuillewaarde, rendement tegenover de markt en verdeling per activaklasse" data-i18n-alt="hy_alt" loading="lazy" width="1200" height="750"></div></div>
+        <div class="left">
+          <span class="badge" data-i18n="hy_badge">Klantverhaal · Belegger</span>
+          <h2 data-i18n="hy_h">Al zijn beleggingen in één overzicht.</h2>
+          <div class="who">Henry<span data-i18n="hy_who">Portefeuillebeheer · Meerdere platformen in één toepassing</span></div>
+          <div class="tools">
+            <span class="chip" data-i18n="hy_t1">Totaaloverzicht</span><span class="chip" data-i18n="hy_t2">Dagelijks rapport</span><span class="chip" data-i18n="hy_t3">Automatische historiek</span><span class="chip" data-i18n="hy_t4">Financieel nieuws</span>
+          </div>
+        </div>
+        <div class="right">
+          <p data-i18n="hy_p0">Ik bouwde een module waarmee de klant al zijn beleggingsrekeningen in één overzicht kan volgen.</p>
+          <p data-i18n="hy_p1">De klant gebruikte verschillende beleggingsplatformen. Dankzij de koppelingen haalt Henry de gegevens automatisch op en houdt hij de portefeuille up-to-date.</p>
+          <p data-i18n="hy_p2">De klant volgt zijn eigen indicatoren en de evolutie van zijn portefeuille zonder telkens op verschillende platformen te moeten inloggen.</p>
+          <p data-i18n="hy_lead">Dit kan de module onder meer</p>
+          <ol class="feat">
+            <li><b data-i18n="hy_f1h">Een persoonlijk dagrapport sturen</b><span data-i18n="hy_f1p">Elke ochtend ontvangt de klant automatisch een rapport met de belangrijkste wijzigingen in zijn portefeuille.</span></li>
+            <li><b data-i18n="hy_f2h">De historiek automatisch bijhouden</b><span data-i18n="hy_f2p">Henry haalt alle aan- en verkopen automatisch op. Zo blijft de volledige historiek van de portefeuille actueel.</span></li>
+            <li><b data-i18n="hy_f3h">Financieel nieuws toevoegen</b><span data-i18n="hy_f3p">Via een koppeling met Yahoo verschijnt relevant nieuws over de beleggingen in het dagrapport.</span></li>
+          </ol>
+          <a class="similar" href="/read/nl/henry.html" data-i18n="seePage">Bekijk het project →</a> · <a class="similar" href="./?project=Henry#contact" data-i18n="similar">Ik wil een gelijkaardig project →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= SCRUM POKER ================= -->
+    <section id="scrumpoker">
+      <article class="case c-red rv">
+        <div class="shot"><div class="sbar"><i></i><i></i><i></i></div><div class="frame"><img src="../assets/work/scrumpoker.jpg" alt="Scrum Poker, een online app om een sessie te starten of eraan deel te nemen" data-i18n-alt="s_alt" loading="lazy" width="1200" height="750"></div></div>
+        <div class="left">
+          <span class="badge" data-i18n="s_badge">Klantverhaal · IT-kmo</span>
+          <h2 data-i18n="s_h">Taken inschatten wordt een teamspel.</h2>
+          <div class="who">Scrum Poker<span data-i18n="s_who">Een hulpmiddel om taken te ramen in een IT-team</span></div>
+          <div class="tools">
+            <span class="chip" data-i18n="s_t1">Scrum Poker</span><span class="chip" data-i18n="s_t2">Fibonacci-reeks</span><span class="chip" data-i18n="s_t3">Gedeelde schattingen</span><span class="chip" data-i18n="s_t4">Historiek van de scores</span>
+          </div>
+        </div>
+        <div class="right">
+          <p data-i18n="s_p0">Ik bouwde een online spel waarmee teamleden samen de omvang van hun taken inschatten.</p>
+          <p data-i18n="s_p1">Bij Scrum Poker kiest elk teamlid een getal uit de Fibonacci-reeks om de complexiteit van een taak in te schatten. Daarna vergelijkt het team de scores en bespreekt het de verschillen tot iedereen het eens is.</p>
+          <p data-i18n="s_p2">Deelnemers zien elkaars schattingen en eerdere scores. Zo kunnen ze terugblikken en steeds nauwkeuriger ramen.</p>
+          <p data-i18n="s_p3">De teamleider van een IT-kmo vroeg me om het inschatten van taken eenvoudiger en consistenter te maken.</p>
+          <div class="stats">
+            <div class="stat"><div class="v" data-i18n="s_s1v">Fibonacci</div><div class="k" data-i18n="s_s1k">Kaarten om de complexiteit in te schatten</div></div>
+            <div class="stat"><div class="v" data-i18n="s_s2v">Samen</div><div class="k" data-i18n="s_s2k">Schattingen vergelijken en tot een akkoord komen</div></div>
+            <div class="stat"><div class="v" data-i18n="s_s3v">Historiek</div><div class="k" data-i18n="s_s3k">Scores van eerdere schattingen</div></div>
+            <div class="stat"><div class="v" data-i18n="s_s4v">Team</div><div class="k" data-i18n="s_s4k">Iedereen ziet de schattingen van de anderen</div></div>
+          </div>
+          <a class="similar" href="/read/nl/scrumpoker.html" data-i18n="seePage">Bekijk het project →</a> · <a class="similar" href="./?project=Scrum%20Poker#contact" data-i18n="similar">Ik wil een gelijkaardig project →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================= VIRTUAL COFFEE ================= -->
+    <section id="virtualcoffee">
+      <article class="case c-blue rv">
+        <div class="shot"><div class="sbar"><i></i><i></i><i></i></div><div class="frame"><img src="../assets/work/virtualcoffee.jpg" alt="Virtual Coffee, een interactief 3D-cv waarin Simon aan een cafétafel zit met zijn cv" data-i18n-alt="v_alt" loading="lazy" width="1200" height="630"></div></div>
+        <div class="left">
+          <span class="badge" data-i18n="v_badge">Eigen project · 3D-ervaring</span>
+          <h2 data-i18n="v_h">Een interactief 3D-cv met een stem.</h2>
+          <div class="who">Virtual Coffee<span data-i18n="v_who">Mijn cv als een café waar je binnenstapt</span></div>
+          <div class="tools">
+            <span class="chip">Three.js</span><span class="chip" data-i18n="v_t2">3D in je browser</span><span class="chip" data-i18n="v_t3">Stem</span><span class="chip" data-i18n="v_t4">Bediening met één vinger</span>
+          </div>
+        </div>
+        <div class="right">
+          <p data-i18n="v_p0"><strong>De aanleiding.</strong> Een cv lees je in veertig seconden. Ik wilde dat een recruiter tien minuten met me zou doorbrengen.</p>
+          <p data-i18n="v_p1"><strong>Wat ik bouwde.</strong> Je stapt een 3D-café binnen en neemt tegenover me plaats. Terwijl mijn cv op tafel ligt, vertel ik je over mijn loopbaan. Mijn pdf en LinkedIn-profiel zijn altijd binnen handbereik. Op een smartphone volstaat één vinger.</p>
+          <p data-i18n="v_p2"><strong>Wat dit voor jou betekent.</strong> Je ziet wat er mogelijk is als je bezoekers zelf iets wilt laten beleven op je website.</p>
+          <div class="stats">
+            <div class="stat"><div class="v" data-i18n="v_s1v">3D</div><div class="k" data-i18n="v_s1k">Wandel door een café in je browser</div></div>
+            <div class="stat"><div class="v" data-i18n="v_s2v">Stem</div><div class="k" data-i18n="v_s2k">Mijn cv, onderdeel voor onderdeel verteld</div></div>
+            <div class="stat"><div class="v" data-i18n="v_s3v">Eén tik</div><div class="k" data-i18n="v_s3k">Pdf en LinkedIn altijd binnen handbereik</div></div>
+            <div class="stat"><div class="v" data-i18n="v_s4v">Smartphone</div><div class="k" data-i18n="v_s4k">Tik met één vinger op de vloer om te lopen</div></div>
+          </div>
+          <a class="similar" href="/read/nl/virtualcoffee.html" data-i18n="seePage">Bekijk het project →</a> · <a class="similar" href="./?project=Virtual%20Coffee#contact" data-i18n="similar">Ik wil een gelijkaardig project →</a>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <div class="next rv">
+        <div>
+          <h2 data-i18n="next_h">Wordt jouw bedrijf het volgende project?</h2>
+          <p data-i18n="next_p">In een gratis gesprek van 30 minuten bekijken we wat je kunt automatiseren en wat het je oplevert.</p>
+        </div>
+        <a class="btn primary" href="./#contact" data-i18n="next_btn">Mijn gratis gesprek boeken</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <span class="logo">
+      <svg class="mark" viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg" style="isolation:isolate" aria-hidden="true">
+        <path d="M62 6 L102 80 L22 80 Z" fill="#EDAF2F" style="mix-blend-mode:multiply"/>
+        <rect x="12" y="48" width="58" height="58" rx="15" fill="#2823EE" style="mix-blend-mode:multiply"/>
+        <circle cx="90" cy="78" r="27" fill="#E2452C" style="mix-blend-mode:multiply"/>
+      </svg>
+      La Goffinerie
+    </span>
+    <nav class="flinks"><a href="mentions-legales.html" data-i18n="foot_legal">Wettelijke vermeldingen</a><a href="cgu.html" data-i18n="foot_cgu">Gebruiksvoorwaarden</a><a href="donnees-personnelles.html" data-i18n="foot_privacy">Gegevensbescherming</a><a href="cookies.html" data-i18n="foot_cookies">Cookies</a><a href="mailto:info@lagoffinerie.be">info@lagoffinerie.be</a></nav>
+    <p data-i18n="foot">© 2026 La Goffinerie · Gevestigd in België.</p>
+    <p class="fid" data-i18n="foot_id">Ondernemingsnummer 1043.733.460 · Vrijgesteld van btw · IBAN BE73 6500 7648 7860</p>
+  </div>
+</footer>
+
+<script>
+const FR = {
+  seePage:"Voir le projet →",seeLive:"Visiter le site ↗", webFilter:"Sites web", appFilter:"Applications",autoFilter:"Automatisation",
+  similar:'Je veux un projet similaire →', allCases:'Tous',clientCases:'Clients',personalCases:'Projet personnel',
+  title:"Réalisations : sites web et applications — La Goffinerie",
+  desc:"Du vrai travail pour de vraies entreprises : quatre études de cas clients (Bravo Reno, LazySyndic, Henry, Scrum Poker) et Virtual Coffee, un CV interactif en 3D.",
+  skip:"Aller au contenu",
+  nav_alive:"Services", nav_work:"Réalisations", nav_pricing:"Tarifs", nav_faq:"FAQ", nav_book:"Demander un devis", nav_call:"Appeler", nav_contact:"Contact",
+  kick:"Ils nous font confiance",
+  h1:"Du vrai travail, pour de vraies entreprises.",
+  sub:"Pas des maquettes : des sites et des outils qui tournent chaque jour. Les voici, un par un, en commençant par un client.",
+  b_badge:"Étude de cas · Électricien",
+  b_alt:"Page d'accueil du site Bravo Reno : électricien, serrurier et poseur de portes en Wallonie et à Bruxelles",
+  b_h:"Un site moderne, que le client gère lui-même.",
+  b_who:"Électricien &amp; serrurier · Wallonie &amp; Bruxelles",
+  b_t2:"Hébergement", b_t3:"SEO local", b_t4:"Leads automatiques",
+  b_p0:"Bravo Reno est le site d'un professionnel spécialisé dans les services d'électricité et de serrurerie. Pour ce projet, nous avons mis en place une interface publique moderne et classique, ainsi qu'une interface d'administration complète qui permet au client de gérer lui-même le contenu et le fonctionnement de son site.",
+  b_lead:"<strong>Les principales fonctionnalités mises en place :</strong>",
+  b_f1h:"Des contenus modifiables par le client (Contentful)", b_f1p:"Grâce à une interface d'administration simple et intuitive, le client modifie l'ensemble des contenus de son site sans outil technique ni complexe.",
+  b_f2h:"L'hébergement du site", b_f2p:"Nous assurons directement l'hébergement du site sur nos propres serveurs, afin de garantir sa disponibilité et d'en assurer la maintenance.",
+  b_f3h:"Une campagne SEO locale", b_f3p:"Une campagne de référencement naturel pour améliorer la visibilité du site dans la région de Huy et ses alentours.",
+  b_f4h:"La gestion des demandes de contact", b_f4p:"Lorsqu'un visiteur utilise le formulaire de contact, le client reçoit automatiquement un e-mail et un lead est créé automatiquement, ce qui facilite le suivi des prospects.",
+  b_f5h:"Google Analytics", b_f5p:"Le site est équipé d'outils d'analyse permettant de suivre les interactions des visiteurs, leur comportement et les performances des différentes pages.",
+  l_badge:"Étude de cas · Syndic bénévole",
+  l_bar:"lazysyndic · données de démonstration",
+  l_alt:"La vue d'ensemble LazySyndic pour syndic bénévole : l'immeuble, les raccourcis du quotidien et les chiffres clés (compte de paiement, fonds de réserve, ce que doivent les copropriétaires)",
+  l_h:"La copropriété en pilote automatique.",
+  l_who:"Plateforme de gestion de copropriété · en production",
+  l_t1:"Transactions &amp; catégories", l_t2:"Rapports financiers", l_t3:"Convocations d'AG", l_t4:"Signature électronique",
+  l_p0:"Mon client est syndic bénévole. Afin de faciliter et d'automatiser la gestion de la copropriété, nous lui avons créé un site web centralisant l'ensemble des tâches liées à la gestion du syndic.",
+  l_lead:"<strong>La plateforme permet notamment de :</strong>",
+  l_f1h:"Gérer les transactions financières", l_f1p:"Suivi des transactions effectuées sur les comptes de paiement et de réserve. Chaque transaction est automatiquement attribuée à une catégorie de dépense afin de faciliter le suivi comptable.",
+  l_f2h:"Générer automatiquement des rapports financiers", l_f2p:"Création de rapports récapitulant l'ensemble des transactions, avec notamment le détail des soldes des différents comptes de la copropriété, afin de permettre aux copropriétaires d'avoir une vision claire de la situation financière.",
+  l_f3h:"Automatiser les invitations aux assemblées générales", l_f3p:"Envoi automatique des convocations aux assemblées générales (AG), afin de simplifier leur organisation et d'éviter les oublis.",
+  l_f4h:"Centraliser les décisions et conclusions des AG", l_f4p:"Enregistrement des conclusions et décisions prises lors des assemblées générales, avec intégration d'un outil de signature électronique permettant de faire signer les documents directement en ligne.",
+  hy_badge:"Étude de cas · Investisseur",
+  hy_bar:"henry · données de démonstration",
+  hy_alt:"Le tableau de bord d'investissement Henry : valeur du portefeuille, courbe de performance face au marché et répartition par classe d'actifs",
+  hy_h:"Tous ses placements, dans une seule vue.",
+  hy_who:"Module de suivi de portefeuille · plusieurs plateformes, une seule interface",
+  hy_t1:"Vue consolidée", hy_t2:"Rapport quotidien", hy_t3:"Historique automatique", hy_t4:"Actualité financière",
+  hy_p0:"Mise en place d'un module permettant à un client d'avoir une <strong>vue consolidée</strong> de l'ensemble de ses comptes de placement.",
+  hy_p1:"Le client utilisait plusieurs plateformes d'investissement. Nous les avons intégrées afin que les données de son portefeuille soient récupérées et mises à jour automatiquement au sein d'une <strong>interface unique</strong>.",
+  hy_p2:"L'objectif était de lui offrir une vue end-to-end de ses investissements, sans devoir se connecter à plusieurs plateformes, tout en lui permettant de suivre ses propres indicateurs et d'obtenir une vision claire de l'évolution de son portefeuille.",
+  hy_lead:"<strong>Le module permet notamment de :</strong>",
+  hy_f1h:"Recevoir un rapport quotidien personnalisé", hy_f1p:"Chaque matin, le client reçoit automatiquement un rapport lui présentant les principales variations de son portefeuille.",
+  hy_f2h:"Automatiser le suivi de l'historique", hy_f2p:"Les opérations d'achat et de vente sont automatiquement récupérées afin de maintenir un historique complet et à jour du portefeuille.",
+  hy_f3h:"Intégrer l'actualité financière", hy_f3p:"Une intégration avec Yahoo permet de récupérer les actualités pertinentes liées aux actifs détenus dans le portefeuille et de les inclure dans le rapport quotidien.",
+  s_badge:"Étude de cas · PME informatique",
+  s_alt:"Scrum Poker, une appli de planning poker en ligne : créer une session ou en rejoindre une avec un identifiant",
+  s_h:"L'estimation d'équipe, transformée en jeu.",
+  s_who:"Outil d'estimation pour l'équipe d'une PME informatique",
+  s_t1:"Poker Scrum", s_t2:"Suite de Fibonacci", s_t3:"Estimations partagées", s_t4:"Historique des scores",
+  s_p0:"Mise en place d'une <strong>interface en ligne</strong> permettant aux collaborateurs d'une équipe d'estimer collectivement des tâches à réaliser grâce à un jeu interactif.",
+  s_p1:"Le jeu, basé sur le principe du <strong>Poker Scrum</strong>, permet à chaque collaborateur de proposer une estimation de la complexité d'une tâche en utilisant la suite de Fibonacci. Les estimations sont ensuite comparées afin de favoriser les échanges et d'aboutir à une estimation commune.",
+  s_p2:"La plateforme permet également aux collaborateurs de consulter les estimations des autres membres de l'équipe ainsi qu'un <strong>historique des scores</strong>, afin de suivre les estimations précédentes et d'améliorer progressivement la précision des estimations.",
+  s_p3:"Cette demande a été formulée par un chef d'équipe d'une <strong>PME spécialisée dans l'informatique</strong>, souhaitant faciliter et structurer le processus d'estimation des tâches au sein de son équipe.",
+  s_s1v:"Fibonacci", s_s1k:"Les cartes d'estimation de la complexité",
+  s_s2v:"Ensemble", s_s2k:"Les estimations comparées pour s'accorder",
+  s_s3v:"Historique", s_s3k:"Les scores des estimations précédentes",
+  s_s4v:"Équipe", s_s4k:"Chacun consulte les estimations des autres",
+  v_badge:"Projet perso · Expérience 3D",
+  v_alt:"Virtual Coffee, un CV interactif en 3D : un café où Simon est assis à une table avec son CV",
+  v_h:"Un CV interactif en 3D, avec une voix.",
+  v_who:"Mon CV sous forme de café dans lequel on entre",
+  v_t2:"3D dans le navigateur", v_t3:"Voix", v_t4:"Contrôle à un doigt",
+  v_p0:"<strong>La situation.</strong> Un CV se lit en quarante secondes. Je voulais qu'un recruteur passe dix minutes avec moi à la place.",
+  v_p1:"<strong>Ce que j'ai construit.</strong> Un café en 3D : vous entrez, vous prenez la chaise en face de moi, et je vous raconte mon parcours de vive voix pendant que le CV est posé sur la table. Le PDF et LinkedIn restent à un geste, et ça marche sur un téléphone avec un seul doigt.",
+  v_p2:"<strong>Ce que ça change pour vous</strong> : ça montre l'autre bout de ce que je construis. Quand un site doit être une expérience, pas une brochure.",
+  v_s1v:"3D", v_s1k:"Un café qu'on traverse, dans le navigateur",
+  v_s2v:"Voix", v_s2k:"Le CV raconté à voix haute, section par section",
+  v_s3v:"1 geste", v_s3k:"PDF et LinkedIn, toujours à portée",
+  v_s4v:"Téléphone", v_s4k:"Touchez le sol pour marcher, un seul doigt",
+  next_h:"Votre entreprise, le prochain cas ?", next_p:"Un appel gratuit de 30 minutes pour voir ce qui vaudrait la peine d'être automatisé chez vous, et ce que ça rapporterait.", next_btn:"Réserver mon appel gratuit",
+  foot_legal:"Mentions légales", foot_cgu:"CGU", foot_privacy:"Protection des données", foot_cookies:"Cookies",
+  foot:"© 2026 La Goffinerie · Basée en Belgique.",
+  foot_id:"N° d'entreprise 1043.733.460 · Entreprise exonérée de TVA · IBAN BE73 6500 7648 7860"
+};
+const EN_TITLE=document.title, EN={};
+document.querySelectorAll('[data-i18n]').forEach(el=>{ EN[el.getAttribute('data-i18n')]=el.innerHTML; });
+document.querySelectorAll('[data-i18n-alt]').forEach(el=>{ EN[el.getAttribute('data-i18n-alt')]=el.getAttribute('alt'); });
+/* Each language has its own page: English at the root, French under fr/ (written from FR by tools/build-fr.mjs,
+   with <html lang="fr">). The switch goes to the other one, keeping the section, and saves the choice. */
+const PAGE_LANG = document.documentElement.lang;
+function goLang(l){
+  if(window.chooseSiteLanguage) return window.chooseSiteLanguage(l);
+  location.href=(PAGE_LANG==='fr'?'../':'fr/')+location.pathname.split('/').pop()+location.hash;
+}
+let LANG=document.documentElement.lang;
+function setLang(l, init){
+  if(PAGE_LANG==='nl'){
+    if(!init) return window.chooseSiteLanguage(l);
+    document.querySelector('.nl-link')?.setAttribute('aria-current','page');
+    return;
+  }
+  if(!init && l===PAGE_LANG && window.chooseSiteLanguage) return window.chooseSiteLanguage(l);
+  if(!init && (l==='fr'?'fr':'en')!==PAGE_LANG){ goLang(l); return; }   // the switch: the other language is the other page
+  LANG=(l==='fr')?'fr':'en';
+  document.documentElement.lang=LANG;
+  document.title=(LANG==='fr')?FR.title:EN_TITLE;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); el.innerHTML=(LANG==='fr'&&FR[k]!==undefined)?FR[k]:EN[k]; });
+  document.querySelectorAll('[data-i18n-alt]').forEach(el=>{ const k=el.getAttribute('data-i18n-alt'); el.setAttribute('alt',(LANG==='fr'&&FR[k]!==undefined)?FR[k]:EN[k]); });
+  document.getElementById('lang-en').classList.toggle('active',LANG==='en');
+  document.getElementById('lang-fr').classList.toggle('active',LANG==='fr');
+  document.getElementById('lang-en').setAttribute('aria-pressed', String(LANG==='en'));
+  document.getElementById('lang-fr').setAttribute('aria-pressed', String(LANG==='fr'));
+
+}
+(function(){
+  if(!window.LG_LEAVING) setLang(PAGE_LANG, true);
+})();
+/* --- scroll reveal + nav shadow --- */
+const rvObs=new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('on'); rvObs.unobserve(en.target); } }); },{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
+addEventListener('scroll',()=>{ document.documentElement.classList.toggle('scrolled', scrollY>8); },{passive:true});
+</script>
+<script src="../nav.js?v=253" defer></script>
+<script src="../site-state.js?v=253" defer></script>
+<script src="../consent.js?v=253" defer></script>
+<script>
+(()=>{
+  const filters=document.querySelector('.filters'), links=[...document.querySelectorAll('.pidx a')];
+  function filter(value){
+    filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===value)));
+    links.forEach(a=>{
+      const section=document.getElementById(a.hash.slice(1));
+      const kind=section.id==='virtualcoffee'?'personal':'client';
+      const tags=[kind,section.id==='bravoreno'?'web':'app'];
+      if(['bravoreno','lazysyndic','henry'].includes(section.id))tags.push('auto');
+      section.hidden=a.hidden=value!=='all' && !tags.includes(value);
+    });
+  }
+  filters.hidden=false;
+  filters.addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.dataset.filter)});
+  window.addEventListener('hashchange',()=>{const el=document.getElementById(location.hash.slice(1));if(el && el.hidden){filter('all');el.scrollIntoView()}});
+})();
+</script>
+</body>
+</html>

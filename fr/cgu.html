@@ -6,10 +6,11 @@
 <meta name="color-scheme" content="light only">
 <title>CGU — La Goffinerie</title>
 <meta name="description" content="Les conditions générales d'utilisation du site lagoffinerie.be : accès, offres et formation du contrat, responsabilité, propriété intellectuelle, données personnelles, droit applicable.">
-<script src="/language.js"></script>
+<script src="/language.js?v=253"></script>
 <link rel="canonical" href="https://lagoffinerie.be/fr/cgu.html">
 <link rel="alternate" hreflang="en" href="https://lagoffinerie.be/cgu.html">
 <link rel="alternate" hreflang="fr" href="https://lagoffinerie.be/fr/cgu.html">
+<link rel="alternate" hreflang="nl" href="https://lagoffinerie.be/nl/cgu.html">
 <link rel="alternate" hreflang="x-default" href="https://lagoffinerie.be/cgu.html">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -82,7 +83,7 @@
   footer .flinks a:hover{color:var(--ink);border-color:var(--blue);}
   @media(max-width:640px){table,thead,tbody,tr,th,td{display:block;} thead{display:none;} td{border-top:0;padding:4px 12px;} tr{border-top:1px solid var(--line);padding:8px 0;} td:first-child{padding-top:10px;} td:last-child{padding-bottom:10px;}}
 </style>
-<link rel="stylesheet" href="/enhance.css?v=252">
+<link rel="stylesheet" href="/enhance.css?v=253">
 </head>
 <body>
 <nav class="topnav">
@@ -99,7 +100,7 @@
       <div class="langsw" role="group" aria-label="Langue">
         <button id="lang-en" onclick="setLang('en')">EN</button>
         <button id="lang-fr" onclick="setLang('fr')">FR</button>
-        <a class="nl-link" lang="nl" hreflang="nl" href="/nl/">NL</a>
+        <a class="nl-link" lang="nl" hreflang="nl" href="/nl/cgu.html">NL</a>
       </div>
       <a class="back" href="./" data-i18n="back">← Retour</a>
     </div>
@@ -207,13 +208,18 @@ const EN_TITLE=document.title, EN={};
 document.querySelectorAll('[data-i18n]').forEach(el=>{ EN[el.getAttribute('data-i18n')]=el.innerHTML; });
 /* Each language has its own page: English at the root, French under fr/ (written from FR by tools/build-fr.mjs,
    with <html lang="fr">). The switch goes to the other one, keeping the section, and saves the choice. */
-const PAGE_LANG=document.documentElement.lang==='fr' ? 'fr' : 'en';
+const PAGE_LANG = document.documentElement.lang;
 function goLang(l){
   if(window.chooseSiteLanguage) return window.chooseSiteLanguage(l);
   location.href=(PAGE_LANG==='fr'?'../':'fr/')+location.pathname.split('/').pop()+location.hash;
 }
-let LANG='en';
+let LANG=document.documentElement.lang;
 function setLang(l, init){
+  if(PAGE_LANG==='nl'){
+    if(!init) return window.chooseSiteLanguage(l);
+    document.querySelector('.nl-link')?.setAttribute('aria-current','page');
+    return;
+  }
   if(!init && l===PAGE_LANG && window.chooseSiteLanguage) return window.chooseSiteLanguage(l);
   if(!init && (l==='fr'?'fr':'en')!==PAGE_LANG){ goLang(l); return; }   // the switch: the other language is the other page
   LANG=(l==='fr')?'fr':'en';
@@ -229,8 +235,8 @@ function setLang(l, init){
   if(!window.LG_LEAVING) setLang(PAGE_LANG, true);
 })();
 </script>
-<script src="../nav.js?v=251" defer></script>
-<script src="../site-state.js" defer></script>
-<script src="../consent.js" defer></script>
+<script src="../nav.js?v=253" defer></script>
+<script src="../site-state.js?v=253" defer></script>
+<script src="../consent.js?v=253" defer></script>
 </body>
 </html>

@@ -22,6 +22,7 @@
   var CFG_URL='https://jarvis.ndashiz.be/api/gf/config', CFG_KEY='lg_site_cfg', HIDE_KEY='lg_banner', WAIT=2500, EVERY=60000;
   var root=document.documentElement;
   var T={
+    nl:{kick:'Onderhoud',tag:'Onderhoud bezig',title:'Zo weer online.',msg:'Ik voer een update uit. Intussen kun je <strong>rechtstreeks contact opnemen</strong>.',art:'Een arbeider met een helm slaat met een hamer op een afzethek.',call:'Bel',wa:'WhatsApp',wam:'Stuur me een bericht',mail:'E-mail',note:'Deze pagina vernieuwt automatisch elke minuut tot de website weer online is.',sign:'AAN HET WERK',foot:'© 2026 La Goffinerie · Gevestigd in België.',close:'Melding sluiten',region:'Mededeling',waText:'Hallo Simon, ik wil graag een website voor mijn zaak bespreken.'},
     fr:{ kick:'Maintenance', tag:'Maintenance en cours', title:'Le site revient très vite.',
          msg:'Je fais une mise à jour, et je ne ferme jamais longtemps. En attendant, vous pouvez <strong>me joindre directement</strong>.',
          art:"Un ouvrier casqué frappe au marteau sur une barrière de chantier, des étincelles jaillissent",
@@ -109,13 +110,13 @@
   /* The page's language (<html lang>: French under fr/, or as the page's setLang() chose); else English by default,
      French only when the visitor picked it on the site: ?lang=fr, or the lg_lang choice the pages save. */
   function lang(){
-    if(root.lang==='fr' || root.lang==='en') return root.lang;
+    if(root.lang==='nl' || root.lang==='fr' || root.lang==='en') return root.lang;
     var l=null; try{ l=new URLSearchParams(location.search).get('lang'); }catch(e){}
     if(l!=='en' && l!=='fr'){ try{ l=localStorage.getItem('lg_lang'); }catch(e){ l=null; } }
     return l==='fr' ? 'fr' : 'en';
   }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-  function loc(v){ if(!v) return {fr:'',en:''}; if(typeof v==='string') return {fr:v,en:v}; return {fr:String(v.fr||''), en:String(v.en||'')}; }
+  function loc(v){ if(!v) return {fr:'',en:''}; if(typeof v==='string') return {fr:v,en:v}; return {nl:String(v.nl||''),fr:String(v.fr||''), en:String(v.en||'')}; }
   function pick(t,L){ return (t[L]||t.fr||t.en||'').trim(); }
   function day(raw){ return (typeof raw==='string' && /^\d{4}-\d{2}-\d{2}$/.test(raw)) ? raw : null; }
   function safeUrl(u){ u=String(u||'').trim(); return /^(https?:\/\/|\/|#|mailto:|tel:)/i.test(u) ? u : ''; }
@@ -128,7 +129,7 @@
   }
   function today(){ var d=new Date(), p=function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
   function inPeriod(b){ var t=today(); return (!b.from || t>=b.from) && (!b.to || t<=b.to); }
-  function sig(b){ return [b.tone, b.text.fr, b.text.en, b.from||'', b.to||''].join('|'); }
+  function sig(b){ return [b.tone, b.text.fr, b.text.en, b.text.nl || "", b.from||'', b.to||''].join('|'); }
   function dismissed(b){ try{ return sessionStorage.getItem(HIDE_KEY)===sig(b); }catch(e){ return false; } }
 
   /* ---------- banner ---------- */

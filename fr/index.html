@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light only">
 <title>Sites web et automatisation IA pour PME belges — La Goffinerie</title>
 <meta name="description" data-price-tpl="Sites web, applications, automatisation IA et SEO pour PME belges : trois formules, Essentiel dès {ess} et Pro dès {pro} TTC, Sur mesure sur devis. Tout vous appartient." content="Sites web, applications, automatisation IA et SEO pour PME belges : trois formules, Essentiel dès 700 € et Pro dès 1 000 € TTC, Sur mesure sur devis. Tout vous appartient.">
-<script src="/language.js"></script>
+<script src="/language.js?v=253"></script>
 <link rel="canonical" href="https://lagoffinerie.be/fr/">
 <link rel="alternate" hreflang="en" href="https://lagoffinerie.be/">
 <link rel="alternate" hreflang="fr" href="https://lagoffinerie.be/fr/">
@@ -57,7 +57,7 @@
   "@id": "https://lagoffinerie.be/#website",
   "name": "La Goffinerie",
   "url": "https://lagoffinerie.be/",
-  "inLanguage": [ "en", "fr" ],
+  "inLanguage": [ "en", "fr", "nl" ],
   "publisher": { "@id": "https://lagoffinerie.be/#org" }
 }
 </script>
@@ -123,7 +123,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
-     LA GOFFINERIE v2.52 — Animated services, compact process and language selection.
+     LA GOFFINERIE v2.53 — Full Dutch pages, estimator and language routing.
+     v2.52 — Animated services, compact process and language selection.
      v2.51 — Static EN / FR / NL language switcher.
      v2.50 — Project pages, Dutch overview, local guides, film and call preferences.
      v2.49 — Estimate review and printing, first-year budgets, project links and founder profile.
@@ -1046,7 +1047,7 @@
 #rotation{background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:#444;font:inherit;font-size:14px;cursor:pointer;padding:10px 0}
 :focus-visible{outline:3px solid #2521d6;outline-offset:4px;box-shadow:0 0 0 4px white}
 </style>
-<link rel="stylesheet" href="/enhance.css?v=252">
+<link rel="stylesheet" href="/enhance.css?v=253">
 <link rel="stylesheet" href="/studio.css">
 </head>
 <body>
@@ -1675,7 +1676,7 @@
 </footer>
 
 <script src="../config.js"></script>
-<script src="../estimator.js"></script>
+<script src="../estimator.js?v=253"></script>
 <script>
 /* =========================================================
    I18N — EN inline (snapshot at load), FR dictionary below.
@@ -1826,13 +1827,18 @@ document.querySelectorAll('[data-i18n-alt]').forEach(el=>{ EN_ALT[el.getAttribut
 
 /* Each language has its own page: English at the root, French under fr/ (written from FR by tools/build-fr.mjs,
    with <html lang="fr">). The switch goes to the other one, keeping the section, and saves the choice. */
-const PAGE_LANG = document.documentElement.lang==='fr' ? 'fr' : 'en';
+const PAGE_LANG = document.documentElement.lang;
 function goLang(l){
   if(window.chooseSiteLanguage) return window.chooseSiteLanguage(l);
   location.href=(PAGE_LANG==='fr'?'../':'fr/')+location.pathname.split('/').pop()+location.hash;
 }
-let LANG = 'en';
+let LANG=document.documentElement.lang;
 function setLang(l, silent){
+  if(PAGE_LANG==='nl'){
+    if(!silent) return window.chooseSiteLanguage(l);
+    document.querySelector('.nl-link')?.setAttribute('aria-current','page');
+    return;
+  }
   if(!silent && l===PAGE_LANG && window.chooseSiteLanguage) return window.chooseSiteLanguage(l);
   if(!silent && (l==='fr' ? 'fr' : 'en')!==PAGE_LANG){   // the switch: the other language is the other page
     if(typeof track==='function') track('lang', l==='fr' ? 'fr' : 'en', undefined, true);
@@ -1981,6 +1987,7 @@ document.addEventListener('visibilitychange', ()=>{ if(document.hidden) flushTim
    on a touch screen: the keyboard would pop up over the page.
    ========================================================= */
 const FS = {
+  nl:{ok_h:n=>'Bedankt'+(n?', '+n:'')+'!',ok_p:'Ik heb je aanvraag ontvangen en bel je binnen één werkdag terug.',sending:'Verzenden…',ok_slot:'Voorgesteld tijdstip',ok_confirm:'Ik bevestig dit binnen één werkdag per e-mail.',cal_google:'Toevoegen aan Google Agenda',cal_ics:'Toevoegen aan mijn agenda (Apple, Outlook)',ev_title:'Gesprek met La Goffinerie (nog te bevestigen)',ev_desc:'Gesprek van 30 minuten met Simon Goffin van La Goffinerie. Tijdstip voorgesteld via lagoffinerie.be. Je krijgt binnen één werkdag een bevestiging.',weekday:'Kies een weekdag.'},
   en:{ ok_h:n=>'Thanks'+(n?', '+n:'')+'!', ok_p:"I've got your request and will call you back within one business day.", sending:"Sending…", ok_slot:"Proposed slot:", ok_confirm:"I confirm it by e-mail within one business day.", cal_google:"Add to Google Calendar", cal_ics:"Add to my calendar (Apple, Outlook)", ev_title:"Call with La Goffinerie (to be confirmed)", ev_desc:"30-minute call with Simon Goffin, La Goffinerie. Slot proposed via lagoffinerie.be, confirmed within one business day.", weekday:"Please choose a weekday." },
   fr:{ ok_h:n=>'Merci'+(n?', '+n:'')+' !', ok_p:"J'ai bien reçu votre demande et je vous rappelle sous un jour ouvrable.", sending:"Envoi…", ok_slot:"Créneau proposé :", ok_confirm:"Je vous le confirme par e-mail sous un jour ouvrable.", cal_google:"Ajouter à Google Agenda", cal_ics:"Ajouter à mon agenda (Apple, Outlook)", ev_title:"Appel avec La Goffinerie (à confirmer)", ev_desc:"Appel de 30 minutes avec Simon Goffin, La Goffinerie. Créneau proposé via lagoffinerie.be, confirmation sous un jour ouvrable.", weekday:"Choisissez un jour de semaine." }
 };
@@ -1998,7 +2005,7 @@ function setupSlot(f){
   if(time.options.length<=1) SLOT_TIMES.forEach(t=>{ const o=document.createElement('option'); o.value=t; o.textContent=t; time.appendChild(o); });
   const choices=document.getElementById('day-choices');
   if(choices){
-    const fmt=new Intl.DateTimeFormat(LANG==='fr'?'fr-BE':'en-GB',{weekday:'short',day:'numeric',month:'short'});
+    const fmt=new Intl.DateTimeFormat(LANG==='nl'?'nl-BE':LANG==='fr'?'fr-BE':'en-GB',{weekday:'short',day:'numeric',month:'short'});
     let day=min;
     for(let i=0;i<5;i++,day=nextBusinessDay(day)){
       const btn=document.createElement('button');btn.type='button';btn.value=isoDate(day);btn.textContent=fmt.format(day);
@@ -2025,7 +2032,7 @@ function slotInfo(dateStr, timeStr){
   const start=new Date(utc-offset);
   const end=new Date(start.getTime()+30*60000);
   const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
-  const label=start.toLocaleDateString(LANG==='fr'?'fr-BE':'en-GB',{timeZone:zone,weekday:'long',day:'numeric',month:'long'})+', '+timeStr+(LANG==='fr'?' (Bruxelles)':' (Brussels)');
+  const label=start.toLocaleDateString(LANG==='nl'?'nl-BE':LANG==='fr'?'fr-BE':'en-GB',{timeZone:zone,weekday:'long',day:'numeric',month:'long'})+', '+timeStr+(LANG==='nl'?' (Brussel)':LANG==='fr'?' (Bruxelles)':' (Brussels)');
   return { start, end, z0:z(start), z1:z(end), label, availability: dateStr+' '+timeStr+'–'+clock.format(end)+' Europe/Brussels' };
 }
 function calendarLinks(slot){
@@ -2090,7 +2097,7 @@ document.addEventListener('click', e=>{
   e.preventDefault();
   const fr=LANG==='fr', name=b.getAttribute(fr?'data-pack-fr':'data-pack-en');
   const f=document.getElementById('leadform'), su=f && f.elements.subject;
-  if(su && (!su.value || su.value===PACK_TEXT)) su.value=PACK_TEXT=(fr?'Formule ':'Package: ')+name;
+  if(su && (!su.value || su.value===PACK_TEXT)) su.value=PACK_TEXT=(LANG==='nl'?'Pakket · ':fr?'Formule ':'Package: ')+ (LANG==='nl' && name==='Custom'?'Op maat':name);
   toForm(su, 'pack_'+b.getAttribute('data-pack-en').toLowerCase());
 });
 
@@ -2200,11 +2207,11 @@ try{
   const q=new URLSearchParams(location.search);
   const project=q.get('project'), subject=document.getElementById('f-subject');
   if(q.get('audit')==='1' && !subject.value){
-    subject.value=LANG==='fr'?'Faire le point sur mon site':'Review my website';
+    subject.value=LANG==='nl'?'Mijn website bespreken':LANG==='fr'?'Faire le point sur mon site':'Review my website';
     onArrival(()=>toForm(null,'link',true));
   }
   if(['Bravo Reno','LazySyndic','Henry','Scrum Poker','Virtual Coffee'].includes(project) && !subject.value){
-    subject.value=(LANG==='fr'?'Projet similaire à ':'Project similar to ')+project;
+    subject.value=(LANG==='nl'?'Een project zoals ':LANG==='fr'?'Projet similaire à ':'Project similar to ')+project;
     onArrival(()=>toForm(null,'link',true));
   }
   if(q.get('book')==='1'){
@@ -2239,7 +2246,7 @@ let wkLabels = null;
   const bgs=[...sec.querySelectorAll('.wk-bg i')], pair=k=>[ps[k], bgs[k]].filter(Boolean);
   const RM=matchMedia('(prefers-reduced-motion: reduce)');
   let cur=0, over=false, focus=false, seen=false, touch=null, tid=0;
-  const T=()=>LANG==='fr' ? {sec:'Réalisations', prev:'Projet précédent', next:'Projet suivant'} : {sec:'Work', prev:'Previous project', next:'Next project'};
+  const T=()=>LANG==='nl'?{sec:'Projecten',prev:'Vorig project',next:'Volgend project'}:LANG==='fr' ? {sec:'Réalisations', prev:'Projet précédent', next:'Projet suivant'} : {sec:'Work', prev:'Previous project', next:'Next project'};
   wkLabels=function(){ const t=T(); sec.setAttribute('aria-label', t.sec);
     sec.querySelectorAll('.wk-prev').forEach(b=>b.setAttribute('aria-label', t.prev));
     sec.querySelectorAll('.wk-next').forEach(b=>b.setAttribute('aria-label', t.next)); };
@@ -2343,7 +2350,7 @@ function heroRot(){
   toggle.hidden=RM;
   toggle.addEventListener('click',()=>{
     heroRot.paused=!heroRot.paused;
-    toggle.textContent=heroRot.paused?(LANG==='fr'?'Reprendre l’animation':'Resume animation'):(LANG==='fr'?'Mettre en pause':'Pause animation');
+    toggle.textContent=heroRot.paused?(LANG==='nl'?'Animatie hervatten':LANG==='fr'?'Reprendre l’animation':'Resume animation'):(LANG==='nl'?'Animatie pauzeren':LANG==='fr'?'Mettre en pause':'Pause animation');
     heroRot.turn();
   });
   const list=hero.querySelector('.hsvc');
@@ -2359,13 +2366,13 @@ function heroRot(){
 }
 heroRot();
 </script>
-<script src="../nav.js?v=251" defer></script>
-<script src="../site-state.js" defer></script>
-<script src="../consent.js" defer></script>
+<script src="../nav.js?v=253" defer></script>
+<script src="../site-state.js?v=253" defer></script>
+<script src="../consent.js?v=253" defer></script>
 <script>
 (()=>{
  const box=document.querySelector('.budget'), months=box.querySelector('select');
- const fmt=new Intl.NumberFormat(document.documentElement.lang==='fr'?'fr-BE':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+ const fmt=new Intl.NumberFormat(document.documentElement.lang==='nl'?'nl-BE':document.documentElement.lang==='fr'?'fr-BE':'en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
  function update(){
    for(const name of ['essentiel','pro']){
      const plan=window.LG_CONFIG.packages[name];

@@ -15,15 +15,19 @@ function navigate(route,languages,stored) {
   return {final,stored,select(code){env.window.chooseSiteLanguage(code);return {final,stored}}};
 }
 const cases=[
+  ['/read/nl/guide.html',['fr'],null,'/read/nl/guide.html'],
+  ['/read/fr/henry.html?lang=nl#demo',[],false,'/read/nl/henry.html?lang=nl#demo'],
+  ['/nl/#prijzen',[],null,'/nl/#pricing'],
+  ['/?book=1#contact',['nl-NL'],false,'/nl/?book=1#contact'],
   ['/',['de','nl-BE','fr'],null,'/nl/'],
   ['/',['nl-BE'],'choice:fr','/fr/'],
   ['/',['fr'],'choice:en','/'],
   ['/',['fr'],'en','/fr/'],
   ['/fr/',['en'],'choice:nl','/fr/'],
   ['/read/en/henry.html',['fr'],null,'/read/en/henry.html'],
-  ['/work.html',['nl','fr-CA'],null,'/fr/work.html'],
-  ['/?project=Henry#contact',['nl','fr'],null,'/fr/?project=Henry#contact'],
-  ['/#pricing',['nl'],null,'/nl/#prijzen'],
+  ['/work.html',['nl','fr-CA'],null,'/nl/work.html'],
+  ['/?project=Henry#contact',['nl','fr'],null,'/nl/?project=Henry#contact'],
+  ['/#pricing',['nl'],null,'/nl/#pricing'],
   ['/nl/?lang=fr#werk',['nl'],null,'/fr/?lang=fr#work'],
   ['/?lang=FR-be&c=abc#contact',['en'],false,'/fr/?lang=FR-be&c=abc#contact'],
   ['/',['de','it'],null,'/']
@@ -34,5 +38,5 @@ for(const [route,languages,stored,expected] of cases){
  assert.equal(result.stored,stored);
  assert.equal(navigate(expected,languages,stored).final,expected,'redirect loop');
 }
-assert.deepEqual(navigate('/fr/?c=test#pricing',[],null).select('nl'),{final:'/nl/?c=test&lang=nl#prijzen',stored:'choice:nl'});
+assert.deepEqual(navigate('/fr/?c=test#pricing',[],null).select('nl'),{final:'/nl/?c=test&lang=nl#pricing',stored:'choice:nl'});
 console.log('Language routes, persistence and redirect stability passed');

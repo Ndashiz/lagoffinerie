@@ -50,10 +50,160 @@
   var FORMSUBMIT='https://formsubmit.co/ajax/info@lagoffinerie.be', SITE='https://lagoffinerie.be/';
   /* The site's root for the links of the window: the page's folder (a French page's links stay in fr/), or « / » when this
      file came by an absolute path (the 404, served at any address: « /fr/ » when it speaks French). */
-  var HOME=(function(){ var s=document.currentScript; if(!(s && /^\//.test(s.getAttribute('src')||''))) return './'; return root.lang==='fr' ? '/fr/' : '/'; })();
+  var HOME=(function(){ var s=document.currentScript; if(!(s && /^\//.test(s.getAttribute('src')||''))) return './'; return root.lang==='nl'?'/nl/':root.lang==='fr' ? '/fr/' : '/'; })();
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var TXT={
+    nl:{
+      "title": "Mijn project ramen",
+      "close": "Sluiten",
+      "back": "← Vorige",
+      "next": "Volgende →",
+      "skip": "Overslaan →",
+      "see": "Mijn raming bekijken →",
+      "step": "Stap {n} van {t}",
+      "step1": "Stap {n}",
+      "result": "Je prijsraming",
+      "optional": "Optioneel",
+      "req": "Kies een antwoord om verder te gaan.",
+      "req_svc": "Kies minstens één dienst om verder te gaan.",
+      "req_svc_more": "Twijfel je? Kies wat het best past. We bespreken de details tijdens het gesprek.",
+      "what": "Wat is dit?",
+      "tip": "Uitleg – ",
+      "ex": "Voorbeeld",
+      "q1": "Wat heb je nodig?",
+      "h1": "Je kunt meerdere antwoorden kiezen.",
+      "services_sites": "Websites en apps",
+      "services_sites_s": "Een website, app of tool op maat",
+      "services_seo": "Digitale strategie (SEO en GEO)",
+      "services_seo_s": "Gevonden worden op Google en vermeld worden door AI-assistenten",
+      "services_auto": "AI-automatisering",
+      "services_auto_s": "Je agenda, facturatie en CRM automatisch laten samenwerken",
+      "q2": "Welk project heb je in gedachten?",
+      "h2": "Kies wat het best past.",
+      "type_website": "Een website",
+      "type_app": "Een app",
+      "type_tool": "Een tool op maat",
+      "q3": "Je huisstijl",
+      "h3": "Hoe ver sta je met je logo, kleuren en lettertypes?",
+      "brand_have": "Ik heb al een logo en een huisstijlgids",
+      "brand_refresh": "Ik wil mijn logo vernieuwen",
+      "brand_scratch": "Ik begin vanaf nul",
+      "brand_scratch_s": "Samen met een grafisch ontwerper",
+      "q4": "Heb je al een website?",
+      "h4": "Ik kan voortbouwen op wat je al hebt.",
+      "existing_none": "Nee, nog niet",
+      "existing_rebuild": "Ja, ik wil hem volledig vernieuwen",
+      "existing_improve": "Ja, ik wil hem verbeteren",
+      "url_l": "Link naar je website",
+      "url_ph": "www.jouwsite.be",
+      "url_help": "Weet je het adres niet zeker? Laat dit veld dan leeg.",
+      "url_err": "Dit adres lijkt onvolledig. Probeer bijvoorbeeld www.jouwsite.be.",
+      "q5": "Wat moet je website voor je doen?",
+      "q5_auto": "Wat wil je automatiseren?",
+      "h5": "Je kunt meerdere antwoorden kiezen.",
+      "needs_presentation": "Mijn zaak voorstellen",
+      "needs_presentation_s": "Pagina’s, foto’s, contactgegevens en een formulier",
+      "needs_connected": "Samenwerken met mijn tools",
+      "needs_connected_s": "Agenda, facturatie, een CRM zoals Odoo of automatische opvolging van aanvragen",
+      "needs_automation": "Mijn administratie automatiseren",
+      "needs_automation_s": "Rapporten, herinneringen en een overzicht van je mailbox op maat",
+      "needs_other": "Iets anders",
+      "other_l": "Vertel wat je nodig hebt",
+      "other_ph": "In een paar woorden",
+      "q6": "Extra opties",
+      "h6": "Je bent vrij om deze opties over te slaan.",
+      "email_l": "Een eigen professioneel e-mailadres",
+      "email_s": "Bijvoorbeeld info@jouwbedrijf.be",
+      "email_yes": "Ja",
+      "email_no": "Nee",
+      "email_have": "Ik heb er al een",
+      "seo_l": "Vindbaar zijn op Google",
+      "seo_s": "SEO-basis en Google-bedrijfsprofiel",
+      "seo_yes": "Ja",
+      "seo_no": "Nee",
+      "after_l": "Na de lancering",
+      "after_hosting": "Alleen hosting en domeinnaam",
+      "after_full": "Monitoring en onderhoud",
+      "after_unsure": "Dat weet ik nog niet",
+      "domain_l": "Domeinnaam",
+      "domain_have": "Ik heb er al een",
+      "domain_reserve": "Reserveer er een voor mij",
+      "r_h_essentiel": "Dit pakket past bij je project.",
+      "r_h_pro": "Dit pakket past bij je project.",
+      "r_h_custom": "Je project vraagt om maatwerk.",
+      "r_h_seo": "Dit is een eerste richtprijs.",
+      "r_pack": "Aanbevolen pakket",
+      "r_offer": "Aanbevolen dienst",
+      "p_essentiel": "Essentiel",
+      "p_pro": "Pro",
+      "p_custom": "Op maat",
+      "p_seo": "SEO-basis en Google-bedrijfsprofiel",
+      "d_essentiel": "Een mobielvriendelijke website van één pagina op maat, met contactformulier, domeinnaam, HTTPS-hosting, back-ups en drie maanden onderhoud.",
+      "d_pro": "Alles uit Essentiel, plus permanente monitoring met meldingen, onbeperkt technisch onderhoud en één nieuwe functie per kwartaal.",
+      "d_custom": "Webwinkel, reservaties, ledenzone, AI-tools voor routinewerk of een geïntegreerd CRM. Onbeperkte wijzigingen en nieuwe functies.",
+      "d_seo": "SEO-basis en een nieuw of bijgewerkt Google-bedrijfsprofiel voor je bestaande website.",
+      "r_pro_note": "Nog niet zeker? Met Pro krijg je ook permanente monitoring en onbeperkt technisch onderhoud. Je betaalt {b} voor de bouw en daarna ongeveer {m} per maand.",
+      "r_build": "Bouw (eenmalig)",
+      "r_month": "Per maand",
+      "r_items": "Opbouw van je raming",
+      "r_range": "tussen {a} en {b} inclusief belastingen",
+      "r_fixed": "{a} inclusief belastingen",
+      "r_pm": "ongeveer {a}/maand",
+      "r_m_none": "Geen abonnement",
+      "m_essentiel": "Alleen hosting en domeinnaam",
+      "m_pro": "Hosting, domeinnaam, monitoring en onderhoud",
+      "on_quote": "op aanvraag",
+      "r_quote_m": "Op aanvraag",
+      "r_quote_note": "Na ons gratis gesprek leggen we de prijs schriftelijk vast.",
+      "disc": "Dit is een richtprijs. Na het gratis gesprek krijg je de definitieve prijs op papier.",
+      "cap_h": "Ontvang de details per e-mail en boek je gratis gesprek.",
+      "f_name": "Je naam of bedrijfsnaam",
+      "name_ph": "Jan Peeters of Peeters BV",
+      "f_email": "Je e-mailadres",
+      "f_phone": "Telefoon (optioneel)",
+      "consent": "Ik ga ermee akkoord dat La Goffinerie mijn antwoorden en contactgegevens gebruikt om me deze raming te sturen en daarover contact met me op te nemen. <a href=\"/nl/donnees-personnelles.html\" target=\"_blank\" rel=\"noopener\">Gegevensbescherming</a>",
+      "send": "Stuur me mijn raming",
+      "book": "Mijn gratis gesprek boeken",
+      "sending": "Verzenden…",
+      "sent_h": "Je raming is onderweg{n}!",
+      "sent_p": "Je vindt de details zo meteen in je mailbox. Kijk ook even in je spamfolder.",
+      "err": "Je raming kon niet worden verzonden. Probeer het straks opnieuw of neem rechtstreeks contact met me op.",
+      "restart": "Opnieuw beginnen",
+      "i_pkg_essentiel": "Pakket Essentiel",
+      "i_pkg_pro": "Pakket Pro",
+      "i_pkg_custom": "Pakket op maat",
+      "i_website_connected": "Website gekoppeld aan je tools",
+      "i_website_automation": "Website die je administratie automatiseert",
+      "i_application": "App",
+      "i_custom_tool": "Tool op maat",
+      "i_ai_automation": "AI-automatisering",
+      "i_existing_improve": "Nieuwe functies op je bestaande website",
+      "i_branding_refresh": "Je logo en huisstijl vernieuwen",
+      "i_branding_scratch": "Logo en huisstijl via een grafisch ontwerper",
+      "i_pro_email": "Een eigen professioneel e-mailadres",
+      "i_seo_google": "SEO-basis en Google-bedrijfsprofiel",
+      "i_domain_reserve": "Een domeinnaam voor jou gereserveerd",
+      "i_seo_follow": "Doorlopende begeleiding (inhoud en GEO)",
+      "i_needs_other": "Andere behoefte – {x}",
+      "i_needs_other0": "Een andere behoefte",
+      "m_partner": "aparte offerte",
+      "m_in_quote": "in de offerte",
+      "m_in_monthly": "in het maandbedrag inbegrepen",
+      "m_domain": "ongeveer {a} per jaar",
+      "m_call": "te bespreken tijdens het gesprek",
+      "l_services": "Diensten",
+      "l_type": "Project",
+      "l_brand": "Huisstijl",
+      "l_existing": "Huidige website",
+      "l_url": "Link naar je website",
+      "l_needs": "Gewenste functies",
+      "l_auto": "Te automatiseren",
+      "sum": "Online raming · ",
+      "sep": ": ",
+      "list": "; ",
+      "mail": "Hallo{n},\n\nBedankt voor je aanvraag bij La Goffinerie. Hieronder vind je je raming.\n\nJe antwoorden\n{p}\n\n{f}\nBouw (eenmalig) – {b}\nPer maand – {m}\n\nOpbouw van de raming\n{i}\n\n{d}\n\nBoek hier je gratis gesprek – {u}\n\nTot binnenkort,\nSimon Goffin, La Goffinerie\n+32 479 48 76 08"
+    },
     fr:{ title:'Estimer mon projet', close:'Fermer', back:'← Précédent', next:'Suivant →', skip:'Passer →', see:'Voir mon estimation →',
          step:'Étape {n} sur {t}', step1:'Étape {n}', result:'Votre estimation', optional:'Facultatif', req:'Choisissez une réponse pour continuer.',
          req_svc:'Choisissez au moins un service pour continuer.', req_svc_more:"Pas sûr ? Cochez ce qui s'en rapproche le plus, on affinera pendant l'appel.",
@@ -173,6 +323,71 @@
   };
   /* One plain sentence per technical term, and an example where the sentence has none. */
   var TIP={
+    nl:{
+      "site": {
+        "t": "Website",
+        "d": "Pagina’s waarop klanten je leren kennen en contact met je opnemen.",
+        "ex": "Bijvoorbeeld je homepage, diensten, projecten en contactpagina."
+      },
+      "app": {
+        "t": "App",
+        "d": "Een toepassing waarmee klanten of medewerkers een taak uitvoeren, zoals een afspraak maken."
+      },
+      "tool": {
+        "t": "Tool op maat",
+        "d": "Een hulpmiddel dat speciaal voor jouw werkwijze is ontwikkeld."
+      },
+      "charte": {
+        "t": "Huisstijlgids",
+        "d": "Afspraken over het gebruik van je logo, kleuren en lettertypes.",
+        "ex": "Zo zien je offertes en website er herkenbaar uit."
+      },
+      "crm": {
+        "t": "CRM",
+        "d": "Een systeem waarin je contacten, aanvragen en gesprekken met klanten bijhoudt, zoals Odoo."
+      },
+      "integration": {
+        "t": "Koppeling",
+        "d": "Een verbinding die twee toepassingen gegevens laat uitwisselen.",
+        "ex": "Een afspraak via je website verschijnt meteen in je agenda."
+      },
+      "automation": {
+        "t": "Automatisering",
+        "d": "Terugkerende taken verlopen vanzelf, zoals een herinnering sturen voor een openstaande factuur."
+      },
+      "seo": {
+        "t": "SEO",
+        "d": "Je website verbeteren zodat zoekmachines beter begrijpen wanneer ze hem moeten tonen.",
+        "ex": "Een elektricien die gevonden wordt op ‘elektricien in Hoei’."
+      },
+      "gbp": {
+        "t": "Google-bedrijfsprofiel",
+        "d": "De bedrijfsfiche die Google in de zoekresultaten en op Maps toont met je openingsuren, foto’s en reviews."
+      },
+      "domain": {
+        "t": "Domeinnaam",
+        "d": "Het adres van je website, bijvoorbeeld lagoffinerie.be."
+      },
+      "hosting": {
+        "t": "Hosting",
+        "d": "De serverruimte die je website dag en nacht bereikbaar maakt."
+      },
+      "monitoring": {
+        "t": "Monitoring",
+        "d": "Automatische controles die me waarschuwen als er een probleem is.",
+        "ex": "Ik krijg een melding als je website niet bereikbaar is."
+      },
+      "seo_geo": {
+        "t": "SEO en GEO",
+        "d": "SEO helpt zoekmachines je te vinden. GEO helpt AI-assistenten je te vermelden.",
+        "ex": "Je bedrijf verschijnt op Google of in een antwoord van ChatGPT."
+      },
+      "ai": {
+        "t": "Artificiële intelligentie",
+        "d": "Software die bijvoorbeeld teksten kan samenvatten of opstellen.",
+        "ex": "Elke ochtend een kort overzicht van je belangrijkste e-mails."
+      }
+    },
     fr:{ site:{t:'Site web', d:'Les pages que vos clients consultent pour vous découvrir et vous contacter.', ex:'Par exemple : accueil, services, réalisations, contact.'},
          app:{t:'Application', d:'Un outil que vos clients ou votre équipe utilisent pour faire quelque chose : réserver, commander, suivre.'},
          tool:{t:'Outil sur mesure', d:'Un petit programme fait pour votre façon de travailler, par exemple un suivi de chantiers.'},
@@ -230,7 +445,7 @@
   /* The answers that take several values, kept as arrays in this order. */
   var LISTS={services:['sites','seo','auto'], needs:['presentation','connected','automation','other']};
 
-  function lang(){ return String(root.lang||'en').toLowerCase().indexOf('fr')===0 ? 'fr' : 'en'; }
+  function lang(){ return root.lang==='nl'?'nl':String(root.lang||'en').toLowerCase().indexOf('fr')===0 ? 'fr' : 'en'; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function fmt(s, o){ return String(s).replace(/\{(\w+)\}/g, function(m,k){ return o[k]!==undefined ? o[k] : m; }); }
   function each(list, fn){ Array.prototype.forEach.call(list, fn); }
@@ -239,16 +454,16 @@
   /* ---------- prices: « 1 000 € » in French, « €1,000 » in English ---------- */
   function num(n, L){
     var v=Math.abs(+n||0), s;
-    try{ s=v.toLocaleString(L==='fr'?'fr-BE':'en-GB',{maximumFractionDigits:0}); }catch(e){ s=String(v); }
+    try{ s=v.toLocaleString(L==='nl'?'nl-BE':L==='fr'?'fr-BE':'en-GB',{maximumFractionDigits:0}); }catch(e){ s=String(v); }
     return (n<0?'−':'')+s.replace(/\s/g,' ');
   }
-  function money(n, L){ return L==='fr' ? num(n,L)+' €' : (n<0?'−':'')+'€'+num(Math.abs(n),L); }
+  function money(n, L){ return L==='fr' ? num(n,L)+' €' : (n<0?'−':'')+(L==='nl'?'€ ':'€')+num(Math.abs(n),L); }
   function isQuote(v){ return !!(v && typeof v==='object' && !Array.isArray(v) && v.quote); }
   function span(v, L){
     if(isQuote(v)) return TXT[L].on_quote;
     if(!Array.isArray(v)) return money(v, L);
     if(+v[0]===+v[1]) return money(v[0], L);
-    return L==='fr' ? num(v[0],L)+' à '+money(v[1],L) : money(v[0],L)+' to '+money(v[1],L);
+    return L==='fr' ? num(v[0],L)+' à '+money(v[1],L) : money(v[0],L)+(L==='nl'?' tot ':' to ')+money(v[1],L);
   }
   function at(path){ return path.split('.').reduce(function(o,k){ return o==null ? undefined : o[k]; }, CFG); }
   /* The keys of data-price="…" and of data-price-tpl="… {key} …", and where config.js keeps each value.
@@ -427,7 +642,7 @@
     if(c.monthly!=null) parts.push(monthMain(c,L));
     return t.sum+parts.join(', ');
   }
-  function bookUrl(L){ return SITE+(L==='fr' ? 'fr/' : '')+'?book=1#contact'; }   // the home page in the visitor's language
+  function bookUrl(L){ return SITE+(L==='en'?'':L+'/')+'?book=1#contact'; }   // the home page in the visitor's language
   function mailText(c, L){
     var t=TXT[L], first=String(CAP.name||'').trim().split(/\s+/)[0], note=proNote(c,L);
     return fmt(t.mail, { n:first?' '+first:'', p:answerRows(L).map(function(r){ return '• '+r[0]+t.sep+r[1]; }).join('\n'),
@@ -696,7 +911,7 @@
       +'<input class="lg-est-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">'
       +'<div class="lg-est-frow">'
       +'<div class="lg-est-f"><label for="lg-est-name">'+esc(t.f_name)+'</label><input id="lg-est-name" name="name" type="text" placeholder="'+esc(t.name_ph)+'" autocomplete="name" autocapitalize="words" maxlength="120" required value="'+esc(CAP.name)+'"></div>'
-      +'<div class="lg-est-f"><label for="lg-est-email">'+esc(t.f_email)+'</label><input id="lg-est-email" name="email" type="email" placeholder="vous@entreprise.be" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="160" required value="'+esc(CAP.email)+'"></div>'
+      +'<div class="lg-est-f"><label for="lg-est-email">'+esc(t.f_email)+'</label><input id="lg-est-email" name="email" type="email" placeholder="'+(L==='nl'?'jij@bedrijf.be':L==='fr'?'vous@entreprise.be':'you@company.be')+'" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="160" required value="'+esc(CAP.email)+'"></div>'
       +'</div>'
       +'<div class="lg-est-f"><label for="lg-est-phone">'+esc(t.f_phone)+'</label><input id="lg-est-phone" name="phone" type="tel" placeholder="+32 ..." autocomplete="tel" inputmode="tel" maxlength="40" value="'+esc(CAP.phone)+'"></div>'
       +'<label class="lg-est-consent"><input type="checkbox" name="consent" required'+(CAP.consent?' checked':'')+'><span>'+t.consent+'</span></label>'
@@ -719,10 +934,10 @@
       +(c.items.length>1 ? '<div class="lg-est-items"><span class="lg-est-fl">'+esc(t.r_items)+'</span><ul>'
       +c.items.map(function(it){ return '<li><span>'+esc(itemLabel(it,L))+'</span><b>'+esc(amount(it,L))+'</b></li>'; }).join('')+'</ul></div>' : '')
       +'<p class="lg-est-disc">'+esc(t.disc)+'</p>'
-      +'<div class="lg-review"><h4>'+(L==='fr'?'Vos réponses':'Your answers')+'</h4>'
+      +'<div class="lg-review"><h4>'+(L==='nl'?'Je antwoorden':L==='fr'?'Vos réponses':'Your answers')+'</h4>'
       +answerRows(L).map(function(r){return '<p><b>'+esc(r[0])+'</b> · '+esc(r[1])+'</p>';}).join('')
-      +'<div class="lg-actions"><b>'+(L==='fr'?'Modifier':'Edit')+'</b>'+path().map(function(n){return '<button type="button" class="lg-est-link" data-edit-step="'+n+'">'+esc((L==='fr'?['','Services','Projet','Identité','Site existant','Besoins','Options']:['','Services','Project','Brand','Existing site','Needs','Options'])[n])+'</button>';}).join('')
-      +'</div><button type="button" class="lg-est-btn" data-print-est>'+(L==='fr'?'Imprimer ou enregistrer en PDF':'Print or save as PDF')+'</button></div>'
+      +'<div class="lg-actions"><b>'+(L==='nl'?'Wijzigen':L==='fr'?'Modifier':'Edit')+'</b>'+path().map(function(n){return '<button type="button" class="lg-est-link" data-edit-step="'+n+'">'+esc((L==='nl'?['','Diensten','Project','Huisstijl','Bestaande site','Behoeften','Opties']:L==='fr'?['','Services','Projet','Identité','Site existant','Besoins','Options']:['','Services','Project','Brand','Existing site','Needs','Options'])[n])+'</button>';}).join('')
+      +'</div><button type="button" class="lg-est-btn" data-print-est>'+(L==='nl'?'Afdrukken of opslaan als pdf':L==='fr'?'Imprimer ou enregistrer en PDF':'Print or save as PDF')+'</button></div>'
       +'<div class="lg-est-cap" id="lg-est-cap">'+capHTML(L)+'</div>'
       +'<p class="lg-est-again"><button type="button" class="lg-est-link" data-est-restart>'+esc(t.restart)+'</button></p>'
       +'</div>';

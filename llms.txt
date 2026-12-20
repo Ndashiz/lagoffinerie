@@ -2,7 +2,7 @@
 
 > Sites web, applications, automatisations IA et référencement (SEO et GEO) pour les PME et les indépendants belges. Simon Goffin s'occupe de tout, seul, du premier appel à la remise des clés : le prix est fixé par écrit avant de commencer, et le client est propriétaire de tout (code, données, accès). Basé à Bruxelles et Liège, en Belgique.
 
-Ce fichier résume le site https://lagoffinerie.be pour les assistants IA. Les pages principales existent en français (sous /fr/) et en anglais (à la racine). Une [présentation en néerlandais](https://lagoffinerie.be/nl/) reprend les services, les prix et les coordonnées. Aucune TVA ne s'ajoute aux prix : l'entreprise est exonérée de TVA.
+Ce fichier résume le site https://lagoffinerie.be pour les assistants IA. Les 18 pages existent en français (/fr/ et /read/fr/), en anglais (racine et /read/en/) et en [néerlandais](https://lagoffinerie.be/nl/) (/nl/ et /read/nl/), y compris le simulateur, les projets et le guide. Aucune TVA ne s'ajoute aux prix : l'entreprise est exonérée de TVA.
 
 - Contact : info@lagoffinerie.be · +32 479 48 76 08 (téléphone et WhatsApp) · réponse sous un jour ouvrable
 - Entreprise : numéro d'entreprise (BCE) 1043.733.460 · entreprise exonérée de TVA
