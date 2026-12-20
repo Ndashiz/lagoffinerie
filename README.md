@@ -23,12 +23,12 @@ generated from the English pages (see « French pages » below).
   versions of every page into `sitemap.xml`. **Run it after any change of text, English or French, or of
   markup** (`--check` changes nothing and exits 1 if a file is out of date), and after `prerender-prices.mjs`
   when prices change: the order is `node tools/prerender-prices.mjs && node tools/build-fr.mjs`.
-  In the browser each page reads its `<html lang>` (`PAGE_LANG`): `/fr/` pages always start in French, the
-  EN/FR switch goes to the same page in the other language (keeping the `#section`) and saves the choice
-  (`lg_lang`); the English pages still show French in place to a visitor whose saved choice or browser
-  language is French. Old `?lang=fr` / `?lang=en` links are sent to the right page by a small script in each
-  `<head>` (other parameters and the hash kept; `/?book=1&lang=fr#contact` from older estimate e-mails
-  included). The 404 speaks French under `/fr/` and then links to the French pages.
+  The shared script `language.js` tries an explicit lang parameter, the language of a localized
+  path, a manual selection saved in lg_lang, the browser's ordered preferences and finally English.
+  Only switches store a preference. Legacy unmarked values mixed guesses and manual choices.
+  Dutch is available for the overview. Specific projects, forms and service pages stay in FR or EN.
+  The NL switch from such a page opens the Dutch overview. Pricing and work anchors are mapped.
+  Navigation preserves unrelated query parameters and fragments.
 - **Site state**: `site-state.js`, loaded by every page — reads the public `GET /api/gf/config` of Jarvis
   (the call the home page already makes for its logo intro) and renders what the owner switched on there:
   a full-screen maintenance screen (fresh answers only, re-checked every 60 s, fail-open) and an announcement

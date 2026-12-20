@@ -7,10 +7,7 @@
 <meta name="theme-color" content="#faf8f2">
 <title>About Simon Goffin, founder — La Goffinerie</title>
 <meta name="description" content="Simon Goffin, founder of La Goffinerie: the bridge between IT and business in large companies, passionate about digital transformation, now delivering digital solutions for SMEs across Europe.">
-<script>/* An old ?lang= link: each language has its own page now (French under fr/, see tools/build-fr.mjs), so go there at once. */
-(function(){ var h=document.documentElement.lang==='fr'?'fr':'en', m=/[?&]lang=(en|fr)(&|$)/.exec(location.search); if(!m||m[1]===h) return; window.LG_LEAVING=true;
-  try{ localStorage.setItem('lg_lang',m[1]); }catch(e){}
-  location.replace((h==='fr'?'../':'fr/')+location.pathname.split('/').pop()+location.search.replace(/([?&])lang=(?:en|fr)(&|$)/,function(a,p,s){ return s?p:''; })+location.hash); })();</script>
+<script src="/language.js"></script>
 <link rel="canonical" href="https://lagoffinerie.be/about.html">
 <link rel="alternate" hreflang="en" href="https://lagoffinerie.be/about.html">
 <link rel="alternate" hreflang="fr" href="https://lagoffinerie.be/fr/about.html">
@@ -207,7 +204,7 @@
   .topnav{transition:box-shadow .25s;}
   @media (prefers-reduced-motion: reduce){.card,.btn,.cta .ric{transition:none;} .rv{opacity:1;transform:none;transition:none;} header.hero .wrap > *,.geo{animation:none;}}
 </style>
-<link rel="stylesheet" href="/enhance.css?v=251">
+<link rel="stylesheet" href="/enhance.css?v=252">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -353,9 +350,13 @@ document.querySelectorAll('[data-i18n-alt]').forEach(el=>{ EN[el.getAttribute('d
 /* Each language has its own page: English at the root, French under fr/ (written from FR by tools/build-fr.mjs,
    with <html lang="fr">). The switch goes to the other one, keeping the section, and saves the choice. */
 const PAGE_LANG=document.documentElement.lang==='fr' ? 'fr' : 'en';
-function goLang(l){ try{ localStorage.setItem('lg_lang', l==='fr' ? 'fr' : 'en'); }catch(e){} location.href=(PAGE_LANG==='fr' ? '../' : 'fr/')+location.pathname.split('/').pop()+location.hash; }
+function goLang(l){
+  if(window.chooseSiteLanguage) return window.chooseSiteLanguage(l);
+  location.href=(PAGE_LANG==='fr'?'../':'fr/')+location.pathname.split('/').pop()+location.hash;
+}
 let LANG='en';
 function setLang(l, init){
+  if(!init && l===PAGE_LANG && window.chooseSiteLanguage) return window.chooseSiteLanguage(l);
   if(!init && (l==='fr'?'fr':'en')!==PAGE_LANG){ goLang(l); return; }   // the switch: the other language is the other page
   LANG=(l==='fr')?'fr':'en';
   document.documentElement.lang=LANG;
@@ -367,15 +368,10 @@ function setLang(l, init){
   document.getElementById('lang-fr').classList.toggle('active',LANG==='fr');
   document.getElementById('lang-en').setAttribute('aria-pressed', String(LANG==='en'));
   document.getElementById('lang-fr').setAttribute('aria-pressed', String(LANG==='fr'));
-  try{ localStorage.setItem('lg_lang',LANG); }catch(e){}
+
 }
 (function(){
-  if(window.LG_LEAVING) return;                        // an old ?lang= link, on its way to the other page
-  let l=(PAGE_LANG==='fr')?'fr':null;                 // the French page is French, whatever the browser or the saved choice says
-  if(!l){ try{ l=new URLSearchParams(location.search).get('lang'); }catch(e){} }
-  if(l!=='en'&&l!=='fr'){ try{ l=localStorage.getItem('lg_lang'); }catch(e){ l=null; } }
-  if(l!=='en'&&l!=='fr'){ const nav=(navigator.languages&&navigator.languages[0])||navigator.language||'en'; l=String(nav).toLowerCase().startsWith('fr')?'fr':'en'; }
-  setLang(l, true);
+  if(!window.LG_LEAVING) setLang(PAGE_LANG, true);
 })();
 const rvObs=new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('on'); rvObs.unobserve(en.target); } }); },{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));

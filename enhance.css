@@ -216,101 +216,11 @@ html.js .mstep:not(.on) :is(.ml, h3, p, .mn) {
 .tag.t-red {
   color: #932b19;
 }
-@media (prefers-color-scheme: dark) {
-  .topnav,
-  .hero,
-  .hero#main,
-  #pricing,
-  #build,
-  #faq,
-  #contact,
-  #more {
-    color: #faf8f2;
-    background: #191923;
-  }
-  .hero .hbg {
-    opacity: 0.13;
-  }
-  .hero :is(.sub, .note, #rotation, .kick, .crumb, .cn),
-  .hero#main .sub,
-  .hero#main .kick,
-  .hero#main .crumb a,
-  .topnav .logo,
-  .topnav .logo-txt,
-  .topnav .nlinks a:not(.btn),
-  #pricing
-    :is(.pk-head, .pk-head p, .pk-common, .pk-foot, .pk-note, .pk-link, .kick),
-  #contact .cmain :is(.sub, .kick, li, .founder),
-  #faq :is(.fe-q, .fe-n, .fe-a, .fe-a p, .kick, .sub),
-  #build .kick,
-  #more .kick {
-    color: #faf8f2;
-  }
-  .topnav .langsw,
-  .hero .btn.ghost,
-  .hero .pidx a,
-  .hero .chip,
-  .hero .chip span:not(.tag),
-  .hero .hrow,
-  .hero .hrow.on,
-  .pk,
-  .budget,
-  .case,
-  .scard,
-  .fe-ask,
-  .ccard,
-  #more .scard {
-    background: #faf8f2;
-    color: #15151a;
-  }
-  #pricing .pk.rec {
-    background: #2721cf;
-    color: white;
-  }
-  .hero .hrow.on .hd,
-  .hero .hrow.on b,
-  .hero .hrow .hd,
-  .hero .hrow b {
-    color: #242435;
-  }
-  #faq .fe-ask :is(p, h3, a:not(.fe-btn)) {
-    color: #202027;
-  }
-  #faq .fq summary,
-  #faq .fq p,
-  #contact .cmain .quick-note {
-    color: #faf8f2;
-  }
-  #contact .clinks a {
-    background: #faf8f2;
-    color: #151515;
-  }
-  .topnav .nl-link {
-    color: #15151a;
-  }
-  html.floated .topnav .nl-link {
-    color: #faf8f2;
-  }
-}
+
 .pk:not(.rec) :is(.pk-month small, .pk-nol, .pk-no li) {
   color: #53535b;
 }
-@media (prefers-color-scheme: dark) {
-  #more,
-  #more .kick,
-  #more .steps4 p,
-  #more .steps4 small {
-    color: #191923;
-    background-color: #f6f5f0;
-  }
-  #faq :is(.fe-label, h2, .fe-sub, .fe-more, .fe-more a),
-  #pricing .pk-pill span {
-    color: #faf8f2;
-  }
-  #pricing .pk-pill {
-    background: #292936;
-  }
-}
+
 @media (max-width: 600px) {
   .topnav {
     backdrop-filter: none;
@@ -324,7 +234,7 @@ html.js .mstep:not(.on) :is(.ml, h3, p, .mn) {
     opacity: 1;
   }
 }
-@media (max-width: 600px) and (prefers-color-scheme: light) {
+@media (max-width: 600px) {
   .topnav {
     background: #faf8f2;
   }
