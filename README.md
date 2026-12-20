@@ -1,8 +1,8 @@
 # La Goffinerie — lagoffinerie.be
 
 Marketing site of La Goffinerie (websites and dedicated solutions for Belgian small businesses).
-Static pages, vanilla HTML/CSS/JS, bilingual: English at the root (`/x.html`), French under `fr/` (`/fr/x.html`),
-generated from the English pages (see « French pages » below).
+Static HTML/CSS/JS with English at the root, French under `/fr/` and Dutch under `/nl/`.
+Each language has ten core pages and eight articles, local pages and case studies under `/read/{lang}/`.
 
 - **Prod**: <https://lagoffinerie.be/> — GitHub Pages from `main`, custom domain in `CNAME`.
   A push to `main` deploys in 1–2 minutes.
@@ -11,24 +11,24 @@ generated from the English pages (see « French pages » below).
   `noindex` page that sends old links to `./#pricing`, by meta refresh and `location.replace`, out of the
   sitemap; the former full page is in the git history), `about.html`, the legal pages
   (`mentions-legales.html`, `cgu.html`, `donnees-personnelles.html`, `cookies.html` — keep it true),
-  `404.html`, `robots.txt`, `sitemap.xml`; `fr/` holds the French copy of every page above (except `pricing.html`
-  and the 404), **generated, never edited by hand**.
-- **French pages**: `fr/*.html` are written by `node tools/build-fr.mjs` from the English page and the `FR`
-  dictionary it carries (the one `setLang()` uses): every `data-i18n` text, alt, placeholder and aria-label in
-  French, `<html lang="fr">`, the French title, description and Open Graph tags (`FR.title`, `FR.desc`,
-  `FR.og_title`, `FR.og_desc`; a `{key}` in a description is a price), the JSON-LD in French (FAQ from
-  `FR.qN`/`FR.aN`, `Service` from `FR.ld_name`/`ld_type`/`ld_desc`, `ProfilePage` from `FR.ld_job`), a
-  self-canonical, hreflang en ↔ fr ↔ x-default on both versions, and the shared files reached with `../`
-  (links between pages stay in `fr/`). It also writes those hreflang links into the English pages and both
-  versions of every page into `sitemap.xml`. **Run it after any change of text, English or French, or of
-  markup** (`--check` changes nothing and exits 1 if a file is out of date), and after `prerender-prices.mjs`
-  when prices change: the order is `node tools/prerender-prices.mjs && node tools/build-fr.mjs`.
+  `404.html`, `robots.txt`, `sitemap.xml`.
+- **Translations**. Edit the English source pages, their embedded French dictionaries, and
+  `tools/nl.json` for Dutch. Keep legal text in `tools/cgu-nl.html.tpl` and `tools/donnees-personnelles-nl.html.tpl`.
+  Edit articles and case studies in `tools/extra.mjs`. Never edit generated pages in `fr/`, `nl/`
+  or `read/{lang}/` by hand. Keep dynamic strings in the relevant navigation, estimator, consent,
+  maintenance and form scripts in sync. After a change run the following from the repository root.
+
+  ```sh
+  node tools/prerender-prices.mjs && node tools/build-fr.mjs && node tools/extra.mjs
+  node tools/prerender-prices.mjs --check && node tools/build-fr.mjs --check && node tools/extra.mjs --check
+  node tools/check-pages.mjs && node tools/check-language.mjs
+  ```
+
   The shared script `language.js` tries an explicit lang parameter, the language of a localized
   path, a manual selection saved in lg_lang, the browser's ordered preferences and finally English.
   Only switches store a preference. Legacy unmarked values mixed guesses and manual choices.
-  Dutch is available for the overview. Specific projects, forms and service pages stay in FR or EN.
-  The NL switch from such a page opens the Dutch overview. Pricing and work anchors are mapped.
-  Navigation preserves unrelated query parameters and fragments.
+  Every language switch preserves the current document, parameters and fragment.
+  Legacy Dutch anchors still resolve to their matching sections.
 - **Site state**: `site-state.js`, loaded by every page — reads the public `GET /api/gf/config` of Jarvis
   (the call the home page already makes for its logo intro) and renders what the owner switched on there:
   a full-screen maintenance screen (fresh answers only, re-checked every 60 s, fail-open) and an announcement
@@ -78,9 +78,9 @@ generated from the English pages (see « French pages » below).
   the Jarvis repo, `docs/17-goffinerie-tracking.md`.
 - **Own devices**: open `https://lagoffinerie.be/?crew=goffinerie` once per device to keep your
   visits out of the statistics (`?crew=off` to disarm). `localhost` is always excluded.
-- **SEO**: each language is its own indexable page: `/x.html` in English, `/fr/x.html` in French, with the French
+- **SEO**: each language is its own indexable page: `/x.html` in English, `/fr/x.html` in French and `/nl/x.html` in Dutch, with translated
   text in the HTML itself (search engines, AI crawlers and link previews read it without JavaScript), each with a
-  self-canonical and hreflang en / fr / x-default (English), both listed in `sitemap.xml` with their alternates; never
+  self-canonical and hreflang en / fr / nl / x-default (English), all listed in `sitemap.xml` with their alternates; never
   link `?lang=` URLs again. Every `<img>` carries an alt that says what the picture shows and for whom (« an electrician… »,
   « a volunteer syndic… »), in English in the HTML and in French under `data-i18n-alt="key"` in the page's `FR`
   dictionary; the phone screenshots too (their frame is `aria-hidden`, so screen readers skip them, but image

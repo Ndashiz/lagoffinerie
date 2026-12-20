@@ -34,17 +34,21 @@
 (function(){
   var SVC=[
     {href:'websites.html', shape:'<rect x="2" y="2" width="20" height="20" rx="5" fill="#2823EE"/>',
+     nl:['Websites en apps','Websites, tools op maat, hosting en huisstijl.'],
      en:['Websites & apps','Sites, tailor-made tools, hosting and visual identity.'],
      fr:['Sites web & applications','Sites, outils sur mesure, hébergement et identité visuelle.']},
     {href:'digital-strategy.html', shape:'<path d="M12 2 L23 21 L1 21 Z" fill="#EDAF2F"/>',
+     nl:['Digitale strategie (SEO en GEO)','Word gevonden op Google en vermeld door AI.'],
      en:['Digital strategy (SEO & GEO)','Get found on Google, and cited by AI assistants.'],
      fr:['Stratégie digitale (SEO & GEO)','Être trouvé sur Google, et cité par les assistants IA.']},
     {href:'ai-automation.html', shape:'<circle cx="12" cy="12" r="10" fill="#E2452C"/>',
+     nl:['AI-automatisering','Je website werkt samen met je tools en doet de administratie.'],
      en:['AI automation','Your site talks to your tools and does the admin.'],
      fr:['Automatisation IA',"Votre site parle à vos outils et fait l'administratif."]}
   ];
   /* the phone bar and its menu */
   var T={
+    nl:{quote_s:'Offerte',open:'Menu openen',close:'Menu sluiten',menu:'Menu',svc:'Diensten',work:'Projecten',pricing:'Tarieven',faq:'FAQ',lang:'Taal',quote:'Offerte aanvragen',book:'Mijn gratis gesprek boeken'},
     en:{quote_s:'Quote', open:'Open the menu', close:'Close the menu', menu:'Menu', svc:'Services', work:'Work', pricing:'Pricing', faq:'FAQ',
         lang:'Language', quote:'Get a quote', book:'Book my free call'},
     fr:{quote_s:'Devis', open:'Ouvrir le menu', close:'Fermer le menu', menu:'Menu', svc:'Services', work:'Réalisations', pricing:'Tarifs', faq:'FAQ',
@@ -154,10 +158,10 @@
   var nav=document.querySelector('.topnav'); if(!nav) return;
   var root=document.documentElement;
   var trig=nav.querySelector('.nsvc');
-  var lang=function(){ return root.lang==='fr' ? 'fr' : 'en'; };
+  var lang=function(){ return root.lang==='nl'?'nl':root.lang==='fr' ? 'fr' : 'en'; };
   /* The pages: « / » on the 404 (its links are absolute; « /fr/ » when it speaks French), the page's own folder
      everywhere else (the French pages are in fr/, so their links stay there). */
-  var base=(trig && /^\//.test(trig.getAttribute('href')||'')) ? (lang()==='fr' ? '/fr/' : '/') : '';
+  var base=(trig && /^\//.test(trig.getAttribute('href')||'')) ? (lang()==='en'?'/':'/'+lang()+'/') : '';
   /* The shared files (config.js, estimator.js): next to this one, « ../ » from a French page, « / » from the 404. */
   var files=(function(){ var s=document.currentScript, src=(s && s.getAttribute('src'))||''; return src.slice(0, src.lastIndexOf('/')+1); })();
   var each=function(list, fn){ Array.prototype.forEach.call(list, fn); };
@@ -179,7 +183,7 @@
     loading=true;
     var href=el.getAttribute('href'), from=el.getAttribute('data-estimator')||'nav', svc=el.getAttribute('data-estimator-service');
     (window.LG_CONFIG ? Promise.resolve() : loadScript(files+'config.js'))
-      .then(function(){ return window.LGEstimator ? null : loadScript(files+'estimator.js'); })
+      .then(function(){ return window.LGEstimator ? null : loadScript(files+'estimator.js?v=253'); })
       .then(function(){ if(!window.LGEstimator) throw new Error('estimator'); window.LGEstimator.open(from, svc); })
       .catch(function(){ loading=false; location.href=href || ((base||'./')+'#pricing'); });
   });
@@ -197,7 +201,7 @@
     wrap.appendChild(menu);
     renders.push(function(){
       var L=lang();
-      menu.setAttribute('aria-label', 'Services');
+      menu.setAttribute('aria-label', T[L].svc);
       menu.innerHTML=SVC.map(function(s){
         return '<a class="ni" href="'+base+s.href+'" data-track="nav_service"><svg viewBox="0 0 24 24" aria-hidden="true">'+s.shape+'</svg><span><b>'+esc(s[L][0])+'</b><small>'+esc(s[L][1])+'</small></span></a>';
       }).join('');
@@ -257,7 +261,7 @@
     +  '</div>'
     +  big('work','menu_work')+big('pricing','menu_pricing')+big('faq','menu_faq')
     +  '<div class="ns-lang"><span class="ns-lab" id="ns-lang-h" data-k="lang"></span>'
-    +    '<div class="ns-sw" role="group" aria-labelledby="ns-lang-h"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="fr" lang="fr">FR</button><a class="nl-link" href="/nl/" lang="nl">NL</a></div></div>'
+    +    '<div class="ns-sw" role="group" aria-labelledby="ns-lang-h"><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="fr" lang="fr">FR</button><button type="button" data-l="nl" lang="nl">NL</button></div></div>'
     +  '<div class="ns-ctas">'
     +    '<a class="ns-cta pri" href="'+esc(hrefs.quote)+'" data-estimator="menu" data-track="menu_quote">'+DOC+'<span data-k="quote"></span></a>'
     +    '<a class="ns-cta sec" href="'+esc(hrefs.book)+'"'+(onHome ? ' data-open="menu"' : '')+' data-track="menu_book"><span data-k="book"></span></a>'
@@ -306,7 +310,8 @@
   sheet.querySelector('.ns-sw').addEventListener('click', function(e){
     var b=e.target.closest && e.target.closest('button[data-l]'); if(!b) return;
     var l=b.getAttribute('data-l'); if(l===lang()) return;
-    if(typeof window.setLang==='function') window.setLang(l);
+    if(window.chooseSiteLanguage) window.chooseSiteLanguage(l);
+    else if(typeof window.setLang==='function') window.setLang(l);
     else { root.lang=l; try{ localStorage.setItem('lg_lang', l); }catch(x){} }   // the 404: its texts follow <html lang>
   });
   document.addEventListener('keydown', function(e){

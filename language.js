@@ -18,32 +18,20 @@
   const browser = Array.from(navigator.languages || [],normalize);
   browser.push(normalize(navigator.language));
   const path = url.pathname;
-  const read = /^\/read\/(fr|en)\//.exec(path);
+  const read = /^\/read\/(fr|en|nl)\//.exec(path);
   const local = read ? read[1] : /^\/fr\//.test(path) ? 'fr' : /^\/nl\//.test(path) ? 'nl' : null;
   const home = /^\/(?:fr\/|nl\/)?(?:index\.html)?$/.test(path);
-  const nlSection = {'#pricing':'#prijzen','#work':'#werk','#contact':'#contact','#top':'','#services':'#diensten'};
-  const toFull = {'#prijzen':'#pricing','#werk':'#work','#diensten':'#services'};
-  const needsFull = ['book','sent','project','audit'].some(key=>url.searchParams.has(key)) ||
-    (url.hash && !Object.hasOwn(nlSection,url.hash) && !Object.hasOwn(toFull,url.hash));
-  const available = code => code==='fr'||code==='en'||(code==='nl' && home && !needsFull);
+  const legacy = {'#prijzen':'#pricing','#werk':'#work','#diensten':'#services'};
   function target(code){
     const dest = new URL(location.href);
-    const hash=dest.hash;
-    if(code==='nl'){
-      dest.pathname='/nl/';
-      dest.hash=nlSection[hash] ?? (local==='nl'?hash:'');
-    } else if(read){
-      dest.pathname=path.replace(/^\/read\/(fr|en)\//,'/read/'+code+'/');
-    } else {
-      dest.pathname=(code==='fr'?'/fr/':'/')+(home?'':path.split('/').pop());
-      if(local==='nl') dest.hash=toFull[hash] || hash;
-    }
+    dest.pathname = read ? path.replace(/^\/read\/(fr|en|nl)\//,'/read/'+code+'/')
+      : (code==='en'?'/':'/'+code+'/')+(home?'':path.split('/').pop());
+    if(home && legacy[dest.hash]) dest.hash=legacy[dest.hash];
     return dest;
   }
-  // Keep the requested document when Dutch has no equivalent.
-  const selected = [explicit,local,saved,...browser,'en'].find(available);
+  const selected = [explicit,local,saved,...browser,'en'].find(code=>known.includes(code));
   // A shared link overrides the choice for this visit only.
-  if(document.documentElement.lang!==selected){
+  if(document.documentElement.lang!==selected || (home && legacy[url.hash])){
     const dest=target(selected);
     window.LG_LEAVING=true;
     location.replace(dest.href);
@@ -52,9 +40,6 @@
   function choose(code){
     remember(code);
     const dest=target(code);
-    if(code==='nl' && !available(code)){
-      for(const key of ['book','sent','project','audit']) dest.searchParams.delete(key);
-    }
     dest.searchParams.set('lang',code);
     location.assign(dest.href);
   }

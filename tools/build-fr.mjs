@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* =========================================================
    LA GOFFINERIE — tools/build-fr.mjs
+   Writes Dutch pages in nl/ from tools/nl.json and the two Dutch legal fragments.
    Writes the French pages, fr/<page>.html, from the English pages and the French dictionary each
    of them carries (const FR = { … };, the one setLang() uses in the browser), so the French text is
    in the page source: search engines index it as its own page, AI crawlers and link previews (no
@@ -54,11 +55,11 @@ const ARIA = {
 };
 
 const name = (file) => (file === 'index.html' ? '' : file);   // the home page is « / »
-const url = (file, L) => SITE + (L === 'fr' ? 'fr/' : '') + name(file);
+const url = (file, L) => SITE + (L === 'en' ? '' : L + '/') + name(file);
 const alternates = (file, indent) => [
   `<link rel="alternate" hreflang="en" href="${url(file, 'en')}">`,
   `<link rel="alternate" hreflang="fr" href="${url(file, 'fr')}">`,
-  ...(file==='index.html'?['<link rel="alternate" hreflang="nl" href="https://lagoffinerie.be/nl/">']:[]),
+  `<link rel="alternate" hreflang="nl" href="${url(file, 'nl')}">`,
   `<link rel="alternate" hreflang="x-default" href="${url(file, 'en')}">`
 ].map((l) => indent + l).join('\n');
 
@@ -121,11 +122,19 @@ function frUrl(v) {
 const PAGE_LINK = /^(?:\.\/?)?(?:[\w-]+\.html)?(?:[?#].*)?$/;
 
 /* ---------- one French page ---------- */
-function build(file, src, problems) {
+const dutch = JSON.parse(fs.readFileSync(path.join(ROOT,'tools/nl.json'),'utf8'));
+function build(file, src, problems, L='fr') {
+  const nl=L==='nl';
+  const labels=nl?{'Language':'Taal','Mobile navigation':'Mobiele navigatie','Our three services':'Onze drie diensten','Work':'Projecten','Projects':'Projecten','Previous project':'Vorig project','Next project':'Volgend project'}:ARIA;
+  if (nl && src.includes('<div class="legal" data-lang="en">')) {
+    const body = fs.readFileSync(path.join(ROOT, 'tools', file.replace('.html','-nl.html.tpl')), 'utf8');
+    src = src.replace(/<div class="legal" data-lang="en">[\s\S]*?<\/div>/,
+      () => '<div class="legal" data-lang="nl">\n'+body+'</div>');
+  }
   const problem = (msg) => { if (!problems.has(msg)) problems.set(msg, []); };
-  const FR = literal(src, /\nconst FR = \{/, 'FR', problem);
+  const FR = nl ? dutch[file] : literal(src, /\nconst FR = \{/, 'FR', problem);
   if (!FR) { problem('no « const FR = { … }; » dictionary'); return null; }
-  const AR = (literal(src, /\bconst AR=\{/, 'AR', problem) || {}).fr || {};
+  const AR = nl ? {r_call:'Bel +32 479 48 76 08',r_mail:'Mail naar info@lagoffinerie.be',r_li:'Simon Goffin op LinkedIn'} : (literal(src, /\bconst AR=\{/, 'AR', problem) || {}).fr || {};
   for (const k of ['title', 'desc']) if (typeof FR[k] !== 'string') problem(`FR.${k} is missing (the French ${k === 'title' ? 'title' : 'meta description'})`);
   // A dictionary string is written into the page as it is at run time too: a relative URL in it must be a page.
   for (const [k, v] of Object.entries(FR)) {
@@ -173,15 +182,15 @@ function build(file, src, problems) {
         if (typeof v === 'string') tag = setAttr(tag, 'aria-label', escAttr(v)); else missing.add(k);
       } else {
         const a = attr(o.attrs, 'aria-label');
-        if (a !== null && ARIA[decode(a)]) tag = setAttr(tag, 'aria-label', escAttr(ARIA[decode(a)]));
+        if (a !== null && labels[decode(a)]) tag = setAttr(tag, 'aria-label', escAttr(labels[decode(a)]));
       }
       const dl = attr(o.attrs, 'data-lang');
-      if (dl === 'fr') tag = setAttr(tag, 'hidden', null);
-      else if (dl === 'en') tag = setAttr(tag, 'hidden', true);
-      if (attr(o.attrs, 'id') === 'f-lang') tag = setAttr(tag, 'value', 'fr');
+      if (dl === L) tag = setAttr(tag, 'hidden', null);
+      else if (dl) tag = setAttr(tag, 'hidden', true);
+      if (attr(o.attrs, 'id') === 'f-lang') tag = setAttr(tag, 'value', L);
       if (attr(o.attrs, 'name') === '_next') {
         const v = attr(o.attrs, 'value') || '';
-        if (v.startsWith(SITE) && !v.startsWith(SITE + 'fr/')) tag = setAttr(tag, 'value', SITE + 'fr/' + v.slice(SITE.length));
+        if (v.startsWith(SITE) && !v.startsWith(SITE + L + '/')) tag = setAttr(tag, 'value', SITE + L + '/' + v.slice(SITE.length));
       }
       for (const a of ['href', 'src']) {
         const v = attr(o.attrs, a);
@@ -200,15 +209,15 @@ function build(file, src, problems) {
   const metaTpl = (start, text) => /\{\w+\}/.test(text)
     ? `${start} data-price-tpl="${escAttr(text)}" content="">`               // the amounts: render() below
     : `${start} content="${escAttr(text)}">`;
-  head(/<html lang="en">/, '<html lang="fr">', '<html lang="en">');
+  head(/<html lang="en">/, `<html lang="${L}">`, '<html lang="en">');
   if (typeof FR.title === 'string') head(/<title>[^<]*<\/title>/, () => `<title>${escText(FR.title)}</title>`, '<title>');
   if (typeof FR.desc === 'string') head(/<meta name="description"[^>]*>/, () => metaTpl('<meta name="description"', FR.desc), 'meta description');
   head(/<meta property="og:title"[^>]*>/, () => `<meta property="og:title" content="${escAttr(FR.og_title || FR.title || '')}">`, 'og:title', true);
   head(/<meta property="og:description"[^>]*>/, () => metaTpl('<meta property="og:description"', FR.og_desc || FR.desc || ''), 'og:description', true);
-  head(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url(file, 'fr')}">`, 'og:url', true);
-  head(/<meta property="og:locale" content="en_BE">/, '<meta property="og:locale" content="fr_BE">', 'og:locale', true);
+  head(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url(file, L)}">`, 'og:url', true);
+  head(/<meta property="og:locale" content="en_BE">/, `<meta property="og:locale" content="${L}_BE">`, 'og:locale', true);
   head(/<meta property="og:locale:alternate" content="fr_BE">/, '<meta property="og:locale:alternate" content="en_BE">', 'og:locale:alternate', true);
-  head(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url(file, 'fr')}">`, 'canonical');
+  head(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url(file, L)}">`, 'canonical');
   out = withAlternates(out, file, problem);
 
   // 4. JSON-LD.
@@ -228,23 +237,27 @@ function build(file, src, problems) {
       for (const [f, k] of [['name', 'ld_name'], ['serviceType', 'ld_type'], ['description', 'ld_desc']]) {
         if (typeof FR[k] === 'string') data[f] = FR[k]; else problem(`Service: FR.${k} is missing (its ${f} in French)`);
       }
-      data.url = url(file, 'fr');
+      data.url = url(file, L);
     } else if (type === 'ProfilePage') {
-      data.url = url(file, 'fr');
+      data.url = url(file, L);
       if (data.mainEntity && FR.ld_job) data.mainEntity.jobTitle = FR.ld_job;
     } else return whole;                                     // ProfessionalService (its description: render()), WebSite
     return open + JSON.stringify(data, null, 1) + close;
   });
 
-  // 5. The prices, in French.
-  const r = renderPrices('fr/' + file, out);
+  if (nl) {
+    out = out.replaceAll('>Bruxelles</a>', '>Brussel</a>').replaceAll('>Liège</a>', '>Luik</a>')
+      .replace(/<meta property="og:image:alt" content="[^"]*">/, () => `<meta property="og:image:alt" content="${escAttr(FR.og_title || FR.title)}">`);
+  }
+  // 5. Render localized prices after inserting the translated keys.
+  const r = renderPrices(L+'/' + file, out);
   for (const [msg, lines] of r.problems) problems.set(msg, lines);
-  return { out: r.out.replaceAll('/read/en/', '/read/fr/').replaceAll('/assets/intro-en.mp4','/assets/intro-fr.mp4'), missing: [...missing] };
+  return { out: r.out.replaceAll('/read/en/', '/read/'+L+'/').replaceAll('/assets/intro-en.mp4','/assets/intro-'+L+'.mp4'), missing: [...missing] };
 }
 
 /* The hreflang links, right after the canonical one, the same on both versions. */
 function withAlternates(src, file, problem) {
-  const s = src.replace(/[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n/g, '');
+  const s = src.replace(/(class="nl-link"[^>]*href=")\/nl\/[^"]*"/g, '$1/nl/'+name(file)+'"').replace(/[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n/g, '');
   const m = /^([ \t]*)<link rel="canonical" href="[^"]*">\n/m.exec(s);
   if (!m) { problem('no <link rel="canonical"> to put the hreflang links after'); return src; }
   return s.slice(0, m.index + m[0].length) + alternates(file, m[1]) + '\n' + s.slice(m.index + m[0].length);
@@ -258,14 +271,14 @@ function sitemap(src, problem) {
   const out = [];
   for (const b of blocks) {
     const loc = (/<loc>([^<]*)<\/loc>/.exec(b[0]) || [])[1] || '';
-    if (loc.startsWith(SITE + 'fr/')) continue;                // the French entries are written again below
+    if (loc.startsWith(SITE + 'fr/') || loc.startsWith(SITE + 'nl/')) continue;                // the French entries are written again below
     const file = PAGES.find((f) => loc === url(f, 'en'));
     if (!file) { out.push(b[0]); continue; }
     const ind = b[1] + '  ';
-    const links = ['en', 'fr', 'x-default'].map((h) => `${ind}<xhtml:link rel="alternate" hreflang="${h}" href="${url(file, h === 'fr' ? 'fr' : 'en')}"/>`).join('\n');
+    const links = ['en', 'fr', 'nl', 'x-default'].map((h) => `${ind}<xhtml:link rel="alternate" hreflang="${h}" href="${url(file, h === 'x-default' ? 'en' : h)}"/>`).join('\n');
     let en = b[0].replace(/[ \t]*<xhtml:link [^>]*\/>\n/g, '');
     en = en.replace(/^[ \t]*(?:<image:image>|<\/url>)/m, (line) => links + '\n' + line);   // before the images
-    out.push(en, en.replace(`<loc>${url(file, 'en')}</loc>`, `<loc>${url(file, 'fr')}</loc>`));
+    out.push(en, en.replace(`<loc>${url(file, 'en')}</loc>`, `<loc>${url(file, 'nl')}</loc>`), en.replace(`<loc>${url(file, 'en')}</loc>`, `<loc>${url(file, 'fr')}</loc>`));
   }
   for (const f of PAGES) if (!out.some((b) => b.includes(`<loc>${url(f, 'en')}</loc>`))) problem(`${url(f, 'en')} is not listed`);
   return before + out.join('') + after;
@@ -286,6 +299,8 @@ for (const file of PAGES) {
   const problems = new Map();
   const en = withAlternates(src, file, (msg) => problems.set(msg, []));
   const fr = build(file, en, problems);
+  const nl = build(file,en,problems,'nl');
+  if (nl.missing.length) problems.set('Missing Dutch text: '+nl.missing.join(', '),[]);
   if (problems.size || !fr) {
     broken++;
     report(file, problems);
@@ -294,6 +309,7 @@ for (const file of PAGES) {
   }
   if (fr.missing.length) console.log(`${file}: stays English in fr/ (no FR key): ${fr.missing.join(', ')}`);
   result(file, src, en);
+  result('nl/'+file, read('nl/'+file), nl.out);
   result('fr/' + file, read('fr/' + file), fr.out);
 }
 {
@@ -304,6 +320,7 @@ for (const file of PAGES) {
   else result('sitemap.xml', src, next);
 }
 if (!CHECK) {
+  fs.mkdirSync(path.join(ROOT, 'nl'), { recursive: true });
   fs.mkdirSync(path.join(ROOT, 'fr'), { recursive: true });
   for (const [file, text] of writes) { fs.writeFileSync(path.join(ROOT, file), text); console.log(`${file}: written`); }
 }

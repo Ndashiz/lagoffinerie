@@ -7,10 +7,11 @@
 <meta name="theme-color" content="#faf8f2">
 <title>About Simon Goffin, founder — La Goffinerie</title>
 <meta name="description" content="Simon Goffin, founder of La Goffinerie: the bridge between IT and business in large companies, passionate about digital transformation, now delivering digital solutions for SMEs across Europe.">
-<script src="/language.js"></script>
+<script src="/language.js?v=253"></script>
 <link rel="canonical" href="https://lagoffinerie.be/about.html">
 <link rel="alternate" hreflang="en" href="https://lagoffinerie.be/about.html">
 <link rel="alternate" hreflang="fr" href="https://lagoffinerie.be/fr/about.html">
+<link rel="alternate" hreflang="nl" href="https://lagoffinerie.be/nl/about.html">
 <link rel="alternate" hreflang="x-default" href="https://lagoffinerie.be/about.html">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="La Goffinerie">
@@ -204,7 +205,7 @@
   .topnav{transition:box-shadow .25s;}
   @media (prefers-reduced-motion: reduce){.card,.btn,.cta .ric{transition:none;} .rv{opacity:1;transform:none;transition:none;} header.hero .wrap > *,.geo{animation:none;}}
 </style>
-<link rel="stylesheet" href="/enhance.css?v=252">
+<link rel="stylesheet" href="/enhance.css?v=253">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -228,7 +229,7 @@
       <div class="langsw" role="group" aria-label="Language">
         <button id="lang-en" onclick="setLang('en')" aria-pressed="false">EN</button>
         <button id="lang-fr" onclick="setLang('fr')" aria-pressed="false">FR</button>
-        <a class="nl-link" lang="nl" hreflang="nl" href="/nl/">NL</a>
+        <a class="nl-link" lang="nl" hreflang="nl" href="/nl/about.html">NL</a>
       </div>
       <a class="btn primary nquote" href="./#pricing" data-estimator="nav"><svg class="ndoc" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.2L12.5 5v9.25H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 1.75V5.2h3.4M6.3 8.4h3.9M6.3 11h3.9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span data-i18n="nav_book">Get a quote</span></a>
     </div>
@@ -349,13 +350,18 @@ document.querySelectorAll('[data-i18n-aria]').forEach(el=>{ EN[el.getAttribute('
 document.querySelectorAll('[data-i18n-alt]').forEach(el=>{ EN[el.getAttribute('data-i18n-alt')]=el.getAttribute('alt'); });
 /* Each language has its own page: English at the root, French under fr/ (written from FR by tools/build-fr.mjs,
    with <html lang="fr">). The switch goes to the other one, keeping the section, and saves the choice. */
-const PAGE_LANG=document.documentElement.lang==='fr' ? 'fr' : 'en';
+const PAGE_LANG = document.documentElement.lang;
 function goLang(l){
   if(window.chooseSiteLanguage) return window.chooseSiteLanguage(l);
   location.href=(PAGE_LANG==='fr'?'../':'fr/')+location.pathname.split('/').pop()+location.hash;
 }
-let LANG='en';
+let LANG=document.documentElement.lang;
 function setLang(l, init){
+  if(PAGE_LANG==='nl'){
+    if(!init) return window.chooseSiteLanguage(l);
+    document.querySelector('.nl-link')?.setAttribute('aria-current','page');
+    return;
+  }
   if(!init && l===PAGE_LANG && window.chooseSiteLanguage) return window.chooseSiteLanguage(l);
   if(!init && (l==='fr'?'fr':'en')!==PAGE_LANG){ goLang(l); return; }   // the switch: the other language is the other page
   LANG=(l==='fr')?'fr':'en';
@@ -377,8 +383,8 @@ const rvObs=new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting
 document.querySelectorAll('.rv').forEach(el=>rvObs.observe(el));
 addEventListener('scroll',()=>{ document.documentElement.classList.toggle('scrolled', scrollY>8); },{passive:true});
 </script>
-<script src="nav.js?v=251" defer></script>
-<script src="site-state.js" defer></script>
-<script src="consent.js" defer></script>
+<script src="nav.js?v=253" defer></script>
+<script src="site-state.js?v=253" defer></script>
+<script src="consent.js?v=253" defer></script>
 </body>
 </html>

@@ -65,19 +65,19 @@ const PRICE = (() => {
 const KNOWN = Object.keys(PRICE).join(', ');
 
 /* ---------- formats, as in estimator.js ---------- */
-const ON_QUOTE = { fr: 'sur devis', en: 'on quote' };
+const ON_QUOTE = { nl:'op aanvraag', fr: 'sur devis', en: 'on quote' };
 function num(n, L) {
   const v = Math.abs(+n || 0);
-  const s = v.toLocaleString(L === 'fr' ? 'fr-BE' : 'en-GB', { maximumFractionDigits: 0 });
+  const s = v.toLocaleString(L === 'nl' ? 'nl-BE' : L === 'fr' ? 'fr-BE' : 'en-GB', { maximumFractionDigits: 0 });
   return (n < 0 ? '−' : '') + s.replace(/\s/g, ' ');
 }
-function money(n, L) { return L === 'fr' ? num(n, L) + ' €' : (n < 0 ? '−' : '') + '€' + num(Math.abs(n), L); }
+function money(n, L) { return L === 'fr' ? num(n, L) + ' €' : (n < 0 ? '−' : '') + (L === 'nl' ? '€ ' : '€') + num(Math.abs(n), L); }
 function isQuote(v) { return !!(v && typeof v === 'object' && !Array.isArray(v) && v.quote); }
 function span(v, L) {
   if (isQuote(v)) return ON_QUOTE[L];
   if (!Array.isArray(v)) return money(v, L);
   if (+v[0] === +v[1]) return money(v[0], L);
-  return L === 'fr' ? num(v[0], L) + ' à ' + money(v[1], L) : money(v[0], L) + ' to ' + money(v[1], L);
+  return L === 'fr' ? num(v[0], L) + ' à ' + money(v[1], L) : money(v[0], L) + (L === 'nl' ? ' tot ' : ' to ') + money(v[1], L);
 }
 
 /* The amount of a key in language L, as { s }, or { err } when the key is unknown or config.js has no value. */
@@ -106,7 +106,7 @@ function fail(msg) { console.error('prerender-prices: ' + msg); process.exit(2);
 /* ---------- one page ---------- */
 export function render(file, src) {
   let out = src, count = 0;
-  const PL = /\slang="fr"/.test((/<html\b[^>]*>/.exec(src) || [''])[0]) ? 'fr' : 'en';   // the page's language (its first <html> tag): French under fr/
+  const PL = /<html lang="nl">/.test(src) ? 'nl' : /\slang="fr"/.test((/<html\b[^>]*>/.exec(src) || [''])[0]) ? 'fr' : 'en';   // the page's language (its first <html> tag): French under fr/
   const problems = new Map();                                 // message → lines
   const problem = (msg, line) => { if (!problems.has(msg)) problems.set(msg, []); if (line) problems.get(msg).push(line); };
   /* The amount for a key, or null (and a problem noted) when the key is unknown or config.js has no value. */
@@ -186,7 +186,7 @@ export function report(file, problems) {
 /* ---------- all pages (when run, not when build-fr.mjs imports render()) ---------- */
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   let stale = 0, broken = 0;
-  const pages = [...FILES, ...FILES.map((f) => 'fr/' + f).filter((f) => fs.existsSync(path.join(ROOT, f)))];
+  const pages = [...FILES, ...['fr','nl'].flatMap(lang=>FILES.map(f=>lang+'/'+f)).filter((f) => fs.existsSync(path.join(ROOT, f)))];
   for (const file of pages) {
     const full = path.join(ROOT, file);
     const src = fs.readFileSync(full, 'utf8');

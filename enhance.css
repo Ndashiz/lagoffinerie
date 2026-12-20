@@ -253,3 +253,5 @@ html.js .mstep:not(.on) :is(.ml, h3, p, .mn) {
 .langsw .nl-link:focus-visible {outline-offset:-3px}
 html.floated .topnav .langsw .nl-link {color:rgba(250,248,242,.85)}
 .nl-link:hover {text-decoration:underline}
+html[lang="nl"] .langsw .nl-link {background:var(--ink,#151515);color:#faf8f2;text-decoration:none}
+html[lang="nl"].floated .topnav .langsw .nl-link {background:#faf8f2;color:#151515}

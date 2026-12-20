@@ -50,6 +50,16 @@
   var COOKIE_LIFE=390*86400;                            // _ga and _ga_* live 13 months, not Google's default 2 years
   var root=document.documentElement;
   var T={
+    nl:{kick:'Cookies',title:'Cookies? Alleen met jouw toestemming.',
+      text:'Met je toestemming meet ik met <strong>Google Analytics</strong> welke pagina’s en knoppen nuttig zijn. Google plaatst cookies en ontvangt bezoekgegevens. Weigeren verandert niets aan de werking van de site. <a href="/nl/cookies.html">Cookiebeleid</a>',
+      text_ads:'Met je toestemming meet ik met <strong>Google Ads</strong> welke advertenties tot aanvragen leiden. Google plaatst cookies en ontvangt bezoekgegevens. Weigeren verandert niets aan de werking van de site. <a href="/nl/cookies.html">Cookiebeleid</a>',
+      text_both:'Met je toestemming meet ik met <strong>Google Analytics</strong> welke pagina’s en knoppen nuttig zijn en met <strong>Google Ads</strong> welke advertenties tot aanvragen leiden. Beide plaatsen cookies en sturen bezoekgegevens naar Google. Weigeren verandert niets aan de werking van de site. <a href="/nl/cookies.html">Cookiebeleid</a>',
+      no:'Weigeren',yes:'Aanvaarden',custom:'Aanpassen',p_title:'Cookie-instellingen',p_intro:'Kies wat deze website op je toestel mag bewaren. Je kunt je keuze altijd wijzigen via de cookie-instellingen onderaan elke pagina.',
+      c1_h:'Strikt noodzakelijk',c1_on:'Altijd actief',c1_p:'Je taal, deze keuze en je antwoorden in de calculator blijven in je browser. Ze worden niet doorgestuurd en gebruiken geen cookies.',
+      c2_h:'Bezoekersstatistieken · Google Analytics',c2_p:'Bekeken pagina’s, aangeklikte knoppen, verwijzende site, toestel en geschatte locatie op basis van je IP-adres. Google bewaart dat adres niet. Cookies <code>_ga</code> en <code>_ga_…</code> blijven 13 maanden geldig. Google Ireland verwerkt deze gegevens mogelijk in de VS (EU-US Data Privacy Framework). Geen gebruik voor reclame.',
+      c3_h:'Advertentiemeting · Google Ads',c3_p:'Google Ads ziet of je na een advertentie een aanvraag of raming hebt verstuurd, nooit de inhoud. De cookies <code>_gcl_au</code> en <code>_gcl_aw</code> blijven 90 dagen geldig. Google Ireland ontvangt de gegevens, mogelijk in de VS (EU-US Data Privacy Framework). Geen reclameprofiel of advertenties die je op andere sites volgen.',
+      p_no:'Alles weigeren',p_yes:'Alles aanvaarden',p_save:'Mijn keuzes opslaan',p_close:'Sluiten',p_pol:'Lees het volledige <a href="/nl/cookies.html">cookiebeleid</a>.',link:'Cookie-instellingen',
+      st_off:'Google Analytics en Google Ads staan uit. Je hoeft niets te aanvaarden of te weigeren.',st_none:'Je hebt nog geen keuze gemaakt. De meettools van Google blijven uit tot je toestemming geeft.',st_signal:'Je browser stuurt een privacysignaal (Do Not Track of Global Privacy Control). De meettools van Google blijven uit tot je ze zelf inschakelt.',st_choice:'Je keuze van {d} – {l}.',n_ga:'Google Analytics',n_ads:'Google Ads',w_yes:'aanvaard',w_no:'geweigerd',st_ga_off:'Google Analytics is momenteel uitgeschakeld.',st_ads_off:'Google Ads is momenteel uitgeschakeld.'},
     en:{ kick:'Cookies', title:'Cookies? Only if you agree.',
          text:'With your agreement, I use <strong>Google Analytics</strong> to see which pages are read and which buttons are useful. It sets cookies and sends your visit to Google. Refusing changes nothing on the site. <a href="/cookies.html">Cookie policy</a>',
          text_ads:'With your agreement, I use <strong>Google Ads</strong> to know which of my ads lead to a request. It sets cookies and tells Google about your visit. Refusing changes nothing on the site. <a href="/cookies.html">Cookie policy</a>',
@@ -95,7 +105,7 @@
          st_ga_off:'Google Analytics n\'est pas activé sur ce site pour le moment.',
          st_ads_off:'Google Ads n\'est pas activé sur ce site pour le moment.' }
   };
-  function L(){ return root.lang==='fr' ? 'fr' : 'en'; }
+  function L(){ return root.lang==='nl'?'nl':root.lang==='fr' ? 'fr' : 'en'; }
   function t(k){ return T[L()][k]; }
 
   var GA_ON=/^G-[A-Z0-9]{4,}$/.test(GA_ID), ADS_ON=/^AW-[0-9]{6,}$/.test(ADS_ID), ON=GA_ON || ADS_ON;
@@ -375,7 +385,7 @@
     [].forEach.call(document.querySelectorAll('[data-cct-label]'), function(n){ n.setAttribute('aria-label', t(n.getAttribute('data-cct-label'))); });
     var c=read(), s;
     if(c){
-      var d=new Date(c.t).toLocaleDateString(L()==='fr' ? 'fr-BE' : 'en-GB', {day:'numeric', month:'long', year:'numeric'});
+      var d=new Date(c.t).toLocaleDateString(L()==='nl'?'nl-BE':L()==='fr' ? 'fr-BE' : 'en-GB', {day:'numeric', month:'long', year:'numeric'});
       var l=[];
       if(GA_ON) l.push(t('n_ga')+' <strong>'+t(c.a ? 'w_yes' : 'w_no')+'</strong>');
       if(ADS_ON) l.push(t('n_ads')+' <strong>'+t(c.ad ? 'w_yes' : 'w_no')+'</strong>');
