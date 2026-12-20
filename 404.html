@@ -124,7 +124,7 @@
   var path=location.pathname, rest=path.replace(/^\/fr(?=\/|$)/, '')||'/', inFr=rest!==path;
   var l=null; try{ l=new URLSearchParams(location.search).get('lang'); }catch(e){}
   if(l!=='en' && l!=='fr' && inFr) l='fr';
-  if(l!=='en' && l!=='fr'){ try{ l=localStorage.getItem('lg_lang'); }catch(e){ l=null; } }
+  if(l!=='en' && l!=='fr'){ try{ l=(localStorage.getItem('lg_lang')||'').split('choice:')[1]; }catch(e){ l=null; } }
   if(l!=='fr') l='en';
   document.documentElement.lang=l;
   if(l==='fr'){
@@ -134,7 +134,7 @@
   }
   window.setLang=function(n){
     if(n!=='en' && n!=='fr') return;
-    try{ localStorage.setItem('lg_lang', n); }catch(e){}
+    try{ localStorage.setItem('lg_lang', 'choice:'+n); }catch(e){}
     var to=(n==='fr' ? '/fr'+(rest==='/' ? '/' : rest) : rest)+location.hash;
     if(to.split('#')[0]===path && !location.search) location.reload(); else location.href=to;
   };

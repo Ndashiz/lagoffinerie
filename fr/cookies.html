@@ -6,10 +6,7 @@
 <meta name="color-scheme" content="light only">
 <title>Politique relative aux cookies — La Goffinerie</title>
 <meta name="description" content="Ce que La Goffinerie enregistre sur votre appareil, ce qu'elle mesure, et où vont vos coordonnées.">
-<script>/* An old ?lang= link: each language has its own page now (French under fr/, see tools/build-fr.mjs), so go there at once. */
-(function(){ var h=document.documentElement.lang==='fr'?'fr':'en', m=/[?&]lang=(en|fr)(&|$)/.exec(location.search); if(!m||m[1]===h) return; window.LG_LEAVING=true;
-  try{ localStorage.setItem('lg_lang',m[1]); }catch(e){}
-  location.replace((h==='fr'?'../':'fr/')+location.pathname.split('/').pop()+location.search.replace(/([?&])lang=(?:en|fr)(&|$)/,function(a,p,s){ return s?p:''; })+location.hash); })();</script>
+<script src="/language.js"></script>
 <link rel="canonical" href="https://lagoffinerie.be/fr/cookies.html">
 <link rel="alternate" hreflang="en" href="https://lagoffinerie.be/cookies.html">
 <link rel="alternate" hreflang="fr" href="https://lagoffinerie.be/fr/cookies.html">
@@ -82,7 +79,7 @@
   footer .flinks a:hover{color:var(--ink);border-color:var(--blue);}
   @media(max-width:640px){table,thead,tbody,tr,th,td{display:block;} thead{display:none;} td{border-top:0;padding:4px 12px;} tr{border-top:1px solid var(--line);padding:8px 0;} td:first-child{padding-top:10px;} td:last-child{padding-bottom:10px;}}
 </style>
-<link rel="stylesheet" href="/enhance.css?v=251">
+<link rel="stylesheet" href="/enhance.css?v=252">
 </head>
 <body>
 <nav class="topnav">
@@ -129,7 +126,7 @@
       <table>
         <thead><tr><th data-i18n="t_key">Clé</th><th data-i18n="t_what">Contenu</th><th data-i18n="t_life">Durée</th></tr></thead>
         <tbody>
-          <tr><td>lg_lang</td><td data-i18n="r1_w">Votre choix de langue (EN ou FR), pour que la page s'ouvre dans la langue choisie.</td><td data-i18n="r1_l">Jusqu'à ce que vous vidiez le stockage du navigateur.</td></tr>
+          <tr><td>lg_lang</td><td data-i18n="r1_w">Votre choix explicite de langue (EN, FR ou NL). La détection automatique n’est pas enregistrée.</td><td data-i18n="r1_l">Jusqu'à ce que vous vidiez le stockage du navigateur.</td></tr>
           <tr><td>lg_consent</td><td data-i18n="rc_w">Vos choix au sujet de Google Analytics et de Google Ads (chacun accepté ou refusé) et leur date, pour que la question ne revienne pas à chaque page. Après six mois, elle est reposée.</td><td data-i18n="rc_l">Six mois, ou jusqu'à ce que vous vidiez le stockage de votre navigateur.</td></tr>
           <tr><td>lg_slot</td><td data-i18n="r4_w">Uniquement si le formulaire se rabat sur un envoi classique : le créneau que vous avez proposé, pour que le message de remerciement puisse encore offrir le fichier d'agenda. Effacé dès qu'il est lu.</td><td data-i18n="r4_l">Quelques secondes.</td></tr>
           <tr><td>lg_crew</td><td data-i18n="r3_w">Uniquement sur mes propres appareils : un drapeau qui exclut mes visites de test des statistiques. Il n'est jamais posé chez un visiteur.</td><td data-i18n="r3_l">Jusqu'à effacement.</td></tr>
@@ -245,7 +242,7 @@ const FR = {
   s1_why:"La plupart des sites utilisent des cookies pour deux raisons : permettre une navigation confortable, et réaliser des statistiques de visite. Ce site garde vos préférences sans aucun cookie, dans le stockage de votre navigateur (jamais envoyées nulle part), et mesure sa fréquentation de deux façons : des événements anonymes envoyés à mon propre serveur, sans cookie, sans adresse IP et sans empreinte ; et, <strong>seulement si vous l'acceptez</strong>, Google Analytics, qui dépose des cookies. À part, et là encore <strong>seulement si vous l'acceptez</strong>, Google Ads apprend qu'une de mes annonces a mené à une demande. Accepter n'est <strong>pas nécessaire</strong> pour accéder au site ni à ses fonctionnalités : refuser ne change rien pour vous.",
   s1_p:"Le site lui-même ne dépose <strong>aucun cookie</strong> : les seuls cookies sont ceux de Google Analytics et de Google Ads, chacun seulement si vous l'acceptez (voir plus bas). Il garde neuf petites valeurs dans le stockage de votre navigateur. Aucune ne quitte votre appareil, et les deux seules qui peuvent contenir votre nom ou votre e-mail sont effacées dès qu'elles ont servi :",
   t_key:"Clé", t_what:"Contenu", t_life:"Durée",
-  r1_w:"Votre choix de langue (EN ou FR), pour que la page s'ouvre dans la langue choisie.", r1_l:"Jusqu'à ce que vous vidiez le stockage du navigateur.",
+  r1_w:"Votre choix explicite de langue (EN, FR ou NL). La détection automatique n’est pas enregistrée.", r1_l:"Jusqu'à ce que vous vidiez le stockage du navigateur.",
   rc_w:"Vos choix au sujet de Google Analytics et de Google Ads (chacun accepté ou refusé) et leur date, pour que la question ne revienne pas à chaque page. Après six mois, elle est reposée.", rc_l:"Six mois, ou jusqu'à ce que vous vidiez le stockage de votre navigateur.",
   r4_w:"Uniquement si le formulaire se rabat sur un envoi classique : le créneau que vous avez proposé, pour que le message de remerciement puisse encore offrir le fichier d'agenda. Effacé dès qu'il est lu.", r4_l:"Quelques secondes.",
   r3_w:"Uniquement sur mes propres appareils : un drapeau qui exclut mes visites de test des statistiques. Il n'est jamais posé chez un visiteur.", r3_l:"Jusqu'à effacement.",
@@ -305,9 +302,13 @@ document.querySelectorAll('[data-i18n]').forEach(el=>{ EN[el.getAttribute('data-
 /* Each language has its own page: English at the root, French under fr/ (written from FR by tools/build-fr.mjs,
    with <html lang="fr">). The switch goes to the other one, keeping the section, and saves the choice. */
 const PAGE_LANG=document.documentElement.lang==='fr' ? 'fr' : 'en';
-function goLang(l){ try{ localStorage.setItem('lg_lang', l==='fr' ? 'fr' : 'en'); }catch(e){} location.href=(PAGE_LANG==='fr' ? '../' : 'fr/')+location.pathname.split('/').pop()+location.hash; }
+function goLang(l){
+  if(window.chooseSiteLanguage) return window.chooseSiteLanguage(l);
+  location.href=(PAGE_LANG==='fr'?'../':'fr/')+location.pathname.split('/').pop()+location.hash;
+}
 let LANG='en';
 function setLang(l, init){
+  if(!init && l===PAGE_LANG && window.chooseSiteLanguage) return window.chooseSiteLanguage(l);
   if(!init && (l==='fr'?'fr':'en')!==PAGE_LANG){ goLang(l); return; }   // the switch: the other language is the other page
   LANG=(l==='fr')?'fr':'en';
   document.documentElement.lang=LANG;
@@ -315,15 +316,10 @@ function setLang(l, init){
   document.querySelectorAll('[data-i18n]').forEach(el=>{ const k=el.getAttribute('data-i18n'); el.innerHTML=(LANG==='fr'&&FR[k]!==undefined)?FR[k]:EN[k]; });
   document.getElementById('lang-en').classList.toggle('active',LANG==='en');
   document.getElementById('lang-fr').classList.toggle('active',LANG==='fr');
-  try{ localStorage.setItem('lg_lang',LANG); }catch(e){}
+
 }
 (function(){
-  if(window.LG_LEAVING) return;                        // an old ?lang= link, on its way to the other page
-  let l=(PAGE_LANG==='fr')?'fr':null;                 // the French page is French, whatever the browser or the saved choice says
-  if(!l){ try{ l=new URLSearchParams(location.search).get('lang'); }catch(e){} }
-  if(l!=='en'&&l!=='fr'){ try{ l=localStorage.getItem('lg_lang'); }catch(e){ l=null; } }
-  if(l!=='en'&&l!=='fr'){ const nav=(navigator.languages&&navigator.languages[0])||navigator.language||'en'; l=String(nav).toLowerCase().startsWith('fr')?'fr':'en'; }
-  setLang(l, true);
+  if(!window.LG_LEAVING) setLang(PAGE_LANG, true);
 })();
 </script>
 <script src="../nav.js?v=251" defer></script>

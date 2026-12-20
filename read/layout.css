@@ -1,8 +1,8 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --paper: #faf8f2;
-  --ink: #181820;
-  --blue: #2923ce;
+  --ink: #151515;
+  --blue: #2823ee;
 }
 * {
   box-sizing: border-box;
@@ -132,13 +132,7 @@ output {
   font-size: 30px;
   margin-top: 16px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #faf8f2;
-    --paper: #171721;
-    --blue: #b2b4ff;
-  }
-}
+
 .languages {display:inline-flex;overflow:hidden;border:1px solid currentColor;border-radius:999px}
 .languages a {padding:8px 11px;font:600 12px monospace;letter-spacing:.06em;text-decoration:none;color:var(--ink)}
 .languages a[aria-current] {background:var(--ink);color:var(--paper)}

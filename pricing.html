@@ -17,9 +17,7 @@
    This page only sends old links there (the meta refresh above does it without JavaScript),
    and keeps the language when the old address carried one (?lang=en|fr): French goes to the French home page, fr/. */
 (function(){
-  var m=/[?&]lang=(en|fr)(?:&|$)/.exec(location.search);
-  if(m){ try{ localStorage.setItem('lg_lang', m[1]); }catch(e){} }
-  location.replace(m && m[1]==='fr' ? './fr/#pricing' : './#pricing');
+  location.replace('./'+location.search+'#pricing');
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
