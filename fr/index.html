@@ -123,7 +123,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
-     LA GOFFINERIE v2.54 — French fallback for ambiguous language requests.
+     LA GOFFINERIE v2.55 — Temporarily remove the homepage film.
+     v2.54 — French fallback for ambiguous language requests.
      v2.53 — Full Dutch pages, estimator and language routing.
      v2.52 — Animated services, compact process and language selection.
      v2.51 — Static EN / FR / NL language switcher.
@@ -1296,7 +1297,6 @@
           <a class="btn ghost" href="#work" data-track="cta_hero_work" data-i18n="hero_cta2">Voir nos réalisations</a>
         </div>
         <p class="note" data-i18n="hero_note">Dès <span data-price="ess">700 €</span> TTC · Prix fixé par écrit · Vous gardez le code</p>
-        <button type="button" id="film" data-i18n="clip">Voir la vidéo · 1 min</button>
         <button type="button" id="rotation" hidden data-i18n="pauseHero">Mettre en pause</button>
       </div>
       <nav id="services" class="hsvc" aria-label="Nos trois services">
@@ -1308,19 +1308,6 @@
   </div>
 </header>
 
-
-<dialog id="player" aria-labelledby="film">
-  <form method="dialog"><button data-i18n="closeFilm">Fermer</button></form>
-  <video controls playsinline preload="none" src="/assets/intro-fr.mp4"></video>
-  <p data-i18n="demoCaption">Exemple fictif. Une demande de devis envoyée depuis un site devient une fiche à rappeler dans le CRM. Le client conserve le code et ses accès.</p>
-</dialog>
-<script>
-(()=>{
- const modal=document.getElementById('player'),video=modal.querySelector('video');
- document.getElementById('film').onclick=()=>{modal.showModal();video.play().catch(()=>{});};
- modal.onclose=()=>video.pause();
-})();
-</script>
 <!-- ================= WORK — a carousel, one project at a time; the full page is work.html ================= -->
 <section id="work" class="wk" aria-roledescription="carousel" aria-label="Réalisations">
   <div class="wk-bg" aria-hidden="true"><i class="on" data-svc="sites"></i><i data-svc="auto"></i><i data-svc="auto"></i><i data-svc="auto"></i><i data-svc="auto"></i></div>
@@ -1865,7 +1852,6 @@ function setLang(l, silent){
   }
   if(LANG!==PAGE_LANG){
     for(const a of document.querySelectorAll('a[href^="/read/fr/"]')) a.pathname=a.pathname.replace('/read/fr/','/read/fr/');
-    document.querySelector('#player video').src='/assets/intro-fr.mp4';
   }
   if(window.LGEstimator) window.LGEstimator.fill();   // the prices in the re-rendered text (FAQ), from config.js
   if(!silent && typeof heroRot==='function') heroRot();
