@@ -160,6 +160,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
+     LA GOFFINERIE v2.58 — Contact confirmation status and signature.
      LA GOFFINERIE v2.57 — Contact draft transfer, call options and booking date checks.
      LA GOFFINERIE v2.56 — Three services across Belgium, including home automation. Updated navigation, pricing and contact.
      LA GOFFINERIE v2.55 — Temporarily remove the homepage film.
@@ -1668,7 +1669,7 @@
             <input type="hidden" name="_subject" value="New automation lead — lagoffinerie">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_autoresponse" value="Bien reçu / Well received. Merci pour votre demande à La Goffinerie. Je vous réponds sous un jour ouvrable. / Thank you for your request. I will reply within one business day. — Simon Goffin, +32 479 48 76 08">
+            <input type="hidden" name="_autoresponse" value="Bien reçu / Well received. Merci pour votre demande à La Goffinerie. Je vous réponds sous un jour ouvrable. / Thank you for your request. I will reply within one business day. — La Goffinerie, +32 479 48 76 08">
             <input type="hidden" name="_next" value="https://lagoffinerie.be/?sent=1#contact">
             <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <input type="hidden" name="language" id="f-lang" value="en">
@@ -2350,13 +2351,23 @@ function flyAway(f){
   });
 }
 /* The thanks take the form's place in the card (live: right after sending, focused and kept in view). */
-function showOk(f, name, slot, live){
+function showOk(f, name, slot, live, confirmation){
   const t=FS[LANG]||FS.en;
   const box=document.createElement('div'); box.className='form-ok'; box.tabIndex=-1;
   box.setAttribute('role','status'); box.setAttribute('aria-live','polite');
   box.innerHTML='<div class="tick">✓</div><div><h4></h4><p></p><p class="slot"></p><div class="cal-btns"></div></div>';
   box.querySelector('h4').textContent=t.ok_h((name||'').split(' ')[0]);
   box.querySelector('p').textContent = slot ? t.ok_confirm : t.ok_p;
+  if(typeof confirmation==='boolean'){
+    const feedback={
+      fr:['Un e-mail de confirmation a été envoyé. Pensez à vérifier vos courriers indésirables.', 'Votre demande est enregistrée, mais l’e-mail de confirmation n’a pas pu être envoyé. Inutile de renvoyer le formulaire.'],
+      en:['A confirmation email has been sent. Please check your spam folder too.', 'Your request was saved, but we couldn’t send the confirmation email. You don’t need to submit the form again.'],
+      nl:['Er is een bevestigingsmail verstuurd. Kijk ook even in je spammap.', 'Je aanvraag is opgeslagen, maar de bevestigingsmail kon niet worden verstuurd. Je hoeft het formulier niet opnieuw in te vullen.']
+    }[LANG];
+    const note=document.createElement('p');
+    note.textContent=feedback[confirmation ? 0 : 1];
+    box.querySelector('p').after(note);
+  }
   if(slot){
     box.querySelector('.slot').textContent=t.ok_slot+' '+slot.label;
     const l=calendarLinks(slot), c=box.querySelector('.cal-btns');
@@ -2391,7 +2402,7 @@ function bindForm(f){
     const lead = Object.assign({ s:SESSION, l:LANG, via, slotStart: slot ? slot.start.toISOString() : null, slotEnd: slot ? slot.end.toISOString() : null }, fields);
     const r = await postLead(lead, 8000);
     let ok = !!(r && r.ok && r.mailed && r.mailed.owner);
-    if(ok){ gaLead(); await flyAway(f); showOk(f, fields.name, slot, true); return; }
+    if(ok){ gaLead(); await flyAway(f); showOk(f, fields.name, slot, true, r?.mailed?.prospect); return; }
     // 2. Jarvis could not e-mail (not configured, down, or Resend failed): FormSubmit carries the mail.
     if(!(r && r.ok)) send(JARVIS.leads, lead);   // keepalive retry of the copy, in case the wait above was the problem
     try{
@@ -2401,7 +2412,7 @@ function bindForm(f){
       const data=await res.json().catch(()=>({}));
       ok = res.ok && String(data.success)!=='false';
     }catch(err){ ok=false; }
-    if(ok){ gaLead(); await flyAway(f); showOk(f, fields.name, slot, true); }
+    if(ok){ gaLead(); await flyAway(f); showOk(f, fields.name, slot, true, r?.mailed?.prospect); }
     else { try{ localStorage.setItem('lg_slot', JSON.stringify({d:v('date'), t:v('time'), n:fields.name,method:v('callMethod')})); }catch(e){} delete f.dataset.busy; btn.disabled=false; btn.innerHTML=label; f.submit(); }
   });
 }
