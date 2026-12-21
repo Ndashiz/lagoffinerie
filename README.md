@@ -49,6 +49,8 @@ Each language has ten core pages and eight articles, local pages and case studie
   `assets/work/*.jpg` are the project screenshots of the home page's work section (in a browser window) and of the cases;
   `assets/work/*-mobile.jpg` are the real phone pages shown in the phone frame (390×830 at 2x, JPEG; each project run
   locally with its fictional demo data, Bravo Reno taken from bravoreno.be itself, cookie banner refused).
+- **Brand guidelines**: `docs/charte-graphique.md` (in French) is the reference for the logo, colours, type,
+  components and writing rules; the logo files (SVG, transparent PNG, a 4K title card) are in `assets/brand/`.
 - **Estimator**: `estimator.js`, loaded by the home and service pages right after `config.js` (on the other
   pages, `nav.js` loads both on the first click of « Get a quote » in the top bar) — a pop-up
   that starts from the three services (several can be ticked) and asks only the questions they need, up to six
