@@ -163,3 +163,11 @@ footer.site-foot{padding:44px 0 24px;border-top:2px solid #151515;background:#fa
  .call-options summary{font-size:13px}
  #leadform #day-choices button{font-size:12px}
 }
+
+#ccard{scroll-margin-top:96px}
+#leadform :is(input,textarea,select,summary){scroll-margin-block:100px}
+#leadform [hidden]{display:none!important}
+#leadform .call-options:first-child{border-top:0}
+@media(max-width:900px){
+ body:has(#leadform:focus-within) .bottombar{display:none!important}
+}

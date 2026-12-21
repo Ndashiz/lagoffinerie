@@ -247,6 +247,9 @@
     "ftAbout": "Over Simon",
     "ftGuide": "Mijn site testen",
     "ftLocal": "Webdesign in heel België",
+    "callMethod": "Hoe spreken we af?",
+    "byPhone": "Telefonisch",
+    "byVideo": "Videogesprek",
     "callOption": "Gratis gesprek voorstellen",
     "clearCall": "Tijdstip wissen"
   },
@@ -894,6 +897,8 @@
     "r1_l": "Tot je de browseropslag wist.",
     "rc_w": "Je keuzes voor Google Analytics en Google Ads (elk aanvaard of geweigerd) en de datum, zodat je de vraag niet telkens opnieuw krijgt.",
     "rc_l": "Zes maanden of tot je de browseropslag wist.",
+    "draftWhat": "Neemt je ingevulde contactformulier mee als je in dit tabblad van taal wisselt.",
+    "draftLife": "Verwijderd na het uitlezen of bij het sluiten van het tabblad.",
     "r4_w": "Alleen bij een klassieke verzending bewaart het formulier kort je voorgestelde tijdstip om in de bevestiging een agendabestand aan te bieden. Het tijdstip wordt meteen na het uitlezen gewist.",
     "r4_l": "Enkele seconden.",
     "r3_w": "Alleen op mijn eigen toestellen staat een markering om mijn testbezoeken uit de statistieken te houden. Bezoekers krijgen die nooit.",

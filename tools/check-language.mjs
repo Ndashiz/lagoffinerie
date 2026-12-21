@@ -7,7 +7,7 @@ function navigate(route,languages,stored,language,notFound=false) {
   let final=route;
   const url=new URL(route,base);
   const lang=url.pathname.match(/^\/(?:read\/)?(en|fr|nl)\//)?.[1]||'en';
-  const env={URL,window:{},navigator:{languages,language},location:{href:url.href,replace:go,assign:go},
+  const env={URL,Event,window:{dispatchEvent(){}},navigator:{languages,language},location:{href:url.href,replace:go,assign:go},
     document:{documentElement:{lang,dataset:notFound?{notFound:''}:{}},addEventListener(){}},
     localStorage:{getItem(){if(stored===false)throw Error();return stored},setItem(_,v){if(stored===false)throw Error();stored=v}}};
   function go(href){final=href.slice(base.length)}

@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light only">
 <title>Websites, AI en automatisering, domotica in België — La Goffinerie</title>
 <meta name="description" content="Simon Goffin bouwt websites met SEO, maakt AI-tools, automatiseert taken en koppelt je bestaande toestellen in België.">
-<script src="/language.js?v=7983a34433"></script>
+<script src="/language.js?v=c81e36cb0d"></script>
 <link rel="canonical" href="https://lagoffinerie.be/nl/">
 <link rel="alternate" hreflang="en" href="https://lagoffinerie.be/">
 <link rel="alternate" hreflang="fr" href="https://lagoffinerie.be/fr/">
@@ -160,6 +160,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
+     LA GOFFINERIE v2.57 — Contact draft transfer, call options and booking date checks.
      LA GOFFINERIE v2.56 — Three services across Belgium, including home automation. Updated navigation, pricing and contact.
      LA GOFFINERIE v2.55 — Temporarily remove the homepage film.
      v2.54 — French fallback for ambiguous language requests.
@@ -1086,7 +1087,7 @@
 </style>
 <link rel="stylesheet" href="/enhance.css?v=253">
 <link rel="stylesheet" href="/studio.css">
-<link rel="stylesheet" href="/offers.css?v=01f6e7bf50">
+<link rel="stylesheet" href="/offers.css?v=b54da626ff">
 </head>
 <body>
 <!-- ================= INTRO : apparition 3D du logo ================= -->
@@ -1648,7 +1649,6 @@
         <h2 class="rv" data-i18n="ct_h2">Laten we je project bespreken</h2>
         <p class="sub rv" data-i18n="ct_sub">Boek een gratis gesprek van 30 minuten of stuur een bericht. Vertel me wat je wilt bouwen en ik zeg je eerlijk wat de moeite waard is.</p>
         <a class="founder" href="about.html"><img src="../assets/simon.jpg" width="64" height="64" loading="lazy" alt="Simon Goffin" data-i18n-alt="simonAlt"><span><strong>Simon Goffin</strong><br><span data-i18n="founderLink">Oprichter · Ontdek mijn parcours →</span></span></a>
-        <p class="quick-note" data-i18n="contactTime">Ik antwoord binnen één werkdag.</p>
         <div class="clinks rv">
           <a class="call" href="tel:+32479487608" data-track="cta_phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="vh" data-i18n="ct_call_l">Bel +32 479 48 76 08</span></a>
           <a class="wa" href="https://wa.me/32479487608" target="_blank" rel="noopener" data-track="cta_whatsapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M9.2 8.1c.2-.4.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.7 1.6c.1.2.1.4 0 .6l-.4.5c-.1.2-.2.3 0 .6.4.7 1.4 1.8 2.6 2.3.3.1.4.1.6-.1l.6-.7c.2-.2.3-.2.6-.1l1.5.7c.3.1.4.2.4.4 0 .5-.2 1.1-.6 1.4-.4.4-1.2.6-2 .4-1.4-.4-3.2-1.5-4.4-3-.8-1-1.3-2.1-1.4-2.9-.1-.8.2-1.5.4-1.9z" fill="currentColor"/></svg><span class="vh" data-i18n="ct_wa_l">WhatsApp, +32 479 48 76 08 (opent een nieuw tabblad)</span></a>
@@ -1656,7 +1656,6 @@
           <a class="li" href="https://www.linkedin.com/in/ndashiz/" target="_blank" rel="noopener" data-track="cta_linkedin"><span aria-hidden="true">in</span><span class="vh" data-i18n="ct_li_l">Simon Goffin op LinkedIn (opent een nieuw tabblad)</span></a>
         </div>
         <ul class="cfacts rv">
-          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cf1">Antwoord binnen één werkdag</span></li>
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cf2">Telefonisch bereikbaar op werkdagen van 9 tot 20 uur</span></li>
           <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.4l3.2 3.1L13 4.6"/></svg><span data-i18n="cf3">Voor bedrijven en particulieren in heel België</span></li>
         </ul>
@@ -1679,7 +1678,7 @@
             </div>
             <div><label for="f-subject" data-i18n="f_subject">Je project</label><input id="f-subject" name="subject" type="text" data-i18n-ph="f_subject_ph" placeholder="Bijv. een website met boekingen" autocomplete="off" enterkeyhint="next" required></div>
             <div><label for="f-message" data-i18n="f_msg">Details <span class="opt">(optioneel)</span></label><textarea id="f-message" name="message" data-i18n-ph="f_msg_ph" placeholder="Je vraag, zonder wachtwoorden of gevoelige gegevens" autocomplete="off" enterkeyhint="send"></textarea></div>
-            <details class="call-options" id="call-options">
+            <details class="call-options" id="call-options" hidden>
               <summary><span data-i18n="callOption">Gratis gesprek voorstellen</span><small id="call-preview"></small></summary>
               <div class="call-body">
             <div class="days"><span data-i18n="early">Volgende werkdagen</span><div id="day-choices"></div>
@@ -1692,7 +1691,13 @@
                 </select>
               </div>
             </div>
-            <div><label for="f-phone" data-i18n="f_phone">Telefoon <span class="opt">(optioneel)</span></label><input id="f-phone" name="phone" type="tel" placeholder="+32 ..." autocomplete="tel" inputmode="tel" enterkeyhint="next"></div>
+            <div><label for="f-method" data-i18n="callMethod">Hoe spreken we af?</label>
+              <select id="f-method" name="callMethod">
+                <option value="phone" data-i18n="byPhone">Telefonisch</option>
+                <option value="video" data-i18n="byVideo">Videogesprek</option>
+              </select>
+            </div>
+            <div id="phone-wrap"><label for="f-phone" data-i18n="f_phone">Telefoon <span class="opt">(optioneel)</span></label><input id="f-phone" name="phone" pattern="(?:[+ .\(\)\-]*[0-9]){6,15}[ .\(\)\-]*" type="tel" placeholder="+32 ..." autocomplete="tel" inputmode="tel" enterkeyhint="next"></div>
                 <button type="button" class="clear-call" hidden data-i18n="clearCall">Tijdstip wissen</button>
               </div>
             </details>
@@ -1985,6 +1990,9 @@ const FR = {
   "ftAbout": "À propos de Simon",
   "ftGuide": "Tester mon site",
   "ftLocal": "Sites web dans toute la Belgique",
+  "callMethod": "Mode de rendez-vous",
+  "byPhone": "Appel téléphonique",
+  "byVideo": "Visioconférence",
   "callOption": "Proposer un appel gratuit",
   "clearCall": "Effacer le créneau"
 };
@@ -2165,50 +2173,72 @@ const FS = {
 const SLOT_TIMES = []; for(let h=9; h<=20; h++){ SLOT_TIMES.push(String(h).padStart(2,'0')+':00'); if(h<20) SLOT_TIMES.push(String(h).padStart(2,'0')+':30'); }
 function isoDate(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function nextBusinessDay(from){ const d=new Date(from); d.setDate(d.getDate()+1); while(d.getDay()===0||d.getDay()===6) d.setDate(d.getDate()+1); return d; }
+const appointmentText={
+  fr:{past:'Ce créneau est passé. Choisissez un autre jour.',video:'Visioconférence',phone:'Appel téléphonique'},
+  nl:{past:'Dit tijdstip is voorbij. Kies een andere dag.',video:'Videogesprek',phone:'Telefonisch'},
+  en:{past:'This time has passed. Choose another day.',video:'Video call',phone:'Phone call'}
+}[LANG];
 function setupSlot(f){
   const date=f.querySelector('input[name=date]'), time=f.querySelector('select[name=time]');
   if(!date||!time) return;
-  const today=new Date(new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Brussels'}).format(new Date())+'T12:00:00');
-  const min=nextBusinessDay(today), max=new Date(today); max.setDate(max.getDate()+60);
-  date.min=isoDate(min); date.max=isoDate(max);   // optional: no day is proposed until the visitor picks one
-  if(time.options.length<=1) SLOT_TIMES.forEach(t=>{ const o=document.createElement('option'); o.value=t; o.textContent=t; time.appendChild(o); });
-  const choices=document.getElementById('day-choices');
-  if(choices){
-    const fmt=new Intl.DateTimeFormat(LANG==='nl'?'nl-BE':LANG==='fr'?'fr-BE':'en-GB',{weekday:'short',day:'numeric',month:'short'});
-    const panel=document.getElementById('call-options');
-    const clear=panel.querySelector('.clear-call');
-    const preview=document.getElementById('call-preview');
-    const locale=LANG==='nl'?'nl-BE':LANG==='fr'?'fr-BE':'en-GB';
-    const weekday=new Intl.DateTimeFormat(locale,{weekday:'short'});
-    const shortDate=new Intl.DateTimeFormat(locale,{day:'2-digit',month:'2-digit'});
-    clear.onclick=()=>{
-      date.value=''; time.value='';
-      date.dispatchEvent(new Event('input',{bubbles:true}));
-      date.focus();
-    };
-    [date,time, f.elements.phone].forEach(field=>field.addEventListener('invalid',()=>{panel.open=true;}));
-    let day=min;
-    for(let i=0;i<5;i++,day=nextBusinessDay(day)){
-      const btn=document.createElement('button');btn.type='button';btn.value=isoDate(day);btn.setAttribute('aria-label',fmt.format(day));
-      const stamp=document.createElement('b');
-      stamp.textContent=shortDate.format(day);
-      btn.append(weekday.format(day),stamp);
-      btn.onclick=()=>{date.value=btn.value;date.dispatchEvent(new Event('input',{bubbles:true}));time.focus();};
-      choices.append(btn);
+  const panel=document.getElementById('call-options'), choices=document.getElementById('day-choices');
+  panel.hidden=false;
+  const clear=panel.querySelector('.clear-call'), preview=document.getElementById('call-preview');
+  const {phone,callMethod:method}=f.elements;
+  const locale=LANG==='nl'?'nl-BE':LANG==='fr'?'fr-BE':'en-GB';
+  const fmt=new Intl.DateTimeFormat(locale,{weekday:'short',day:'numeric',month:'short'});
+  const weekday=new Intl.DateTimeFormat(locale,{weekday:'short'});
+  const shortDate=new Intl.DateTimeFormat(locale,{day:'2-digit',month:'2-digit'});
+  const belgianDate=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Brussels'});
+  for(const t of SLOT_TIMES) time.add(new Option(t,t));
+  function refresh(){
+    // Recalculate the booking window even if this tab was left open overnight.
+    const today=new Date(belgianDate.format(new Date())+'T12:00:00');
+    const min=nextBusinessDay(today), max=new Date(today);
+    max.setDate(max.getDate()+60);
+    if(date.min!==isoDate(min)){
+      date.min=isoDate(min); date.max=isoDate(max);
+      choices.replaceChildren();
+      let day=min;
+      for(let i=0;i<5;i++,day=nextBusinessDay(day)){
+        const btn=document.createElement('button');btn.type='button';btn.value=isoDate(day);btn.setAttribute('aria-label',fmt.format(day));
+        const stamp=document.createElement('b');
+        stamp.textContent=shortDate.format(day);
+        btn.append(weekday.format(day),stamp);
+        btn.onclick=()=>{date.value=btn.value;refresh();time.focus();};
+        choices.append(btn);
+      }
     }
-    function syncDate(){
-      for(const b of choices.children)b.setAttribute('aria-pressed',String(b.value===date.value));
-      clear.hidden=!date.value && !time.value;
-      preview.textContent=[date.value ? shortDate.format(new Date(date.value+'T12:00:00')) : '',time.value].filter(Boolean).join(' · ');
-      time.required=!!date.value;date.required=!!time.value;
-    }
-    date.addEventListener('input',syncDate);time.addEventListener('change',syncDate);syncDate();
+    const selected=date.value ? new Date(date.value+'T12:00:00') : null;
+    const slot=slotInfo(date.value,time.value);
+    const past=date.value && (date.value<isoDate(today) || (slot && slot.start.getTime()<=Date.now()));
+    const weekend=selected && [0,6].includes(selected.getDay());
+    date.setCustomValidity(past ? appointmentText.past : weekend ? FS[LANG].weekday : '');
+    date.classList.toggle('empty',!date.value);
+    for(const b of choices.children)b.setAttribute('aria-pressed',String(b.value===date.value));
+    const requested=!!(date.value||time.value);
+    clear.hidden=!requested;
+    preview.textContent=[selected ? shortDate.format(selected) : '',time.value].filter(Boolean).join(' · ');
+    time.required=!!date.value;date.required=!!time.value;
+    phone.disabled=method.value==='video';
+    document.getElementById('phone-wrap').hidden=phone.disabled;
+    phone.required=requested && !phone.disabled;
+    panel.querySelector('label[for="f-phone"] .opt').hidden=phone.required;
   }
-  const empty=()=>date.classList.toggle('empty', !date.value); empty();
-  date.addEventListener('input', ()=>{ empty(); const d=new Date(date.value+'T12:00:00'); const wk=!isNaN(d)&&(d.getDay()===0||d.getDay()===6); date.setCustomValidity(wk?(FS[LANG]||FS.en).weekday:''); if(wk) date.reportValidity(); });
+  clear.onclick=()=>{date.value='';time.value='';refresh();date.focus();};
+  for(const field of [date,time,phone,method]){
+    field.addEventListener('invalid',()=>{panel.open=true;});
+    field.addEventListener('change',refresh);
+  }
+  date.addEventListener('input',refresh);
+  panel.addEventListener('toggle',refresh);
+  window.addEventListener('pageshow',refresh);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+  f.refreshSlot=refresh;
+  refresh();
 }
 /* A slot as the visitor typed it → ISO local start, UTC stamps for the calendar links, and a readable label. */
-function slotInfo(dateStr, timeStr){
+function slotInfo(dateStr, timeStr, method='phone'){
   if(!dateStr||!timeStr) return null;
   // All offered times are daytime, outside Belgium's DST transition window.
   const utc=Date.parse(dateStr+'T'+timeStr+':00Z'); if(!Number.isFinite(utc)) return null;
@@ -2219,11 +2249,11 @@ function slotInfo(dateStr, timeStr){
   const end=new Date(start.getTime()+30*60000);
   const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   const label=start.toLocaleDateString(LANG==='nl'?'nl-BE':LANG==='fr'?'fr-BE':'en-GB',{timeZone:zone,weekday:'long',day:'numeric',month:'long'})+', '+timeStr+(LANG==='nl'?' (Belgische tijd)':LANG==='fr'?' (heure belge)':' (Belgian time)');
-  return { start, end, z0:z(start), z1:z(end), label, availability: dateStr+' '+timeStr+'–'+clock.format(end)+' Europe/Brussels' };
+  return { method, start, end, z0:z(start), z1:z(end), label:label+' · '+appointmentText[method], availability: dateStr+' '+timeStr+'–'+clock.format(end)+' Europe/Brussels' };
 }
 function calendarLinks(slot){
   const t=FS[LANG]||FS.en;
-  const title=t.ev_title, desc=t.ev_desc, loc='Tel. +32 479 48 76 08';
+  const title=t.ev_title, desc=t.ev_desc, loc=appointmentText[slot.method];
   const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+slot.z0+'/'+slot.z1+'&details='+encodeURIComponent(desc)+'&location='+encodeURIComponent(loc);
   const uid=SESSION+'-'+slot.z0+'@lagoffinerie.be';
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//La Goffinerie//Call//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+(new Date()).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART:'+slot.z0,'DTEND:'+slot.z1,'SUMMARY:'+title,'DESCRIPTION:'+desc,'LOCATION:'+loc,'URL:https://lagoffinerie.be/','STATUS:TENTATIVE','END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -2242,11 +2272,15 @@ const RM_Q = matchMedia('(prefers-reduced-motion: reduce)'), FINE = matchMedia('
 /* Scroll to #contact (its scroll-margin keeps it under the bar), then focus `field`, by default the first one.
    `source` names the button for the statistics (the event keeps its old name, « modal »). */
 function toForm(field, source, instant){
-  const sec=document.getElementById('contact'), f=document.getElementById('leadform');
+  const sec=document.getElementById('ccard'), f=document.getElementById('leadform');
   if(!sec) return;
-  if(['menu','estimator','booking'].includes(source)) document.getElementById('call-options').open=true;
+  const panel=document.getElementById('call-options');
+  if(f && ['menu','booking','estimator'].includes(source)){
+    panel.open=true;
+    if(source!=='estimator') f.prepend(panel);
+  }
   if(source) track('modal', source);
-  const el=field || (f && f.elements.name);
+  const el=field || (f && (f.firstElementChild===panel ? panel.querySelector('summary') : f.elements.name));
   const focus=()=>{ if(el && FINE.matches && el.isConnected) try{ el.focus({preventScroll:true}); }catch(e){} };
   const mt=parseFloat(getComputedStyle(sec).scrollMarginTop)||0, se=document.scrollingElement||document.documentElement;
   const target=()=>Math.max(0, Math.min(se.scrollHeight-innerHeight, Math.round(scrollY+sec.getBoundingClientRect().top-mt)));
@@ -2345,8 +2379,11 @@ function bindForm(f){
     if(f.querySelector('[name=_honey]').value) return;            // a bot filled the hidden field
     const via = f.getAttribute('data-via')||'inline';
     const v = n=>(f.elements[n] && f.elements[n].value || '').trim();
-    const slot = slotInfo(v('date'), v('time'));
-    const fields = { name:v('name'), email:v('email'), subject:v('subject'), phone:v('phone')||null, availability: slot ? slot.availability : (v('date')+' '+v('time')).trim(), message:v('message')||null };
+    f.refreshSlot();
+    if(!f.reportValidity()) return;
+    const slot = slotInfo(v('date'), v('time'),v('callMethod'));
+    const methodNote=slot ? appointmentText[slot.method] : '';
+    const fields = { name:v('name'), email:v('email'), subject:v('subject'), phone:f.elements.phone.disabled ? null : v('phone')||null, availability: slot ? slot.availability : (v('date')+' '+v('time')).trim(), message:[methodNote,v('message')].filter(Boolean).join('\n')||null };
     track('submit', via);
     const btn=f.querySelector('button[type=submit]'); const label=btn.innerHTML;
     f.dataset.busy='1'; btn.disabled=true; btn.textContent=(FS[LANG]||FS.en).sending;
@@ -2365,11 +2402,35 @@ function bindForm(f){
       ok = res.ok && String(data.success)!=='false';
     }catch(err){ ok=false; }
     if(ok){ gaLead(); await flyAway(f); showOk(f, fields.name, slot, true); }
-    else { try{ localStorage.setItem('lg_slot', JSON.stringify({d:v('date'), t:v('time'), n:fields.name})); }catch(e){} delete f.dataset.busy; btn.disabled=false; btn.innerHTML=label; f.submit(); }
+    else { try{ localStorage.setItem('lg_slot', JSON.stringify({d:v('date'), t:v('time'), n:fields.name,method:v('callMethod')})); }catch(e){} delete f.dataset.busy; btn.disabled=false; btn.innerHTML=label; f.submit(); }
   });
 }
 bindForm(document.getElementById('leadform'));
 setupSlot(document.getElementById('leadform'));
+
+// Transfer only on an explicit language switch. Never put contact details in a URL.
+function transferDraft(f){
+  const key='lg_contact_transfer', panel=document.getElementById('call-options');
+  const keys=['name','email','subject','message','date','time','phone','callMethod'];
+  window.addEventListener('lg:language-change',()=>{
+    if(!f.isConnected || f.dataset.busy) return;
+    const fields=Object.fromEntries(keys.map(k=>[k,f.elements[k].value]));
+    if(!panel.open && !keys.some(k=>k!=='callMethod' && fields[k])) return;
+    try{sessionStorage.setItem(key,JSON.stringify({fields,open:panel.open,first:f.firstElementChild===panel}));}catch{}
+  });
+  try{
+    const raw=sessionStorage.getItem(key);
+    if(!raw) return;
+    sessionStorage.removeItem(key);
+    const draft=JSON.parse(raw);
+    for(const k of keys)f.elements[k].value=draft.fields[k];
+    if(draft.first)f.prepend(panel);
+    panel.open=draft.open;
+    f.refreshSlot();
+    onArrival(()=>toForm(null,null,true));
+  }catch{}
+}
+transferDraft(document.getElementById('leadform'));
 
 /* The estimator hands over to the form (estimator.js closes itself first), pre-filled with the visitor's name,
    e-mail, phone and a one-line summary of the estimate in « What can I help with? » (only the fields still empty). */
@@ -2402,6 +2463,7 @@ try{
     subject.value=(LANG==='nl'?'Een project zoals ':LANG==='fr'?'Projet similaire à ':'Project similar to ')+project;
     onArrival(()=>toForm(null,'link',true));
   }
+  if(location.hash==='#contact' && !q.has('book') && !q.has('sent') && !project && !q.has('audit')) onArrival(()=>toForm(null,null,true));
   if(q.get('book')==='1'){
     q.delete('book'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():'')+location.hash);
     const pre=window.LGEstimator ? window.LGEstimator.takeHandoff() : null, f=prefill(pre);
@@ -2413,7 +2475,7 @@ try{
   if(new URLSearchParams(location.search).get('sent')==='1'){
     let saved=null; try{ saved=JSON.parse(localStorage.getItem('lg_slot')||'null'); localStorage.removeItem('lg_slot'); }catch(e){}
     const lf=document.getElementById('leadform');
-    if(lf) showOk(lf, saved?saved.n:'', saved?slotInfo(saved.d, saved.t):null);
+    if(lf) showOk(lf, saved?saved.n:'', saved?slotInfo(saved.d, saved.t,saved.method):null);
     history.replaceState(null,'',location.pathname+'#contact');
     onArrival(()=>document.getElementById('contact').scrollIntoView({block:'start', behavior:'instant'}));
   }

@@ -58,6 +58,7 @@
   }
   function choose(code){
     if(!known.includes(code)) return;
+    window.dispatchEvent(new Event('lg:language-change'));
     remember(code);
     const dest=target(code);
     dest.searchParams.set('lang',code);
