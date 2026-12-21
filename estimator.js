@@ -4,16 +4,16 @@
    the package that fits (Essentiel, Pro or Sur mesure) with its
    price, the add-ons ticked and the monthly part, then offers to
    send the detail by e-mail and to book the free call. The first
-   question ticks one or more of the three services (sites & apps,
-   SEO & GEO, AI automation); the next ones depend on them (three
-   to six steps in all, each asked once). Loaded by the home and
+   question selects one or more services. The following steps cover
+   just those needs, with a priced subtotal and separate quote items.
+   Loaded by the home and
    service pages right after config.js; on the other pages, nav.js
    loads both on the first click of « Get a quote » in the top bar
    (by « / » paths on the 404, and then this file's links start
    with « / » too). Any element carrying
    data-estimator opens it (the value says from where, for the
-   statistics), and data-estimator-service="sites|seo|auto" on it
-   pre-ticks that service when the visitor starts fresh. It never
+   statistics), and data-estimator-service="sites|auto|home" on it
+   selects that service. It never
    opens by itself and never moves on by itself.
      · Prices: every number comes from config.js (LG_CONFIG.packages,
        .addons and .rates). fill() also writes the prices into the
@@ -395,7 +395,7 @@
          crm:{t:'CRM', d:'Le carnet où vous suivez vos clients et vos demandes. Odoo en est un exemple.'},
          integration:{t:'Intégration', d:'Votre site parle à un outil que vous utilisez déjà, sans copier-coller.', ex:'Par exemple : une demande faite sur le site arrive directement dans votre agenda.'},
          automation:{t:'Automatisation', d:'Une tâche répétitive que le site fait à votre place, comme envoyer une relance.'},
-         seo:{t:'SEO', d:'Ce qui aide Google à montrer votre site à ceux qui cherchent votre métier.', ex:'Par exemple : quelqu\'un tape « électricien Liège ».'},
+         seo:{t:'SEO', d:'Ce qui aide Google à montrer votre site à ceux qui cherchent votre métier.', ex:'Par exemple : quelqu\'un tape « électricien près de chez moi ».'},
          gbp:{t:'Fiche Google Business', d:'Votre fiche sur Google Maps, avec vos horaires, votre adresse et vos avis.'},
          domain:{t:'Nom de domaine', d:'L\'adresse de votre site, comme votreentreprise.be. Environ {domain} par an, compris dans le mensuel des formules.'},
          hosting:{t:'Hébergement', d:'L\'espace qui garde votre site en ligne, comme le loyer de votre boutique.'},
@@ -409,7 +409,7 @@
          crm:{t:'CRM', d:'The address book where you follow your clients and their requests. Odoo is one example.'},
          integration:{t:'Integration', d:'Your site talks to a tool you already use, with no copy-paste.', ex:'For example: a request made on the site lands straight in your calendar.'},
          automation:{t:'Automation', d:'A repetitive task the site does for you, like sending a reminder.'},
-         seo:{t:'SEO', d:'What helps Google show your site to people searching for your trade.', ex:'For example: someone types “electrician Liège”.'},
+         seo:{t:'SEO', d:'What helps Google show your site to people searching for your trade.', ex:'For example: someone types “electrician near me”.'},
          gbp:{t:'Google Business profile', d:'Your listing on Google Maps, with your opening hours, your address and your reviews.'},
          domain:{t:'Domain name', d:'Your site\'s address, like yourcompany.be. About {domain} a year, included in the monthly fee of the packages.'},
          hosting:{t:'Hosting', d:'The space that keeps your site online, like the rent for your shop.'},
@@ -423,8 +423,8 @@
      that get an explanation, and the logo shape of each service. */
   var Q={'1':'services','2':'type','3':'brand','4':'existing','5':'needs'};
   var OPTS={
-    '1':[{v:'sites',tips:['site'],shape:'sq'},{v:'seo',tips:['seo_geo'],shape:'tri'},{v:'auto',tips:['ai'],shape:'ci'}],
-    '2':[{v:'website',tips:['site']},{v:'app',tips:['app']},{v:'tool',tips:['tool']}],
+    '1':[{v:'sites',tips:['site'],shape:'sq'},{v:'auto',tips:['ai'],shape:'ci'}],
+    '2':[{v:'website',tips:['site']},{v:'seo',tips:['seo_geo']},{v:'app',tips:['app']},{v:'tool',tips:['tool']}],
     '3':[{v:'have',tips:['charte']},{v:'refresh'},{v:'scratch'}],
     '4':[{v:'none'},{v:'rebuild'},{v:'improve'}],
     '5':[{v:'presentation'},{v:'connected',tips:['integration','crm']},{v:'automation',tips:['automation']},{v:'other'}]
@@ -435,15 +435,138 @@
   var CHECK='<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var EXTRAS=[
     {q:'email', v:['yes','no','have']},
-    {q:'seo', v:['yes','no'], tips:['seo','gbp']},
+    {q:'seo', v:['yes','no']},
     {q:'after', v:['hosting','full','unsure'], tips:['hosting','monitoring']},   // hosting → Essentiel, full → Pro, unsure → Essentiel + a word on Pro
     {q:'domain', v:['have','reserve'], tips:['domain']}
   ];
   /* after: « self » (v2.30) is gone and dropped by clean(); « hosting » and « full » keep their keys. */
-  var VALID={type:['website','app','tool'], brand:['have','refresh','scratch'], existing:['none','rebuild','improve'],
+  var VALID={type:['website','seo','app','tool'], brand:['have','refresh','scratch'], existing:['none','rebuild','improve'],
              email:['yes','no','have'], seo:['yes','no'], after:['hosting','full','unsure'], domain:['have','reserve']};
   /* The answers that take several values, kept as arrays in this order. */
-  var LISTS={services:['sites','seo','auto'], needs:['presentation','connected','automation','other']};
+  var LISTS={services:['sites','auto'], needs:['presentation','connected','automation','other']};
+
+  var offerCopy={
+    softwareHint: ["Ex. formulaire vers Odoo, 20 demandes par jour", "E.g. web form to Odoo, 20 enquiries a day", "Bijv. webformulier naar Odoo, 20 aanvragen per dag"],
+    tasks_reminders: ["Déclencher des rappels et des relances", "Schedule reminders and follow-ups", "Herinneringen en opvolging plannen"],
+    i_seo_follow: ["Campagne SEO suivie", "Ongoing SEO campaign", "Doorlopende SEO-campagne"],
+    seo_s: ["Sur devis. La structure et les titres sont déjà prévus dans la création du site.", "Quoted separately. Page structure and titles are part of the build.", "Op offerte. Paginastructuur en titels horen al bij de bouw."],
+    seo_l: ["Une campagne SEO suivie en complément ?", "Add an ongoing SEO campaign?", "Ook een doorlopende SEO-campagne?"],
+    type_seo: ["Le référencement de mon activité", "Search visibility for my business", "Mijn online vindbaarheid"],
+    type_website: ["Un site web avec SEO de base", "A website with basic SEO", "Een website met basis-SEO"],
+    services_auto_s: ["E-mails, quiz, CRM et relances", "Emails, quizzes, CRM and follow-ups", "E-mails, quizzen, CRM en opvolging"],
+    services_auto: ["IA et automatisation", "AI and automation", "AI en automatisering"],
+    services_sites_s: ["Site vitrine, application ou référencement", "Website, app or search visibility", "Website, app of vindbaarheid"],
+    services_sites: ["Sites web et SEO", "Websites and SEO", "Websites en SEO"],
+    services_home: ["Domotique", "Smart home", "Domotica"],
+    services_home_s: ["Volets, chauffage, caméras et éclairage", "Shutters, heating, cameras and lighting", "Rolluiken, verwarming, camera’s en licht"],
+    services_seo: ["Visibilité et SEO", "Search visibility and SEO", "Vindbaarheid en SEO"],
+    services_seo_s: ["Référencement local ou campagne suivie", "Local search or ongoing campaigns", "Lokale SEO of doorlopende campagnes"],
+    r_h_custom: ["Votre projet en détail", "Your project in detail", "Je project in detail"],
+    r_build: ["Coût initial", "Initial cost", "Opstartkosten"],
+    r_quote_m: ["Sur devis", "On request", "Op aanvraag"],
+    r_quote_note: ["Le périmètre et les coûts sont confirmés par écrit.", "Scope and costs are confirmed in writing.", "Omvang en kosten worden schriftelijk bevestigd."],
+    d_custom: ["Je vérifie les fonctionnalités, les connexions nécessaires et la durée du suivi avant de chiffrer le développement.", "I check features, integrations and the support period before quoting for development.", "Ik bekijk de functies, koppelingen en looptijd van de ondersteuning vóór de offerte."],
+    homeNote: ["Je vérifie les références et les commandes existantes. Le devis distingue le matériel, la configuration, les déplacements et l’aide éventuelle. La pose reste à confirmer.", "I check models and controls. The quote separates hardware, setup, travel and optional support. Installation must be confirmed.", "Ik controleer modellen en bediening. De offerte splitst materiaal, configuratie, verplaatsing en eventuele hulp uit. Plaatsing is nog te bevestigen."],
+    aiNote: ["Je vérifie les outils à connecter et les données nécessaires. Création, usage éventuel et assistance sont chiffrés séparément.", "I review tools and required data. Setup, possible usage fees and support are priced separately.", "Ik bekijk je tools en de nodige gegevens. Opstart, eventuele gebruikskosten en hulp staan apart in de offerte."],
+    localNote: ["On vérifie votre visibilité locale et les possibilités de fiche Google avant le devis. Aucune création de site ajoutée.", "We check local visibility and Google profile eligibility first. No website build has been added.", "We bekijken eerst je lokale vindbaarheid en de mogelijkheden voor een Google-profiel. Geen website toegevoegd."],
+    known: ["Partie chiffrée", "Priced items", "Bekende kosten"],
+    remaining: ["Autres postes sur devis", "Other items on request", "Overige posten op aanvraag"],
+    annual: ["Sur 12 mois, hors postes à confirmer", "12 months, excluding unconfirmed items", "12 maanden, zonder nog te bevestigen kosten"],
+    running: ["Selon matériel et services retenus", "Depends on devices and services", "Afhankelijk van toestellen en diensten"],
+    i_home: ["Compatibilité et configuration domotique", "Smart home compatibility and setup", "Compatibiliteit en configuratie van domotica"],
+    i_local: ["Visibilité locale à vérifier", "Local visibility review", "Lokale vindbaarheid controleren"],
+    i_ai_automation: ["Outils IA et automatisation", "AI tools and automation", "AI-tools en automatisering"],
+    existing_newsite: ["Non, je veux aussi faire créer un site", "No, please include a new site", "Nee, ik wil ook een website laten maken"],
+    existing_local: ["Non, je veux seulement étudier ma visibilité locale", "No, just review my local visibility", "Nee, bekijk alleen mijn lokale vindbaarheid"],
+    existing_keep: ["Oui, je garde mon site", "Yes, I’m keeping my site", "Ja, ik behoud mijn site"],
+    existing_replace: ["Oui, inclure une refonte dans le budget", "Yes, include a rebuild in my budget", "Ja, neem een herwerking in het budget op"],
+    q7: ["Quelle tâche voulez-vous simplifier ?", "What would you like to simplify?", "Wat wil je eenvoudiger maken?"],
+    h7: ["Choisissez les usages utiles. Aucun document ni e-mail personnel à fournir.", "Choose any that apply. Do not send personal emails or documents.", "Kies wat past. Stuur geen persoonlijke e-mails of documenten."],
+    tasks_summary: ["Résumer des documents", "Summarise documents", "Documenten samenvatten"],
+    tasks_inbox: ["Trier mes e-mails et préparer des réponses", "Sort email and draft replies", "E-mails sorteren en antwoorden voorbereiden"],
+    tasks_study: ["Résumer un cours, créer des fiches et des quiz", "Summarise lessons, make cards and quizzes", "Lessen samenvatten, leerkaarten en quizzen maken"],
+    tasks_sync: ["Relier agenda, factures et CRM", "Connect calendars, invoices and CRM", "Agenda, facturen en CRM koppelen"],
+    tasks_reports: ["Générer des rapports", "Generate reports", "Rapporten maken"],
+    tasks_other: ["Un autre usage", "Something else", "Iets anders"],
+    software: ["Outils actuels et volume approximatif", "Current tools and approximate volume", "Huidige tools en volume"],
+    q8: ["Que voulez-vous piloter ?", "What would you like to control?", "Wat wil je bedienen?"],
+    h8: ["Sélectionnez les équipements concernés. Laissez les quantités vides si vous hésitez.", "Choose equipment. Leave quantities blank if unsure.", "Kies de toestellen. Laat aantallen leeg als je twijfelt."],
+    devices_blinds: ["Volets et stores", "Shutters and blinds", "Rolluiken en zonwering"],
+    devices_heat: ["Radiateurs ou zones de chauffage", "Radiators or heating zones", "Radiatoren of verwarmingszones"],
+    devices_cameras: ["Caméras et alertes", "Cameras and alerts", "Camera’s en meldingen"],
+    devices_lights: ["Éclairage", "Lighting", "Verlichting"],
+    devices_other: ["Autres équipements", "Other devices", "Andere toestellen"],
+    count: ["Quantité", "Quantity", "Aantal"],
+    unknown: ["À vérifier", "To check", "Te controleren"],
+    q9: ["Comment fonctionne votre installation ?", "How does your setup work?", "Hoe werkt je installatie?"],
+    h9: ["Ne transmettez ni mot de passe, ni images de caméra, ni plan du logement.", "Do not send passwords, footage or floor plans.", "Stuur geen wachtwoorden, camerabeelden of grondplannen."],
+    controls_manual: ["Commande manuelle", "Manual control", "Handmatige bediening"],
+    controls_motor: ["Motorisation ou télécommande", "Motor or remote control", "Motor of afstandsbediening"],
+    controls_thermo: ["Vannes ou thermostat", "Valves or thermostat", "Kranen of thermostaat"],
+    controls_hub: ["Application ou centrale connectée", "App or smart hub", "App of centrale"],
+    controls_unsure: ["Je ne sais pas encore", "I’m not sure", "Ik weet het nog niet"],
+    models: ["Marques et modèles connus", "Known brands and models", "Bekende merken en modellen"],
+    modelsHint: ["Ex. référence du thermostat", "E.g. thermostat model", "Bv. type thermostaat"],
+    q10: ["Quels scénarios souhaitez-vous ?", "What should happen?", "Wat moet er gebeuren?"],
+    h10: ["Plusieurs choix possibles. La faisabilité sera vérifiée avant devis.", "Choose any that apply. I check feasibility before quoting.", "Kies wat past. Ik controleer de haalbaarheid vóór de offerte."],
+    routines_schedule: ["Programmer des horaires", "Set schedules", "Tijdschema’s instellen"],
+    routines_group: ["Tout commander en un geste", "Control devices together", "Alles samen bedienen"],
+    routines_remote: ["Piloter à distance et recevoir des alertes", "Remote access and alerts", "Op afstand bedienen en meldingen krijgen"],
+    routines_offline: ["Garder une commande manuelle ou hors ligne", "Keep manual or offline control", "Handmatig of offline blijven bedienen"],
+    visit_l: ["Accompagnement souhaité", "Preferred support", "Gewenste hulp"],
+    visit_remote: ["À distance", "Remote", "Op afstand"],
+    visit_visit: ["Sur place", "On site", "Ter plaatse"],
+    visit_unsure: ["À discuter", "To discuss", "Te bespreken"],
+    postcode: ["Code postal uniquement", "Postcode only", "Alleen postcode"],
+    q11: ["Quelle visibilité recherchez-vous ?", "What is your search goal?", "Wat is je zoekdoel?"],
+    search_basics: ["Bases SEO et fiche Google", "SEO basics and Google profile", "Basis-SEO en Google-profiel"],
+    search_campaign: ["Campagne suivie, sur devis", "Ongoing campaign, quoted separately", "Doorlopende campagne op aanvraag"],
+    search_both: ["Les deux", "Both", "Beide"],
+    area: ["Activité et zone à cibler", "Business and target area", "Activiteit en doelgebied"],
+    areaHint: ["Ex. électricien à Huy", "E.g. electrician in Huy", "Bv. elektricien in Hoei"],
+    q12: ["À qui servira cet outil ?", "Who will use the tool?", "Wie zal de tool gebruiken?"],
+    audience_staff: ["Mon équipe", "My team", "Mijn team"],
+    audience_public: ["Mes clients", "My customers", "Mijn klanten"],
+    audience_personal: ["Moi ou ma famille", "Me or my family", "Ik of mijn gezin"],
+    workflow: ["Que faut-il transformer, et en quel résultat ?", "What goes in and what should come out?", "Wat zijn de invoer en het gewenste resultaat?"],
+    workflowHint: ["Ex. des commandes vers un planning", "E.g. orders into a schedule", "Bv. bestellingen naar een planning"],
+    edit7: ["Tâches", "Tasks", "Taken"],
+    edit8: ["Équipements", "Devices", "Toestellen"],
+    edit9: ["Installation", "Setup", "Installatie"],
+    edit10: ["Scénarios", "Routines", "Scenario’s"],
+    edit11: ["Visibilité", "Search", "Vindbaarheid"],
+    edit12: ["Utilisateurs", "Users", "Gebruikers"],
+    tipHome: ["J’ajoute des modules connectés à votre installation pour la piloter à distance, avec Home Assistant et Zigbee selon vos besoins.", "I add modules for remote control of existing equipment, using Home Assistant and Zigbee where appropriate.", "Ik voeg modules toe om bestaande toestellen op afstand te bedienen, met Home Assistant en Zigbee waar nodig."],
+    tipAi: ["Relier vos outils, résumer des e-mails ou préparer des quiz, avec ou sans site web.", "Connect tools, summarise emails or create quizzes, with or without a website.", "Koppel tools, vat e-mails samen of maak quizzen, met of zonder website."],
+    possible: ["Frais récurrents éventuels", "Possible running costs", "Mogelijke terugkerende kosten"],
+    checkCost: ["À vérifier", "To be confirmed", "Nog te bepalen"],
+    campaignNote: ["La campagne est chiffrée selon la zone, les objectifs et le rythme de suivi.","Campaign pricing depends on the target area, goals and frequency of reviews.","De prijs van een campagne hangt af van de regio, de doelen en de opvolging."]
+  };
+  ['fr','en','nl'].forEach(function(L,i){
+    Object.keys(offerCopy).forEach(function(k){ TXT[L][k]=offerCopy[k][i]; });
+    TIP[L].home={t:TXT[L].services_home,d:TXT[L].tipHome};
+    TIP[L].ai={t:TXT[L].services_auto,d:TXT[L].tipAi};
+  });
+  SHAPE.house='<path d="M2 11L12 2l10 9v11h-8v-8h-4v8H2z" fill="#2823EE"/>';
+  OPTS[1].push({v:'home',tips:['home'],shape:'house'});
+  LISTS.services.push('home');
+  var seoSites=['local','newsite','keep','replace'];
+  VALID.existing=VALID.existing.concat(seoSites);
+  VALID.visit=['remote','visit','unsure'];
+  var details={7:'software',9:'models',10:'postcode',11:'area',12:'workflow'};
+  function question(id,key,values,multiple,required){
+    Q[id]=key;
+    OPTS[id]=values.map(function(v){ return {v:v}; });
+    (multiple?LISTS:VALID)[key]=values;
+    (required?REQUIRED:OPTIONAL)[id]=1;
+  }
+  question(7,'tasks',['inbox','study','summary','sync','reminders','reports','other'],true,true);
+  question(8,'devices',['blinds','heat','cameras','lights','other'],true,true);
+  question(9,'controls',['manual','motor','thermo','hub','unsure'],true);
+  question(10,'routines',['schedule','group','remote','offline'],true);
+  question(11,'search',['basics','campaign','both'],false,true);
+  question(12,'audience',['staff','public','personal'],false);
+  ORDER=['1','2','3','4','5','12','7','11','8','9','10','6'];
 
   function lang(){ return root.lang==='nl'?'nl':String(root.lang||'en').toLowerCase().indexOf('fr')===0 ? 'fr' : 'en'; }
   function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -489,61 +612,63 @@
     if(!a || typeof a!=='object') return out;
     for(var k in VALID){ if(VALID[k].indexOf(a[k])>=0) out[k]=a[k]; }
     for(var l in LISTS){ if(Array.isArray(a[l])) out[l]=LISTS[l].filter(function(v){ return a[l].indexOf(v)>=0; }); }
+    Object.values(details).forEach(function(k){ if(typeof a[k]==='string') out[k]=a[k].trim().slice(0,120); });
+    LISTS.devices.forEach(function(v){ var k='qty_'+v; if(/^[1-9]\d{0,2}$/.test(a[k])) out[k]=String(a[k]); });
     if(typeof a.url==='string') out.url=a.url.slice(0,200);
     if(typeof a.needs_other==='string') out.needs_other=a.needs_other.slice(0,200);
     return out;
   }
   function readStore(){ try{ var s=JSON.parse(sessionStorage.getItem(KEY)||'null'); return s && typeof s==='object' ? s : {}; }catch(e){ return {}; } }
   function writeStore(s){ try{ sessionStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
-  function save(){ writeStore({v:2, step:STEP, a:A}); }
+  function save(){ writeStore({v:2, offerVersion:3, step:STEP, a:A}); }
   (function(){
     var s=readStore();
-    if(s.v===2){ A=clean(s.a); if(/^([1-6]|r)$/.test(s.step||'')) STEP=s.step; return; }
+    if(s.v===2){
+      if(Array.isArray(s.a?.services) && s.a.services.includes('ai')){
+        s.a.services=s.a.services.map(v=>v==='ai'?'auto':v);
+        s.a.tasks=[...(s.a.tasks||[]),...(s.a.intelligence||[])];
+        s.a.software=s.a.software||s.a.material;
+        if(s.step==='13') s.step='7';
+      }
+      A=clean(s.a);
+      // Earlier tabs used the same option for a paid SEO package instead of a campaign.
+      if(s.offerVersion!==3 && !s.fourServices){delete A.seo; STEP='1'; return;}
+      if(A.existing && isSite()===seoSites.includes(A.existing)) delete A.existing;
+      if(/^([1-9]|1[0-2]|r)$/.test(s.step||'')) STEP=s.step; return; }
     /* An older shape (v1: one project type, five steps) is dropped; only a pending hop to the booking form survives. */
     if(s.v!==undefined || s.a){ if(s.book) writeStore({book:s.book}); else try{ sessionStorage.removeItem(KEY); }catch(e){} }
   })();
 
   function svc(k){ return !!A.services && A.services.indexOf(k)>=0; }
+  function isSEO(){return svc('sites') && A.type==='seo';}
   function isSite(){ return svc('sites') && A.type==='website'; }               // a website build: identity, current site and needs count
   function has(list, v){ return !!list && list.indexOf(v)>=0; }
-  /* The steps for the services ticked: the union of each service's own path, every step once, in ORDER.
-       sites + a website   1 → 2 → 3 → 4 → 5 → 6
-       sites + app or tool 1 → 2 → 6
-       seo                 1 → 4 → 6
-       auto                1 → 4 → 5 → 6                                                                          */
   function path(){
-    var on={'1':1,'6':1};
-    if(svc('sites')){ on['2']=1; if(A.type==='website'){ on['3']=on['4']=on['5']=1; } }
-    if(svc('seo')) on['4']=1;
-    if(svc('auto')){ on['4']=on['5']=1; }
+    var on={'1':1};
+    if(svc('sites')){
+      on[2]=1;
+      if(isSite()) on[3]=on[4]=on[5]=1;
+      else if(A.type && A.type!=='seo') on[12]=1;
+    }
+    if(isSEO()) on[4]=on[11]=1;
+    if(svc('auto')) on[7]=1;
+    if(svc('home')) on[8]=on[9]=on[10]=1;
+    if(asksAfter()) on[6]=1;
     return ORDER.filter(function(s){ return on[s]; });
   }
   function asks(s){ return path().indexOf(s)>=0; }
   function stepNo(){ return path().indexOf(STEP)+1; }                          // the number on screen, also the one in the statistics
   function answered(s){ var q=Q[s], v=q && A[q]; return LISTS[q] ? !!(v && v.length) : !!v; }
-  function hasSite(){ return A.existing==='rebuild' || A.existing==='improve'; }
+  function hasSite(){ return A.existing==='keep'||A.existing==='replace'||A.existing==='rebuild' || A.existing==='improve'; }
   function siteUrl(){ return (asks('4') && hasSite() && A.url) ? A.url : ''; }
   function otherText(){ return (asks('5') && has(A.needs,'other') && A.needs_other) ? A.needs_other : ''; }
   function urlOk(v){ return !v || /^(https?:\/\/)?([a-z0-9¡-￿-]+\.)+[a-z¡-￿]{2,}(:\d+)?(\/\S*)?$/i.test(v); }
 
-  /* ---------- the estimate: one package, then the add-ons ticked ----------
-     · « Sur mesure » (custom: on quote, no amount anywhere) as soon as one of these is true, each reason on its own
-       line, « dans le devis » (« Autre » keeps « à voir à l'appel »):
-         the services include « auto »; the project is an app or a tailor-made tool; for a website, the needs include
-         « connected », « automation » or « other », or the current site is to be improved (« Oui, à améliorer »: new
-         features on an existing site). With « auto », the needs only say what to automate.
-     · Otherwise a website to present the business: Essentiel, or Pro when « Surveillance et maintenance » is picked
-       after the launch. « Juste l'hébergement… » → Essentiel; « Je ne sais pas encore » or no answer → Essentiel,
-       with a word on what Pro adds. « seo » alone gets the same when there is no site yet, or one to rebuild.
-     · « seo » alone on a current site (or no answer at step 4): the SEO offer on its own, no package and no monthly
-       part; the « after the launch » question, and the domain name with it, is then not asked.
-     · Add-ons, for a website: refreshing the brand, the partner graphic designer (quoted separately); for all: SEO
-       (the option, or the « seo » service, which also adds the ongoing support on quote), the pro e-mail address.
-     · build = the package build + the add-ons ([low, high]: a range as soon as one add-on is a range);
-       monthly = the package's « about » monthly price (custom: on quote; the SEO offer alone: none).
-     · The domain name stays informational: included in a package's monthly part, about so much a year otherwise. */
+  // The portion with a published price stays visible alongside work requiring a quote.
   function customWhy(){
     var w=[], n=asks('5') ? A.needs||[] : [];
+    if(svc('home')) w.push('home');
+    if(isSEO() && !asksAfter() && A.existing!=='keep') w.push('local');
     if(svc('auto')) w.push('ai_automation');
     if(svc('sites') && A.type==='app') w.push('application');
     if(svc('sites') && A.type==='tool') w.push('custom_tool');
@@ -555,53 +680,65 @@
     if(has(n,'other')) w.push('needs_other');
     return w;
   }
-  function seoOnly(){ return svc('seo') && !svc('sites') && !svc('auto') && A.existing!=='none' && A.existing!=='rebuild'; }
-  function asksAfter(){ return !seoOnly(); }                                  // no launch to follow for the SEO offer alone
+  function asksAfter(){ return isSite() || (isSEO() && ['newsite','replace'].includes(A.existing)); }
   function compute(){
-    var why=customWhy(), base = why.length ? 'custom' : seoOnly() ? 'seo' : A.after==='full' ? 'pro' : 'essentiel';
-    var pk=P[base]||{}, items=[], lo=0, hi=0;
+    var why=customWhy(), campaign=isSEO() ? A.search!=='basics' : isSite() && A.seo==='yes';
+    var fixed=asksAfter() && !why.some(function(k){return /^(website_|existing_|needs_)/.test(k);});
+    var plan=fixed ? (A.after==='full'?'pro':'essentiel') : null;
+    var base=why.length || campaign ? 'custom' : plan || 'seo';
+    var pk=P[plan]||{}, items=[], lo=0, hi=0;
     function add(key, v, isMod){
       if(Array.isArray(v)){ var a=+v[0]||0, b=+v[1]||0; lo+=a; hi+=b; items.push({k:key, r:[a,b], mod:isMod}); }
       else if(v && v.partner) items.push({k:key, partner:true});
     }
-    if(base==='custom'){
-      items.push({k:'pkg_custom', onquote:true});
-      why.forEach(function(k){ items.push(k==='needs_other' ? {k:k, call:true, x:otherText()} : {k:k, inquote:true}); });
-    }
-    else if(base!=='seo') add('pkg_'+base, [+pk.build||0, +pk.build||0], false);
+    if(plan) add('pkg_'+plan,[+pk.build,+pk.build],false);
+    why.forEach(function(k){ items.push(k==='needs_other' ? {k:k,call:true,x:otherText()} : {k:k,onquote:true}); });
     if(isSite()){
       if(A.brand==='refresh') add('branding_refresh', AD.branding_refresh, true);
       if(A.brand==='scratch') add('branding_scratch', AD.branding_scratch, true);
     }
-    if(svc('seo') || A.seo==='yes') add('seo_google', AD.seo_google, base!=='seo');
-    if(svc('seo')) items.push({k:'seo_follow', onquote:true});
-    if(A.email==='yes') add('pro_email', AD.pro_email, true);
-    var after = asksAfter() ? A.after||'unsure' : 'none';
-    if(after!=='none' && A.after && A.domain==='reserve') items.push({k:'domain_reserve', yearly:+R.domain_per_year||0, monthly: base!=='custom'});
-    return { base:base, quote:base==='custom', lo:lo, hi:hi, items:items, after:after,
-             monthly: (base==='custom' || base==='seo') ? null : +pk.monthly||0 };
+    if(isSEO() && A.search!=='campaign' && A.existing==='keep') add('seo_google',AD.seo_google,!!plan);
+    if(campaign) items.push({k:'seo_follow',onquote:true});
+    if(asksAfter() && A.email==='yes') add('pro_email',AD.pro_email,true);
+    var after=asksAfter() ? A.after||'unsure' : 'none';
+    if(after!=='none' && A.after && A.domain==='reserve') items.push({k:'domain_reserve',yearly:+R.domain_per_year,monthly:!!plan});
+    return {base:base,plan:plan,quote:base==='custom'||items.some(function(it){return it.partner;}),
+      lo:lo,hi:hi,items:items,after:after,monthly:plan ? +pk.monthly : null};
   }
-  function buildText(c, L){
+  function buildText(c,L){
     var t=TXT[L];
-    if(c.quote) return t.r_quote_m;
-    if(c.lo===c.hi) return fmt(t.r_fixed, {a:money(c.lo,L)});
-    return fmt(t.r_range, {a: L==='fr' ? num(c.lo,L) : money(c.lo,L), b:money(c.hi,L)});
+    if(!c.hi && c.quote) return t.r_quote_m;
+    var amount=c.lo===c.hi ? fmt(t.r_fixed,{a:money(c.lo,L)}) : fmt(t.r_range,{a:L==='fr'?num(c.lo,L):money(c.lo,L),b:money(c.hi,L)});
+    return c.quote ? t.known+' · '+amount+' + '+t.remaining : amount;
   }
   /* The monthly part: its amount, then what it covers (custom: the option picked after the launch, if any). */
-  function monthMain(c, L){ var t=TXT[L]; return c.quote ? t.r_quote_m : c.monthly==null ? t.r_m_none : fmt(t.r_pm, {a:money(c.monthly,L)}); }
+  function monthMain(c, L){ var t=TXT[L]; return !c.plan && c.quote ? t.checkCost : c.monthly==null ? t.r_m_none : fmt(t.r_pm, {a:money(c.monthly,L)}); }
   function monthNote(c, L){
     var t=TXT[L];
-    if(c.quote) return (c.after==='hosting' || c.after==='full') ? t['after_'+c.after] : '';
-    return c.monthly==null ? '' : t['m_'+c.base];
+    if(!c.plan && c.quote) return (c.after==='hosting' || c.after==='full') ? t['after_'+c.after] : (svc('home')||svc('auto')?t.running:'');
+    return c.monthly==null ? '' : t['m_'+c.plan];
   }
   function monthText(c, L){ var n=monthNote(c, L); return monthMain(c, L)+(n ? ' ('+n.charAt(0).toLowerCase()+n.slice(1)+')' : ''); }
   /* « Je ne sais pas encore » (or no answer): Essentiel, and a word on what Pro adds. */
   function proNote(c, L){
-    if(c.base!=='essentiel' || c.after!=='unsure' || !P.pro) return '';
-    return fmt(TXT[L].r_pro_note, {b:money(+P.pro.build||0,L), m:money(+P.pro.monthly||0,L)});
+    if(!c.plan) return '';
+    var total=TXT[L].annual+' · '+span([c.lo+c.monthly*12,c.hi+c.monthly*12],L);
+    if(c.plan==='essentiel' && c.after==='unsure') total+=' — '+fmt(TXT[L].r_pro_note,{b:money(P.pro.build,L),m:money(P.pro.monthly,L)});
+    return total;
   }
-  function packName(c, L){ return TXT[L]['p_'+c.base]; }
-  function packLabel(c, L){ var t=TXT[L]; return c.base==='seo' ? t.r_offer : t.r_pack; }
+  function packName(c,L){ return c.base==='custom' ? servicesText(L) : TXT[L]['p_'+c.base]; }
+  function description(c,t){
+    if(c.base!=='custom') return t['d_'+c.base];
+    var notes=[];
+    if(c.plan) notes.push(t['d_'+c.plan]);
+    if(svc('sites') && !isSEO() && (!isSite() || !c.plan)) notes.push(t.d_custom);
+    if(svc('auto')) notes.push(t.aiNote);
+    if(svc('home')) notes.push(t.homeNote);
+    if(isSEO() && !asksAfter() && A.existing!=='keep') notes.push(t.localNote);
+    if(c.items.some(function(it){return it.k==='seo_follow';})) notes.push(t.campaignNote);
+    return notes.join(' ');
+  }
+  function packLabel(c, L){ var t=TXT[L]; return c.base==='custom' ? t.l_services : c.base==='seo' ? t.r_offer : t.r_pack; }
   function itemLabel(it, L){
     var t=TXT[L];
     if(it.k==='needs_other') return it.x ? fmt(t.i_needs_other, {x:it.x}) : t.i_needs_other0;
@@ -629,7 +766,16 @@
     if(asks('3')) add('brand', t.l_brand);
     if(asks('4')){ add('existing', t.l_existing); if(siteUrl()) rows.push([t.l_url, siteUrl()]); }
     if(asks('5') && A.needs && A.needs.length) rows.push([isSite() ? t.l_needs : t.l_auto, needsText(L)]);
-    add('email', t.email_l); if(!svc('seo')) add('seo', t.seo_l);
+    path().forEach(function(s){
+      if(+s<7) return;
+      var q=Q[s],k=details[s];
+      if(answered(s)) rows.push([t['edit'+s],[].concat(A[q]).map(function(v){
+        return t[q+'_'+v]+(q==='devices'?(A['qty_'+v]?' × '+A['qty_'+v]:' ('+t.unknown+')'):'');
+      }).join(', ')]);
+      if(s==='10') add('visit',t.visit_l);
+      if(k && A[k] && (s!=='10'||A.visit==='visit')) rows.push([t[k],A[k]]);
+    });
+    if(asksAfter()){ add('email', t.email_l); if(!isSEO()) add('seo', t.seo_l); }
     if(asksAfter()){ add('after', t.after_l); if(A.after) add('domain', t.domain_l); }
     return rows;
   }
@@ -637,7 +783,7 @@
   function shortSummary(c, L){
     var t=TXT[L];
     var parts=[(A.services||[]).map(function(s){ return s==='sites' && A.type ? t['type_'+A.type] : t['services_'+s]; }).join(' + ')];
-    parts.push(c.base==='seo' ? packName(c,L) : t['i_pkg_'+c.base]);
+    if(c.base!=='custom') parts.push(c.base==='seo' ? packName(c,L) : t['i_pkg_'+c.base]);
     parts.push(buildText(c,L));
     if(c.monthly!=null) parts.push(monthMain(c,L));
     return t.sum+parts.join(', ');
@@ -757,6 +903,9 @@
     +'.lg-est-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}'
     +'.lg-est-err{margin:12px 0 0;font-size:14px;font-weight:600;color:#b8321c;}'
     +'.lg-est-url{margin-top:20px;}'
+    +'.lg-est-opt .lg-est-url:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:0 14px 12px;}'
+    +'.lg-est-opt .lg-est-url label{margin:0;font-size:13px;}'
+    +'.lg-est .lg-est-opt .lg-est-url input{width:125px;height:40px;font-size:16px;flex-shrink:0;}'
     +'.lg-est label.lg-est-l,.lg-est .lg-est-f label{display:block;margin:0 0 6px;font-family:"Sora",system-ui,sans-serif;font-weight:600;font-size:13.5px;}'
     +'.lg-est input[type=text],.lg-est input[type=email],.lg-est input[type=tel]{display:block;width:100%;min-width:0;height:50px;margin:0;padding:0 14px;font-family:"Instrument Sans",system-ui,sans-serif;font-size:15.5px;color:#151515;background:#faf8f2;border:1.5px solid #15151544;border-radius:10px;-webkit-appearance:none;appearance:none;}'
     +'.lg-est input[type=text]:focus,.lg-est input[type=email]:focus,.lg-est input[type=tel]:focus{outline:2px solid #2823EE;outline-offset:1px;border-color:transparent;}'
@@ -851,6 +1000,13 @@
     return '<button type="button" class="lg-est-tip lg-est-qm" data-tip="'+k+'" aria-expanded="false" aria-controls="'+boxId+'" aria-label="'+esc(TXT[L].tip+title)+'">?</button>'
       +'<div class="lg-est-tipbox lg-est-pop" id="'+boxId+'" aria-live="polite"></div>';
   }
+  function detailHTML(k,t,hidden){
+    var qty=k.startsWith('qty_');
+    return '<div id="detail-'+k+'" class="lg-est-url"'+(hidden?' hidden':'')+'>'
+      +'<label class="lg-est-l" for="field-'+k+'">'+esc(qty?t.count+' · '+t['devices_'+k.slice(4)]:t[k])+'</label>'
+      +'<input type="text" autocomplete="off" id="field-'+k+'" data-detail="'+k+'" '
+      +(qty?'inputmode="numeric" maxlength="3"':'maxlength="120"')+' value="'+esc(A[k]||'')+'" placeholder="'+esc(qty?t.unknown:t[k+'Hint']||'')+'"></div>';
+  }
   function optionHTML(q, o, L){
     var t=TXT[L], multi=!!LISTS[q], on=multi ? has(A[q], o.v) : A[q]===o.v, id='lg-est-'+q+'-'+o.v,
         title=t[q+'_'+o.v], sub=t[q+'_'+o.v+'_s'], svcRow=q==='services';
@@ -859,6 +1015,7 @@
       +(multi ? '<span class="lg-est-box" aria-hidden="true">'+CHECK+'</span>' : '<span class="lg-est-dot" aria-hidden="true"></span>')
       +(o.shape ? '<svg class="lg-est-shape" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+SHAPE[o.shape]+'</svg>' : '')
       +'<span class="lg-est-ot"><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span></label>';
+    if(q==='devices') h+=detailHTML('qty_'+o.v,t,!on);
     if(o.tips) h+= svcRow ? qmHTML(o.tips[0], id+'-tip', title, L) : tipsHTML(o.tips, id+'-tip', title, L);
     if(q==='needs' && o.v==='other')
       h+='<div class="lg-est-other" id="lg-est-otherbox"'+(on?'':' hidden')+'>'
@@ -886,17 +1043,19 @@
     h+='<h3 class="lg-est-q" id="lg-est-q" tabindex="-1">'+esc(s==='5' && !isSite() ? t.q5_auto : t['q'+s])+'</h3>';
     if(t['h'+s]) h+='<p class="lg-est-hint" id="lg-est-hint">'+esc(t['h'+s])+'</p>';
     if(s==='6'){                                                              // the SEO option goes when the SEO service is ticked,
-      h+=extraHTML(EXTRAS[0],L)+(svc('seo') ? '' : extraHTML(EXTRAS[1],L))   // « after the launch » with the SEO offer alone
+      h+=extraHTML(EXTRAS[0],L)+(isSEO() ? '' : extraHTML(EXTRAS[1],L))   // « after the launch » with the SEO offer alone
         +(asksAfter() ? extraHTML(EXTRAS[2],L) : ''); return h+'</div>';
     }
     h+='<div class="lg-est-opts" id="lg-est-grp" role="'+(multi?'group':'radiogroup')+'" aria-labelledby="lg-est-q" aria-describedby="lg-est-hint">'
-      +OPTS[s].map(function(o){ return optionHTML(q, o, L); }).join('')+'</div>';
+      +(s==='4' && !isSite()?seoSites.map(function(v){return {v:v};}):OPTS[s]).map(function(o){ return optionHTML(q, o, L); }).join('')+'</div>';
     if(REQUIRED[s]) h+='<div class="lg-est-alert" id="lg-est-req" role="alert" hidden></div>';
     if(s==='4') h+='<div class="lg-est-url" id="lg-est-urlbox"'+(hasSite()?'':' hidden')+'>'
       +'<label class="lg-est-l" for="lg-est-url">'+esc(t.url_l)+'</label>'
       +'<input id="lg-est-url" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="'+esc(t.url_ph)+'" value="'+esc(A.url||'')+'" aria-describedby="lg-est-url-help">'
       +'<p class="lg-est-help" id="lg-est-url-help">'+esc(t.url_help)+'</p>'
       +'<p class="lg-est-err" id="lg-est-urlerr" role="alert" hidden>'+esc(t.url_err)+'</p></div>';
+    if(s==='10') h+=extraHTML({q:'visit',v:VALID.visit},L);
+    if(details[s]) h+=detailHTML(details[s],t,s==='10' && A.visit!=='visit');
     return h+'</div>';
   }
   function capHTML(L){
@@ -926,17 +1085,17 @@
     return '<div class="lg-est-step lg-est-res" data-step="r">'
       +'<h3 class="lg-est-q" id="lg-est-q" tabindex="-1">'+esc(t['r_h_'+c.base])+'</h3>'
       +'<div class="lg-est-pack"><span class="lg-est-fl">'+esc(packLabel(c,L))+'</span><b class="lg-est-pn">'+esc(packName(c,L))+'</b>'
-      +'<p>'+esc(t['d_'+c.base])+'</p>'+(note ? '<p class="lg-est-pnote">'+esc(note)+'</p>' : '')+'</div>'
+      +'<p>'+esc(description(c,t))+'</p>'+(note ? '<p class="lg-est-pnote">'+esc(note)+'</p>' : '')+'</div>'
       +'<div class="lg-est-figs"><div class="lg-est-fig main"><span class="lg-est-fl">'+esc(t.r_build)+'</span><b class="lg-est-fv">'+esc(buildText(c,L))+'</b>'
       +(c.quote ? '<small>'+esc(t.r_quote_note)+'</small>' : '')+'</div>'
-      +'<div class="lg-est-fig"><span class="lg-est-fl">'+esc(t.r_month)+'</span><b class="lg-est-fv">'+esc(monthMain(c,L))+'</b>'
+      +'<div class="lg-est-fig"><span class="lg-est-fl">'+esc(!c.plan && c.quote ? t.possible : t.r_month)+'</span><b class="lg-est-fv">'+esc(monthMain(c,L))+'</b>'
       +(mn ? '<small>'+esc(mn)+'</small>' : '')+'</div></div>'
       +(c.items.length>1 ? '<div class="lg-est-items"><span class="lg-est-fl">'+esc(t.r_items)+'</span><ul>'
       +c.items.map(function(it){ return '<li><span>'+esc(itemLabel(it,L))+'</span><b>'+esc(amount(it,L))+'</b></li>'; }).join('')+'</ul></div>' : '')
       +'<p class="lg-est-disc">'+esc(t.disc)+'</p>'
       +'<div class="lg-review"><h4>'+(L==='nl'?'Je antwoorden':L==='fr'?'Vos réponses':'Your answers')+'</h4>'
       +answerRows(L).map(function(r){return '<p><b>'+esc(r[0])+'</b> · '+esc(r[1])+'</p>';}).join('')
-      +'<div class="lg-actions"><b>'+(L==='nl'?'Wijzigen':L==='fr'?'Modifier':'Edit')+'</b>'+path().map(function(n){return '<button type="button" class="lg-est-link" data-edit-step="'+n+'">'+esc((L==='nl'?['','Diensten','Project','Huisstijl','Bestaande site','Behoeften','Opties']:L==='fr'?['','Services','Projet','Identité','Site existant','Besoins','Options']:['','Services','Project','Brand','Existing site','Needs','Options'])[n])+'</button>';}).join('')
+      +'<div class="lg-actions"><b>'+(L==='nl'?'Wijzigen':L==='fr'?'Modifier':'Edit')+'</b>'+path().map(function(n){return '<button type="button" class="lg-est-link" data-edit-step="'+n+'">'+esc(t['edit'+n]||(L==='nl'?['','Diensten','Project','Huisstijl','Bestaande site','Behoeften','Opties']:L==='fr'?['','Services','Projet','Identité','Site existant','Besoins','Options']:['','Services','Project','Brand','Existing site','Needs','Options'])[n])+'</button>';}).join('')
       +'</div><button type="button" class="lg-est-btn" data-print-est>'+(L==='nl'?'Afdrukken of opslaan als pdf':L==='fr'?'Imprimer ou enregistrer en PDF':'Print or save as PDF')+'</button></div>'
       +'<div class="lg-est-cap" id="lg-est-cap">'+capHTML(L)+'</div>'
       +'<p class="lg-est-again"><button type="button" class="lg-est-link" data-est-restart>'+esc(t.restart)+'</button></p>'
@@ -945,7 +1104,7 @@
 
   /* A step that the answers no longer lead to, or one past an unanswered required question, falls back. */
   function fixStep(){
-    var p=path(), need = !answered('1') ? '1' : (svc('sites') && !A.type) ? '2' : null;
+    var p=path(), need=p.find(function(n){return REQUIRED[n]&&!answered(n);});
     if(STEP!=='r' && p.indexOf(STEP)<0) STEP=p[0];
     if(need && (STEP==='r' || p.indexOf(STEP)>p.indexOf(need))) STEP=need;
   }
@@ -973,7 +1132,8 @@
   }
   function paintNext(){
     var t=TXT[lang()];
-    btnNext.textContent = STEP==='6' ? t.see : (REQUIRED[STEP] || answered(STEP)) ? t.next : t.skip;
+    var provided=answered(STEP) || A[details[STEP]] || (STEP==='10' && A.visit);
+    btnNext.textContent = STEP!=='1' && STEP===path().slice(-1)[0] ? t.see : (REQUIRED[STEP] || provided) ? t.next : t.skip;
   }
   /* The required answer is missing: the message under the options (re-written, so that it is read out again). */
   function setReq(show){
@@ -1043,10 +1203,10 @@
       answers:{ services:(A.services||[]).slice(), type: svc('sites') ? A.type||null : null,
                 branding: asks('3') ? A.brand||null : null, existing: asks('4') ? A.existing||null : null, url: siteUrl()||null,
                 needs: asks('5') ? (A.needs||[]).slice() : [], needs_other: otherText()||null,
-                pro_email:A.email||null, seo: svc('seo') ? 'yes' : A.seo||null, after: ask ? A.after||null : null,
+                pro_email:ask ? A.email||null : null, seo: isSEO() ? 'yes' : ask ? A.seo||null : null, after: ask ? A.after||null : null,
                 domain: (ask && A.after) ? A.domain||null : null },
-      estimate:{ base:c.base, quote:c.quote, min: c.quote ? null : c.lo, max: c.quote ? null : c.hi, from:null, currency:'EUR', vat:'excl' },
-      monthly:{ option:c.after, quote:c.quote, min:c.monthly, max:c.monthly },
+      estimate:{ base:c.base, quote:c.quote, min:c.hi ? c.lo : null, max:c.hi||null, from:null, currency:'EUR', vat:'excl' },
+      monthly:{ option:c.after, quote:c.quote&&!c.plan, min:c.monthly, max:c.monthly },
       items: c.items.map(function(it){ return { key:it.k, label:itemLabel(it,L), amount:amount(it,L),
         min: it.r ? it.r[0] : null, max: it.r ? it.r[1] : null, partner: !!it.partner,
         quote: !!(it.onquote || it.inquote), call: !!it.call, yearly: it.yearly!==undefined ? it.yearly : null }; }),
@@ -1099,17 +1259,18 @@
      through ./?book=1 from anywhere else. */
   function toBooking(){
     var f=$('lg-est-form'); if(f) readCap(f);
-    var pre={ name:CAP.name, email:CAP.email, phone:CAP.phone, subject:shortSummary(compute(), lang()) };
+    var pre={ name:CAP.name, email:CAP.email, phone:CAP.phone, subject:shortSummary(compute(), lang()),
+      message:answerRows(lang()).map(function(row){return row.join(' — ');}).join('\n') };
     ev('estimator_to_booking');
     if(typeof window.lgToContact==='function'){ close('booking'); window.lgToContact(pre); return; }
-    var s=readStore(); s.v=2; s.a=A; s.step=STEP; s.book=pre; writeStore(s);
+    var s=readStore(); s.v=2; s.fourServices=true; s.a=A; s.step=STEP; s.book=pre; writeStore(s);
     close('booking');
     location.href=HOME+(lang()==='en'?'?book=1&lang=en':'?book=1')+'#contact';
   }
   function takeHandoff(){
     var s=readStore(); if(!s.book) return null;
     var b=s.book; delete s.book; writeStore(s);
-    return { name:String(b.name||''), email:String(b.email||''), phone:String(b.phone||''), subject:String(b.subject||'') };
+    return { name:String(b.name||''), email:String(b.email||''), phone:String(b.phone||''), subject:String(b.subject||''), message:String(b.message||'') };
   }
 
   /* ---------- open / close ---------- */
@@ -1136,8 +1297,13 @@
     body.addEventListener('change', function(e){
       var el=e.target; if((el.type!=='radio' && el.type!=='checkbox') || !el.name || el.name.indexOf('lg-est-')!==0) return;
       var q=el.name.slice(7), group=body.querySelectorAll('input[name="'+el.name+'"]');
+      var wasSite=isSite();
       if(LISTS[q]){ var list=[]; each(group, function(c){ if(c.checked) list.push(c.value); }); A[q]=list; }
       else A[q]=el.value;
+      if(wasSite!==isSite()) delete A.existing;
+      if(q==='devices') $('detail-qty_'+el.value).hidden=!el.checked;
+      if(q==='visit') $('detail-postcode').hidden=A.visit!=='visit';
+      if(q==='existing') paintProg();
       save();
       each(group, function(r){ var box=r.closest('.lg-est-opt,.lg-est-pill'); if(box) box.classList.toggle('on', r.checked); });
       if(REQUIRED[STEP] && Q[STEP]===q){ if(answered(STEP)) setReq(false); paintProg(); }   // the services and the project set how many steps follow
@@ -1151,6 +1317,11 @@
       paintNext();
     });
     body.addEventListener('input', function(e){
+      var key=e.target.dataset.detail;
+      if(key){
+        if(key.startsWith('qty_')) e.target.value=e.target.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,3);
+        A[key]=e.target.value.trim().slice(0,120); save(); paintNext();
+      }
       if(e.target.id==='lg-est-url'){ A.url=e.target.value.trim().slice(0,200); save(); $('lg-est-urlerr').hidden=true; }
       if(e.target.id==='lg-est-needs-text'){ A.needs_other=e.target.value.trim().slice(0,200); save(); }
       var f=e.target.form; if(f && f.id==='lg-est-form') readCap(f);
@@ -1182,11 +1353,20 @@
     new MutationObserver(function(){ if(OPEN) render(null, true); }).observe(root, {attributes:true, attributeFilter:['lang']});
     addEventListener('pagehide', function(){ if(OPEN && !SENT) ev('estimator_abandon', STEP==='r' ? 'result' : stepNo(), true); });
   }
-  /* service: « sites », « seo » or « auto » (data-estimator-service on a service page's button), ticked only on a fresh start. */
+  /* service: Explicit service shortcuts select the matching path. */
   function open(source, service){
     if(OPEN) return;
     build();
-    if(LISTS.services.indexOf(service)>=0 && !answered('1')){ A.services=[service]; STEP='1'; save(); }
+    if(service==='seo'){
+      delete A.existing;
+      A.type='seo'; service='sites';
+    } else if(service==='sites' && A.type==='seo') delete A.type;
+    if(LISTS.services.includes(service)){
+      var wasSite=isSite();
+      A.services=[service];
+      if(wasSite!==isSite()) delete A.existing;
+      STEP='1'; SENT=false; save();
+    }
     OPEN=true; USED=true; lastFocus=document.activeElement;
     ov.classList.remove('out'); ov.hidden=false; lock();
     ev('estimator_open', source || 'other');

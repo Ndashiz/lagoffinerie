@@ -43,7 +43,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const FILES = ['index.html', 'websites.html', 'digital-strategy.html', 'ai-automation.html'];
+export const FILES = ['index.html', 'websites.html', 'digital-strategy.html', 'ai-automation.html', 'home-automation.html'];
 const CHECK = process.argv.includes('--check');
 
 /* ---------- config.js, read the way the browser reads it ---------- */

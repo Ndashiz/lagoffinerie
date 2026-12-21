@@ -348,4 +348,25 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://lagoffinerie.be/nl/ai-automation.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lagoffinerie.be/fr/ai-automation.html"/>
   </url>
+  <url>
+    <loc>https://lagoffinerie.be/home-automation.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lagoffinerie.be/home-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lagoffinerie.be/fr/home-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://lagoffinerie.be/nl/home-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lagoffinerie.be/fr/home-automation.html"/>
+  </url>
+  <url>
+    <loc>https://lagoffinerie.be/nl/home-automation.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lagoffinerie.be/home-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lagoffinerie.be/fr/home-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://lagoffinerie.be/nl/home-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lagoffinerie.be/fr/home-automation.html"/>
+  </url>
+  <url>
+    <loc>https://lagoffinerie.be/fr/home-automation.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lagoffinerie.be/home-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lagoffinerie.be/fr/home-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://lagoffinerie.be/nl/home-automation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lagoffinerie.be/fr/home-automation.html"/>
+  </url>
 </urlset>

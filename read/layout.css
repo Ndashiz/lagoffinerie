@@ -138,3 +138,30 @@ output {
 .languages a[aria-current] {background:var(--ink);color:var(--paper)}
 .languages a:hover {text-decoration:underline}
 .languages a:focus-visible {outline-offset:-3px}
+.read-foot {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  padding-top: 32px;
+  gap: 24px;
+}
+.read-foot nav {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.read-foot a {
+  font-size: 14px;
+  font-weight: 500;
+  color: #393939;
+  text-decoration: none;
+}
+.read-foot a:is(:hover, :focus-visible) {
+  color: var(--blue);
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .read-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .read-foot nav:last-child { grid-column: 1 / -1; flex-direction: row; gap: 12px; }
+  .read-foot nav:last-child strong { width: 100%; }
+}

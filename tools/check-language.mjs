@@ -64,5 +64,6 @@ for (const [path,langs,expected] of [
   const page=navigate(path,langs,false,undefined,true);
   assert.equal(page.lang,expected);
   assert.equal(page.final,path);
+  assert.equal(page.select("nl").final,path.split("?")[0]+"?lang=nl");
 }
 console.log(cases.length+' routes, browser fallback, manual choices, 404s and redirect stability passed');

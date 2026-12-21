@@ -23,7 +23,7 @@
        goes into it and stays there; ×, Escape or any link closes it and focus goes back to the menu
        button; the page behind it does not scroll.
      · The bottom bar (.bottombar, each page's own Call · Work · Pricing · Contact) becomes a floating
-       dark dock. Its lit entry is the page's own (aria-current: Work on the work page) or, on the
+       light dock. Its lit entry is the page's own (aria-current: Work on the work page) or, on the
        home page, the section in view (#work, #pricing, #contact), followed as the page scrolls.
    Everything here speaks the page's language: it follows <html lang>, which every page's setLang() sets.
    Pages without a fixed bar (the 404, the legal pages) keep the menus and skip the floating. The 404 is
@@ -33,18 +33,9 @@
    ========================================================= */
 (function(){
   var SVC=[
-    {href:'websites.html', shape:'<rect x="2" y="2" width="20" height="20" rx="5" fill="#2823EE"/>',
-     nl:['Websites en apps','Websites, tools op maat, hosting en huisstijl.'],
-     en:['Websites & apps','Sites, tailor-made tools, hosting and visual identity.'],
-     fr:['Sites web & applications','Sites, outils sur mesure, hébergement et identité visuelle.']},
-    {href:'digital-strategy.html', shape:'<path d="M12 2 L23 21 L1 21 Z" fill="#EDAF2F"/>',
-     nl:['Digitale strategie (SEO en GEO)','Word gevonden op Google en vermeld door AI.'],
-     en:['Digital strategy (SEO & GEO)','Get found on Google, and cited by AI assistants.'],
-     fr:['Stratégie digitale (SEO & GEO)','Être trouvé sur Google, et cité par les assistants IA.']},
-    {href:'ai-automation.html', shape:'<circle cx="12" cy="12" r="10" fill="#E2452C"/>',
-     nl:['AI-automatisering','Je website werkt samen met je tools en doet de administratie.'],
-     en:['AI automation','Your site talks to your tools and does the admin.'],
-     fr:['Automatisation IA',"Votre site parle à vos outils et fait l'administratif."]}
+    {"href": "websites.html", "shape": "<rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\" fill=\"#2823EE\"/>", "fr": ["Sites web et SEO", "Sites vitrines, applications et référencement."], "en": ["Websites and SEO", "Websites, apps and SEO."], "nl": ["Websites en SEO", "Websites, apps en SEO."]},
+    {"href": "ai-automation.html", "shape": "<circle cx=\"12\" cy=\"12\" r=\"10\" fill=\"#E2452C\"/>", "fr": ["IA et automatisation","E-mails, quiz et connexion de vos outils."], "en": ["AI and automation","Emails, quizzes and connected tools."], "nl": ["AI en automatisering","E-mails, quizzen en gekoppelde tools."]},
+    {"href": "home-automation.html", "shape": "<path d=\"M2 11 12 2 22 11V22H2Z\" fill=\"#faf8f2\" stroke=\"#151515\" stroke-width=\"2\"/><path d=\"M9 22V13H15V22\" fill=\"#2823ee\"/>", "fr": ["Domotique", "Pilotez vos équipements à distance."], "en": ["Smart home", "Control your equipment remotely."], "nl": ["Domotica", "Bedien je toestellen op afstand."]}
   ];
   /* the phone bar and its menu */
   var T={
@@ -111,13 +102,19 @@
   +  'html.floated .topnav .nrow{height:56px;padding:0 8px 0 14px;}'
   +  'html.floated .topnav .nmb{background:transparent;border-color:rgba(250,248,242,.22);color:#faf8f2;}'
   /* the dock: the page's bottom bar, floating 12 px from the edges (above the home indicator where there is one) */
-  +  'html .bottombar{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));height:62px;gap:4px;padding:6px;border:0;border-radius:22px;background:rgba(21,21,21,.9);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(250,248,242,.1),0 18px 36px -12px rgba(21,21,21,.5);}'
-  +  'html .bottombar a{min-width:0;border-radius:16px;gap:3px;font-family:"Sora",sans-serif;font-weight:600;font-size:10.5px;line-height:1.2;white-space:nowrap;color:rgba(250,248,242,.66);transition:background-color .2s ease,color .2s ease;}'
-  +  'html .bottombar a svg{width:20px;height:20px;flex:none;}'
-  +  'html .bottombar a:hover,html .bottombar a:active{color:#fff;}'
-  +  'html .bottombar a[aria-current]{color:#fff;background:rgba(250,248,242,.1);}'
-  +  'html .bottombar a[aria-current] svg{stroke:#EDAF2F;}'
-  +  'html .bottombar a:focus-visible{outline:2px solid #EDAF2F;outline-offset:-2px;border-radius:16px;}'
+  +  'html .bottombar{left:10px;right:10px;max-width:510px;margin-inline:auto;bottom:max(12px,env(safe-area-inset-bottom));box-sizing:border-box;height:66px;gap:2px;padding:5px;border:1.5px solid #151515;border-radius:26px;background:#faf8f2;box-shadow:0 3px 0 #151515,0 10px 24px #15151529;}'
+  +  'html .bottombar a{--accent:#2823ee;--fg:#fff;min-width:0;flex:1 1 0;border-radius:20px;gap:4px;font:600 clamp(10px,2.8vw,12px)/1.2 "Sora",sans-serif;white-space:nowrap;color:#272727;transition:background-color .17s,color .17s,transform .17s;-webkit-tap-highlight-color:transparent;}'
+  +  'html .bottombar a:nth-child(2){--accent:#edaf2f;--fg:#151515;flex-grow:1.27;}'
+  +  'html .bottombar a:nth-child(3){--accent:#e2452c;--fg:#090909;}'
+  +  'html .bottombar a svg{width:21px;height:21px;flex:none;stroke-width:1.85;transition:transform .18s ease;}'
+  +  'html .bottombar a[aria-current]{background:color-mix(in srgb,var(--accent) 17%,white);color:#151515;}'
+  +  'html .bottombar a[aria-current] svg{stroke:color-mix(in srgb,var(--accent) 76%,black);}'
+  +  '@media(hover:hover){html .bottombar a:hover{color:var(--fg);background:var(--accent);}html .bottombar a:hover svg{stroke:currentColor;transform:translateY(-1px) scale(1.08);}}'
+  +  'html .bottombar a:is(:active,:focus-visible,.pressed){color:var(--fg);background:var(--accent);}'
+  +  'html .bottombar a:is(:active,:focus-visible,.pressed) svg{stroke:currentColor;}'
+  +  'html .bottombar a:is(:active,.pressed){transform:scale(.96);transition-duration:0s;}'
+  +  'html .bottombar a:focus-visible{outline:2px solid #151515;outline-offset:1px;}'
+  +  '@media(prefers-reduced-motion:reduce){html .bottombar a,html .bottombar a svg{transform:none!important;transition:none!important;}}'
   +  'html.ndock body{padding-bottom:calc(max(12px,env(safe-area-inset-bottom)) + 74px);}'
   +'}'
   +'@media(max-width:330px){html .topnav .logo-txt{display:none;}}'
@@ -183,7 +180,7 @@
     loading=true;
     var href=el.getAttribute('href'), from=el.getAttribute('data-estimator')||'nav', svc=el.getAttribute('data-estimator-service');
     (window.LG_CONFIG ? Promise.resolve() : loadScript(files+'config.js'))
-      .then(function(){ return window.LGEstimator ? null : loadScript(files+'estimator.js?v=254'); })
+      .then(function(){ return window.LGEstimator ? null : loadScript(files+'estimator.js?v=af9b491f3e'); })
       .then(function(){ if(!window.LGEstimator) throw new Error('estimator'); window.LGEstimator.open(from, svc); })
       .catch(function(){ loading=false; location.href=href || ((base||'./')+'#pricing'); });
   });
@@ -233,7 +230,7 @@
     pricing: path(/#pricing$/, home+'#pricing'),
     faq: path(/#faq$/, home+'#faq'),
     quote: (quote && quote.getAttribute('href')) || home+'#pricing',
-    book: onHome ? '#contact' : home+'#contact'
+    book: onHome ? '#contact' : home+'?book=1#contact'
   };
 
   var short=null;
@@ -284,7 +281,7 @@
   });
 
   var isOpen=false;
-  var focusables=function(){ return sheet.querySelectorAll('a[href],button'); };
+  var focusables=function(){ return [...sheet.querySelectorAll('a[href],button')].filter(el=>el.getClientRects().length); };
   var openSheet=function(){
     if(isOpen) return; isOpen=true;
     /* the page stays where it is behind the sheet; where the window has a scroll bar, its width is kept so nothing shifts */
@@ -337,6 +334,21 @@
   var dock=document.querySelector('.bottombar');
   if(dock){
     root.classList.add('ndock');
+    // Touch browsers can defer :active while deciding whether the gesture is a scroll.
+    var pressed;
+    function releaseDock(){
+      if(pressed) pressed.classList.remove('pressed');
+      pressed=null;
+    }
+    dock.addEventListener('pointerdown',function(e){
+      if(e.pointerType==='mouse' || !e.isPrimary) return;
+      releaseDock();
+      pressed=e.target.closest('a');
+      if(pressed) pressed.classList.add('pressed');
+    });
+    ['pointerup','pointercancel','blur','pagehide'].forEach(function(event){
+      window.addEventListener(event,releaseDock);
+    });
     /* an entry follows the section its #link points to, or the one named by data-section (Work on the home page, whose link leads to work.html) */
     var sid=function(a){ var h=a.getAttribute('href')||''; return a.getAttribute('data-section') || (h.charAt(0)==='#' ? h.slice(1) : ''); };
     var tabs=[].filter.call(dock.querySelectorAll('a'), function(a){ var id=sid(a); return id && document.getElementById(id); });

@@ -1,9 +1,9 @@
 # Project estimator: the Jarvis side
 
-The site part is live in `estimator.js` (body **contract v3**: the result is one of the three packages, Essentiel,
-Pro or Sur mesure, see *Changes from v2* below). This is what Jarvis has to add so that every estimate becomes a
-prospect on the « La Goffinerie » page. Until it does, the site already works: Jarvis answers 404, and FormSubmit
-carries Simon's copy and the visitor's auto-reply (see *Fallback* below).
+The local three-service estimator extends contract v3. Verify that Jarvis accepts the new service,
+site choices and item keys before deployment. The existing `text.answers` and `text.mail` include
+the relevant workflow, equipment, quantities, visit preference and optional details. Do not send
+these to the events endpoint.
 
 ## The questions (for reading the answers)
 
@@ -15,12 +15,17 @@ on screen is its rank in the visitor's path (the statistics use that number, see
 | 1 | De quoi avez-vous besoin ? (several) | always, required | `services` |
 | 2 | Quel projet ? | `sites` ticked, required | `type` |
 | 3 | Votre identité visuelle | `sites` + `website`, optional | `branding` |
-| 4 | Avez-vous déjà un site ? (+ its link) | `sites` + `website`, `seo` or `auto`; optional | `existing`, `url` |
-| 5 | Que doit faire votre site pour vous ? / Que voulez-vous automatiser ? (several, with « Autre ») | `sites` + `website`, or `auto`; optional | `needs`, `needs_other` |
-| 6 | Quelques options (the SEO row is hidden when `seo` is ticked; « Après la mise en ligne », and the domain name with it, is hidden for the SEO offer alone, see below) | always, optional | `pro_email`, `seo`, `after`, `domain` |
+| 4 | Existing site and link | Website or SEO | `existing`, `url` |
+| 5 | Website needs | Website | `needs`, `needs_other` |
+| 6 | Launch options | Website or explicitly requested new site / rebuild | `pro_email`, `seo`, `after`, `domain` |
+| 7 | Tasks and software | AI and automation, at least one task | `text.answers` |
+| 8 | Equipment and optional quantities | Home, at least one device type | `text.answers` |
+| 9 | Controls and models | Home | `text.answers` |
+| 10 | Routines, assistance, optional postcode for visits | Home | `text.answers` |
+| 11 | Search basics, campaign or both, target area | SEO, required choice | `text.answers` |
+| 12 | Audience and workflow | Application or tool | `text.answers` |
 
-Paths: `sites` + website 1 → 2 → 3 → 4 → 5 → 6; `sites` + app or tool 1 → 2 → 6; `seo` 1 → 4 → 6;
-`auto` 1 → 4 → 5 → 6. With several services, the steps add up, each asked once, in id order.
+The path follows 1 → 2 → 3 → 4 → 5 → 12 → 7 → 11 → 8 → 9 → 10 → 6, skipping irrelevant steps.
 
 Same rules as the leads (`docs/17-goffinerie-tracking.md`): public route, CORS **simple request** (the body is JSON
 sent as `Content-Type: text/plain`, never a preflight), no cookie, origin `https://lagoffinerie.be`.
@@ -34,52 +39,35 @@ are required by the form). Body:
 |---|---|---|
 | `v` | `3` | contract version (see *Changes from v2*) |
 | `s` | string | the tab's random session id (same as the events), never stored with an IP |
-| `l` | `"fr"` \| `"en"` | the site language: the prospect e-mail goes out in it |
+| `l` | `"fr"` \| `"en"` \| `"nl"` | the site language: the prospect e-mail goes out in it |
 | `ts` | ISO string | browser time |
 | `k` | `1` or absent | Simon's own devices (`?crew=goffinerie`, localhost): mark as test |
 | `name`, `email` | string | required (≤ 120 / 160 chars); `name` is « Votre nom ou nom d'entreprise », so it can be a company |
 | `phone` | string \| null | optional |
-| `answers.services` | array of `sites` \| `seo` \| `auto` | at least one, in this order, no duplicates |
-| `answers.type` | `website` \| `app` \| `tool` \| null | the project type; set when `sites` is ticked, else null |
+| `answers.services` | array of `sites` \| `auto` \| `home` | at least one, in this order, no duplicates |
+| `answers.type` | `website` \| `seo` \| `app` \| `tool` \| null | the project type; set when `sites` is ticked, else null |
 | `answers.branding` | `have` \| `refresh` \| `scratch` \| null | `sites` + `website` only |
-| `answers.existing` | `none` \| `rebuild` \| `improve` \| null | when step 4 is asked (`sites` + `website`, `seo` or `auto`) |
-| `answers.url` | string \| null | the current site, as typed (`www.x.be`), only with `rebuild` / `improve` (≤ 200 chars) |
-| `answers.needs` | array of `presentation` \| `connected` \| `automation` \| `other` | when step 5 is asked (`sites` + `website`, or `auto`), else `[]`; may be empty (optional step) |
+| `answers.existing` | `none` \| `rebuild` \| `improve` \| `keep` \| `replace` \| `local` \| `newsite` \| null | when step 4 is asked |
+| `answers.url` | string \| null | the current site, as typed (`www.x.be`), only with `rebuild` / `improve` / `keep` / `replace` (≤ 200 chars) |
+| `answers.needs` | array of `presentation` \| `connected` \| `automation` \| `other` | when step 5 is asked (`sites` + `website`), else `[]`; may be empty (optional step) |
 | `answers.needs_other` | string \| null | the free text of « Autre » (≤ 200 chars), only when `other` is in `needs` and the text is not empty |
 | `answers.pro_email` | `yes` \| `no` \| `have` \| null | |
-| `answers.seo` | `yes` \| `no` \| null | `yes` whenever the `seo` service is ticked (the option is then hidden) |
+| `answers.seo` | `yes` \| `no` \| null | `yes` when the web project type is `seo` or an ongoing campaign was requested |
 | `answers.after` | `hosting` \| `full` \| `unsure` \| null | « Juste l'hébergement et le nom de domaine » (→ Essentiel), « Surveillance et maintenance » (→ Pro), « Je ne sais pas encore »; null when not answered or not asked (the SEO offer alone) |
 | `answers.domain` | `have` \| `reserve` \| null | only when `after` is answered |
-| `estimate` | `{ base, quote, min, max, from, currency:"EUR", vat:"excl" }` | `base`: the package, `essentiel` \| `pro` \| `custom` (« Sur mesure »), or `seo` for the SEO offer alone (see below). `quote` is true for `custom` only: `min`/`max` are then null, never an amount. Otherwise `min`/`max` = the package build + the add-ons (equal when no add-on is a range). `from` is always null (kept for compatibility) |
-| `monthly` | `{ option, quote, min, max }` | `option` = `after` (`unsure` when not answered, `none` when not asked); `quote` true for `custom`; `min` = `max` = the package's monthly price, which the site shows as « environ » / « about » (Essentiel: hosting and domain name only; Pro: plus monitoring and maintenance); both null for `custom` and `seo` |
+| `estimate` | `{base, quote, min, max, from, currency, vat}` | Known one-off subtotal or null. With `quote:true` additional work is pending. |
+| `monthly` | `{option, quote, min, max}` | A known plan retains its monthly amount even in a mixed project. |
 | `items[]` | `{ key, label, amount, min, max, partner, quote, call, yearly }` | the line items shown on screen, already labelled in `l`, the package first; `quote` true for « sur devis » and « dans le devis » lines, `call` true for « à voir à l'appel » (the « Autre » need) |
 | `text` | `{ package, build, monthly, note, answers:[[label,value]…], summary, disclaimer, mail }` | ready-made copy in `l` (see §3); `package` is the package name (« Essentiel », « Pro », « Sur mesure » / « Custom », or the SEO offer's name); `note` is the word on Pro shown with Essentiel when `after` is `unsure` or not answered, else null; `answers` starts with the services |
-| `bookUrl` | string | `https://lagoffinerie.be/?book=1#contact` (English) or `https://lagoffinerie.be/fr/?book=1#contact` (French): leads to the contact form of the home page, in the visitor's language |
+| `bookUrl` | string | Localized booking link for English, French or Dutch. |
 
-Item keys:
+A fixed website uses `pkg_essentiel` or `pkg_pro`. Website add-ons include `branding_refresh`,
+`branding_scratch`, `pro_email` and `domain_reserve`. Custom items include `application`, `custom_tool`,
+`website_connected`, `website_automation`, `existing_improve`, `needs_other`, `ai_automation` and `home`.
 
-- the package: `pkg_essentiel`, `pkg_pro` (`min` = `max` = its build price), `pkg_custom` (`quote`, « sur devis »);
-- with `pkg_custom`, the reasons for it, each `quote` with the amount « dans le devis » / « in the quote »:
-  `ai_automation`, `application`, `custom_tool`, `website_connected`, `website_automation`, `existing_improve`
-  (new features on the current site), and `needs_other` (« Autre : … », `call`, « à voir à l'appel »);
-- the add-ons: `branding_refresh`, `branding_scratch` (`partner`, « chiffré séparément »), `seo_google` (« Bases du
-  référencement et fiche Google », the SEO option or the `seo` service; for `base: "seo"` it is the offer itself),
-  `seo_follow` (« Accompagnement suivi (contenus, GEO) », on quote, `seo` service only), `pro_email`;
-- `domain_reserve`: informational, `yearly` = the domain's yearly cost, amount « compris dans le mensuel » / « included
-  in the monthly fee » with a package, « environ … par an » with `custom`.
-
-How the site picks the package (for reading the figures, not to recompute them):
-
-- **`custom`** (« Sur mesure », on quote, no price shown) when any of these is true: `services` includes `auto`;
-  `type` is `app` or `tool`; for a website, `needs` includes `connected`, `automation` or `other`, or `existing` is
-  `improve` (« Oui, à améliorer »: features added to an existing site).
-- **`essentiel`** or **`pro`** otherwise, for a website to present the business (optionally with SEO): `pro` when
-  `after` is `full`, else `essentiel` (`hosting`, `unsure` or not answered; with `unsure` or no answer, the result adds
-  the word on Pro, `text.note`). `seo` alone also gets a package when `existing` is `none` or `rebuild`.
-- **`seo`**: `seo` alone (no `sites`, no `auto`) on a current site (`existing` is `improve` or not answered): the
-  `seo_google` range on its own, no package, no monthly part; `after` and `domain` are not asked.
-- build = the package build + the add-ons ticked (SEO, brand refresh, pro e-mail; the partner designer is quoted
-  separately); with the `seo` service ticked, `seo_follow` on quote is added.
+Basic SEO is part of a new website. For SEO on an existing site, `keep` qualifies for `seo_google`. Only `newsite` or `replace` explicitly requests a website
+when no website build has been selected. With no confirmed website, `local` requires a quote.
+A campaign adds `seo_follow`. A campaign alone omits the basic package.
 
 The amounts come from `config.js` on the site; Jarvis must **store what it received**, not recompute it.
 Validate like the leads: lengths, e-mail shape, enums above (each array entry too, `services` not empty),

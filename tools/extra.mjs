@@ -43,7 +43,7 @@ function write(lang, slug, title, desc, content, type = "Article") {
         inLanguage: lang,
         ...(type === "Service"
           ? {
-              areaServed: slug === "liege" ? "Liège" : "Bruxelles",
+              areaServed: "BE",
               provider: {
                 "@type": "ProfessionalService",
                 name: "La Goffinerie",
@@ -63,14 +63,18 @@ function write(lang, slug, title, desc, content, type = "Article") {
       },
     ],
   };
-  const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><script src="/language.js?v=254"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+  const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><script src="/language.js?v=7983a34433"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · La Goffinerie</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url}">${alt}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${base}/assets/og.png">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/read/layout.css?v=252"><script type="application/ld+json">${JSON.stringify(data)}</script></head>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/read/layout.css?v=3a16a20501"><script type="application/ld+json">${JSON.stringify(data)}</script></head>
 <body><header><a class="brand" href="${home}"><img width="34" height="34" src="/favicon.svg" alt="">La Goffinerie</a><nav><span class="languages">${languages}</span> <a href="${home}#contact">Contact ↗</a></nav></header>
 <main><p class="label">${fr ? "Belgique" : nl ? "België" : "Belgium"} / ${type === "CreativeWork" ? (fr ? "Réalisations" : nl ? "Projecten" : "Work") : type === "Article" ? (fr ? "Conseils" : nl ? "Gidsen" : "Guides") : "La Goffinerie"}</p><h1>${esc(title)}</h1><p class="intro">${esc(desc)}</p>${content}
 <a class="primary" href="${contact}">${quote} →</a></main>
-<footer><a href="${home}">${back}</a><a href="${home}work.html">${fr ? "Réalisations" : nl ? "Projecten" : "Work"}</a><a href="/read/${lang}/guide.html">${fr ? "Conseils" : nl ? "Gidsen" : "Guides"}</a><a href="${home}donnees-personnelles.html">${fr ? "Vie privée" : "Privacy"}</a><a href="${home}mentions-legales.html">${fr ? "Mentions légales" : nl ? "Wettelijke vermeldingen" : "Legal"}</a></footer></body></html>\n`;
+<footer class="read-foot">
+ <nav><strong>La Goffinerie</strong><a href="${home}">${back}</a><a href="${home}work.html">${fr ? "Réalisations" : nl ? "Projecten" : "Work"}</a><a href="/read/${lang}/guide.html">${fr ? "Tester mon site" : nl ? "Mijn site testen" : "Check my site"}</a></nav>
+ <nav><strong>${nl?"Diensten":"Services"}</strong><a href="${home}websites.html">${fr?"Sites web et SEO":nl?"Websites en SEO":"Websites and SEO"}</a><a href="${home}ai-automation.html">${fr?"IA et automatisation":nl?"AI en automatisering":"AI and automation"}</a><a href="${home}home-automation.html">${fr?"Domotique":nl?"Domotica":"Smart home"}</a></nav>
+ <nav><strong>${fr?"Informations légales":nl?"Juridisch en privacy":"Legal and privacy"}</strong><a href="${home}mentions-legales.html">${fr?"Mentions légales":nl?"Wettelijke vermeldingen":"Legal notice"}</a><a href="${home}donnees-personnelles.html">${fr?"Vie privée":"Privacy"}</a><a href="${home}cookies.html#choices">${fr?"Gérer les cookies":nl?"Cookie-instellingen":"Cookie settings"}</a></nav>
+</footer></body></html>\n`;
   urls.push(url);
   save(path.slice(1), html.replace(/[ ]+$/gm, ""));
 }
@@ -161,25 +165,20 @@ for (const lang of ["fr", "en", "nl"]) {
       "CreativeWork",
     );
   }
-  for (const city of ["Bruxelles", "Liège"]) {
-    const b = city === "Bruxelles",
-      en = b ? "Brussels" : city;
-    write(
-      lang,
-      b ? "bruxelles" : "liege",
-      nl ? "Webdesign in "+(b?"Brussel":"Luik") : f ? "Création de sites web à " + city : "Web design in " + en,
-      nl ? (b ? "Werk je in het Nederlands en het Frans? Klanten moeten in hun eigen taal de juiste dienst vinden en je kunnen contacteren." : "Werk je tussen Luik en Hoei? Laat klanten vóór hun offerteaanvraag zien waar je actief bent.") : f
-        ? b
-          ? "Vous travaillez en français et en néerlandais ? Vos clients doivent trouver le bon service et vous joindre dans leur langue."
-          : "Vous vous déplacez entre Liège et Huy ? Aidez le client à vérifier votre zone d’intervention avant de demander un devis."
-        : b
-          ? "Working in both French and Dutch? Customers need to find the right service and reach you in their language."
-          : "Covering Liège and Huy? Help customers check your service area before requesting a quote.",
-      `<h2>${nl ? "Een praktisch voorbeeld" : f ? "Un exemple concret" : "A practical example"}</h2><p>${nl ? (b ? "Voor een Brusselse praktijk maak ik aparte pagina’s per taal, met een routebeschrijving voor het openbaar vervoer en een formulier dat de taal van de aanvraag onthoudt. Wie van taal wisselt, blijft op dezelfde pagina." : "Voor een vakman vermeld ik de gemeenten waar hij werkt, voeg ik een mobiele belknop toe en vraag ik de postcode om verplaatsingen te plannen. Voor Bravo Reno richtte ik de lokale SEO op Hoei en omstreken.") : f ? (b ? "Pour un cabinet bruxellois, je propose des pages distinctes par langue, un accès clair en transports en commun et un formulaire qui conserve la langue de la demande. Le changement de langue garde la page consultée." : "Pour un artisan, je propose une liste des communes desservies, un bouton d’appel sur mobile et un champ code postal pour préparer les déplacements. Pour Bravo Reno, le travail de référencement local a ciblé Huy et ses environs.") : b ? "For a Brussels practice I would build separate pages per language, add transit directions and preserve the chosen language with every enquiry. Switching languages keeps visitors on the same page." : "For a tradesperson I would list covered towns, add a mobile call button and ask for the postcode to plan visits. For Bravo Reno, local search work focused on Huy and nearby towns."}</p>
- <h2>${nl ? "Wat bereid je voor op ons gesprek?" : f ? "Que préparer pour notre appel ?" : "What to bring to our call"}</h2><p>${nl ? (b ? "Je werktalen, de diensten per taal en de route naar je praktijk." : "De gemeenten waar je werkt, de verplaatsingsvoorwaarden en twee voorbeelden van opdrachten die je mag publiceren.") : f ? (b ? "Vos langues de travail, les services disponibles dans chaque langue et les indications pour accéder à vos locaux." : "Les communes couvertes, vos conditions de déplacement et deux exemples de chantiers que vous pouvez publier.") : b ? "Your working languages, the services available in each and directions to your premises." : "The towns you cover, travel terms and two examples of jobs you have permission to publish."}</p>
- <a href="${r}bravoreno.html">Bravo Reno →</a> · <a href="${home}#pricing">${nl ? "Tarieven" : f ? "Tarifs" : "Pricing"}</a>`,
-      "Service",
-    );
+  const national = nl ? "Webdesign in heel België" : f ? "Création de sites web dans toute la Belgique" : "Web design across Belgium";
+  write(lang, "belgium", national,
+    nl ? "Ik bouw websites voor zelfstandigen en kmo’s in heel België. Je kiest in welke talen je klanten wilt bereiken."
+      : f ? "Je crée des sites pour les indépendants et les PME partout en Belgique. Vous choisissez les langues adaptées à votre clientèle."
+      : "I build websites for freelancers and small businesses throughout Belgium. You choose the languages your customers need.",
+    `<h2>${nl ? "Eén website, meerdere talen" : f ? "Un site, plusieurs langues" : "One website, multiple languages"}</h2>
+    <p>${nl ? "Een klant bekijkt een dienst in het Frans en schakelt over naar het Nederlands. Dezelfde dienst blijft in beeld en het contactformulier volgt de taalkeuze." : f ? "Un client consulte une prestation en français et passe au néerlandais. Il reste sur la même page et retrouve le formulaire de contact dans la langue choisie." : "A visitor reading about a service in French can switch to Dutch and stay on the same page. The contact form follows their language choice."}</p>
+    <h2>${nl ? "Waar werk je?" : f ? "Où intervenez-vous ?" : "Where do you work?"}</h2>
+    <p>${nl ? "Werk je bij klanten thuis? Ik vermeld je werkgebied en voeg een veld voor de postcode toe aan je offerteformulier. Zo kun je de verplaatsing meteen inschatten." : f ? "Vous vous déplacez chez vos clients ? J’indique votre zone d’intervention et j’ajoute un champ « code postal » au formulaire de devis pour vous aider à prévoir le trajet." : "If you visit customers, I show your service area and add a postcode field to your quote form so you can plan the trip."}</p>
+    <a href="${home}websites.html">${nl ? "Websites en SEO" : f ? "Sites web et SEO" : "Websites and SEO"} →</a> · <a href="${home}#pricing">${nl ? "Tarieven" : f ? "Tarifs" : "Pricing"}</a>`, "Service");
+  // Keep old inbound links working without indexing duplicate pages.
+  for (const legacy of ["bruxelles", "liege"]) {
+    const target = r + "belgium.html";
+    save(`read/${lang}/${legacy}.html`, `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><title>${national}</title><link rel="canonical" href="${base}${target}"><meta http-equiv="refresh" content="0;url=${target}"></head><body><a href="${target}">${national}</a></body></html>\n`);
   }
   write(
     lang,
@@ -193,7 +192,7 @@ for (const lang of ["fr", "en", "nl"]) {
     `<div id="checks">${(nl ? ["Ik zie meteen wat de zaak doet en waar.","Ik kan bellen zonder het nummer over te typen.","Ik vind de tarieven of zie hoe ik een offerte aanvraag.","Na een testbericht ontvangt de zaak de aanvraag en ziet de klant een bevestiging."] : f ? ["Dès le premier écran, je comprends le métier et la zone desservie.", "Je peux appeler sans recopier le numéro.", "Le tarif ou la façon de demander un devis est facile à trouver.", "Après un message de test, je reçois la demande et le client voit une confirmation."] : ["The first screen tells me what the business does and where.", "I can call without copying a number.", "I can find prices or see how to get a quote.", "After a test message the business receives the enquiry and the customer sees confirmation."]).map((t) => '<label><input type="checkbox"> ' + t + "</label>").join("")}<output aria-live="polite">0 / 4</output></div>
  <script>const box=document.querySelector('#checks');function tally(){box.querySelector('output').value=box.querySelectorAll(':checked').length+' / 4'}box.onchange=tally;tally()</script>
  <p>${nl ? "Begin met het eerste punt dat je niet hebt aangevinkt. Gaat een aanvraag verloren? Controleer elke stap van het formulier tot de mailbox vóór je meer uitgeeft aan advertenties." : f ? "Commencez par le premier point non coché. Si une demande se perd, testez chaque étape du formulaire jusqu’à la boîte de réception avant de dépenser davantage en publicité." : "Start with the first unchecked point. If an enquiry disappears, trace the form submission through to the inbox before increasing your ad spend."}</p>
- <h2>${nl ? "Volgende stappen" : f ? "Pour aller plus loin" : "Next steps"}</h2><p><a href="${r}bruxelles.html">${nl?"Brussel":"Bruxelles"}</a> · <a href="${r}liege.html">${nl?"Luik":"Liège"}</a> · <a href="${home}ai-automation.html#roi">${nl ? "Bereken je tijdwinst" : f ? "Calculer le temps valorisé" : "Value your time"}</a></p>
+ <h2>${nl ? "Volgende stappen" : f ? "Pour aller plus loin" : "Next steps"}</h2><p><a href="${r}belgium.html">${national}</a> · <a href="${home}ai-automation.html#roi">${nl ? "Bereken je tijdwinst" : f ? "Calculer le temps valorisé" : "Value your time"}</a></p>
  <a href="${home}?audit=1#contact">${nl ? "Bespreek het resultaat in een gratis gesprek" : f ? "Faire le point pendant l’appel gratuit" : "Discuss the results on a free call"} →</a>`,
   );
 }

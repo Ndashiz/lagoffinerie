@@ -45,12 +45,12 @@ import { render as renderPrices, report, escAttr, escText, decode, plainText } f
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://lagoffinerie.be/';
-const PAGES = ['index.html', 'work.html', 'about.html', 'websites.html', 'digital-strategy.html', 'ai-automation.html',
+const PAGES = ['index.html', 'work.html', 'about.html', 'websites.html', 'digital-strategy.html', 'ai-automation.html',  'home-automation.html',
   'mentions-legales.html', 'cgu.html', 'donnees-personnelles.html', 'cookies.html'];
 const CHECK = process.argv.includes('--check');
 /* aria-labels written in the markup and translated only by code at run time (index.html's carousel, nav.js). */
 const ARIA = {
-  'Language': 'Langue', 'Mobile navigation': 'Navigation mobile', 'Our three services': 'Nos trois services',
+  'Language': 'Langue', 'Mobile navigation': 'Navigation mobile', 'Our four services': 'Nos quatre services',
   'Work': 'Réalisations', 'Projects': 'Projets', 'Previous project': 'Projet précédent', 'Next project': 'Projet suivant'
 };
 
@@ -125,7 +125,7 @@ const PAGE_LINK = /^(?:\.\/?)?(?:[\w-]+\.html)?(?:[?#].*)?$/;
 const dutch = JSON.parse(fs.readFileSync(path.join(ROOT,'tools/nl.json'),'utf8'));
 function build(file, src, problems, L='fr') {
   const nl=L==='nl';
-  const labels=nl?{'Language':'Taal','Mobile navigation':'Mobiele navigatie','Our three services':'Onze drie diensten','Work':'Projecten','Projects':'Projecten','Previous project':'Vorig project','Next project':'Volgend project'}:ARIA;
+  const labels=nl?{'Language':'Taal','Mobile navigation':'Mobiele navigatie','Our four services':'Onze vier diensten','Work':'Projecten','Projects':'Projecten','Previous project':'Vorig project','Next project':'Volgend project'}:ARIA;
   if (nl && src.includes('<div class="legal" data-lang="en">')) {
     const body = fs.readFileSync(path.join(ROOT, 'tools', file.replace('.html','-nl.html.tpl')), 'utf8');
     src = src.replace(/<div class="legal" data-lang="en">[\s\S]*?<\/div>/,
@@ -233,6 +233,8 @@ function build(file, src, problems, L='fr') {
         q.name = plainText(FR['q' + n]);
         q.acceptedAnswer.text = plainText(FR['a' + n]);
       }
+    } else if (type === 'ProfessionalService' && FR.desc) {
+      data.description = FR.desc;
     } else if (type === 'Service') {
       for (const [f, k] of [['name', 'ld_name'], ['serviceType', 'ld_type'], ['description', 'ld_desc']]) {
         if (typeof FR[k] === 'string') data[f] = FR[k]; else problem(`Service: FR.${k} is missing (its ${f} in French)`);
@@ -246,8 +248,7 @@ function build(file, src, problems, L='fr') {
   });
 
   if (nl) {
-    out = out.replaceAll('>Bruxelles</a>', '>Brussel</a>').replaceAll('>Liège</a>', '>Luik</a>')
-      .replace(/<meta property="og:image:alt" content="[^"]*">/, () => `<meta property="og:image:alt" content="${escAttr(FR.og_title || FR.title)}">`);
+    out = out.replace(/<meta property="og:image:alt" content="[^"]*">/, () => `<meta property="og:image:alt" content="${escAttr(FR.og_title || FR.title)}">`);
   }
   // 5. Render localized prices after inserting the translated keys.
   const r = renderPrices(L+'/' + file, out);
