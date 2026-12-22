@@ -30,6 +30,18 @@ commit message). A commit that changes no page (docs, tools) takes no version nu
 4. Both tools with `--check` must pass before the commit.
 5. Once the push is live: `node tools/indexnow.mjs <the pages that changed>` (Bing).
 
+## The look follows the brand guidelines
+
+[`docs/charte-graphique.md`](docs/charte-graphique.md) is the brand reference, in French: the logo and its
+files (`assets/brand/`), the colours and what each one is for, the type styles, borders and shadows, the
+components and their classes, the writing rules, the use in video. Read it before any change to how a page
+looks or reads, and before making an image or a video for La Goffinerie.
+
+- Reuse the colours, type styles and classes it lists; do not add a hue, a font or a new kind of shadow.
+- The code in production wins: a change to a colour, a font, a component or the logo updates the guidelines
+  **in the same commit**.
+- Never redraw or recolour the logo: take the inline SVG or a file of `assets/brand/`.
+
 ## `llms.txt` must follow the site
 
 `llms.txt` (<https://lagoffinerie.be/llms.txt>) is the summary of the site that AI assistants read: who
