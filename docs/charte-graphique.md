@@ -196,6 +196,7 @@ Trois familles, chargées depuis Google Fonts.
 | Bouton (`.btn`) | 1 px `--ink` à 18 % | 10 px | `0 1px 2px rgba(21,21,21,.06)` |
 | Bouton principal (`.btn.primary`) | 1 px `--blue` | 10 px | `0 1px 2px rgba(21,21,21,.2), 0 10px 24px -10px rgba(40,35,238,.65)` |
 | Panneau illustré (`.mart`) | 2 px `--ink` | 20 px | `8px 8px 0 var(--yellow)` |
+| Film d'accueil (`.film`) | 2 px `--ink`, puis un cadre de 10 px bleu, rouge et jaune | 26 px | `8px 8px 0 var(--ink)` |
 | Portrait (`.avatar`) | 2 px `--ink` | 20 px | `6px 6px 0 var(--red)` |
 | Forfait (`.pk`) | 1 px `--ink` à 10 % | 28 px | `0 1px 2px rgba(21,21,21,.04), 0 24px 48px -30px rgba(21,21,21,.25)` |
 | Carte du formulaire (`.ccard`) | 1 px `--ink` à 10 % | 22 px | `0 1px 2px rgba(21,21,21,.04), 0 28px 56px -32px rgba(21,21,21,.35)` |
@@ -248,6 +249,7 @@ Les styles sont dans `index.html`. Reprendre ces classes plutôt que d'en écrir
 | Bouton | `.btn`, `.btn.primary` | Plat, fine bordure, ombre douce. Le bouton principal est bleu, une seule fois par écran. Libellé à l'infinitif. Jamais rouge ni jaune. |
 | Surtitre | `.kick` | Deux à quatre mots au-dessus d'un titre, sans point final. Trait rouge par défaut ; sur l'accueil, il prend la couleur du service affiché. |
 | Titre d'accueil | `.hero h1 .rot b`, `.u` | Le service dans un bloc bleu ou rouge, texte blanc ; fin de phrase soulignée d'un trait dessiné. Jamais de bloc jaune. |
+| Film d'accueil | `.film`, `.film-btn` | Le film de présentation, dans la langue de la page. Il tourne sans le son, s'arrête hors de l'écran et avec « Mettre en pause ». Le bouton le relance du début avec la voix et les commandes du navigateur. Immobile avec `prefers-reduced-motion`. |
 | Carte | `.card`, `.card .tag` | Blanche, bordure `--ink` de 2 px. Une étiquette facultative, un titre court, une ou deux phrases. Pas d'ombre floue, pas de bordure colorée sur un seul côté. |
 | Puce et badge | `.chip`, `.pk-badge` | Deux à cinq mots. Un seul badge jaune par vue. |
 | Formulaire | `.ccard`, `.lform`, `.frow` | Une étiquette au-dessus de chaque champ, un exemple en texte d'aide, « (facultatif) » sur les champs non requis. Bouton bleu pleine largeur. Une note dit qui répond et sous quel délai. |

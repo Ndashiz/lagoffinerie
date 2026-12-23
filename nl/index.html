@@ -160,6 +160,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
+     LA GOFFINERIE v2.61 — The promo film replaces the hero illustration, one film per language, framed in the logo's three colours.
      LA GOFFINERIE v2.60 — First person where « we » meant Simon alone (services label, case studies).
      LA GOFFINERIE v2.59 — Services label for screen readers: no count, first person.
      LA GOFFINERIE v2.58 — Contact confirmation status and signature.
@@ -383,11 +384,6 @@
   .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;}
   .hero .note{margin-top:16px;font-size:14px;color:var(--ink-2);}
   /* The logo answers: the shape of the service's colour grows and takes its pictogram, the other two fade. */
-  .hillu{display:block;width:clamp(170px,18vw,230px);height:auto;aspect-ratio:300/270;overflow:visible;isolation:isolate;}
-  .hillu .s-shape{mix-blend-mode:multiply;opacity:.5;transform-box:fill-box;transform-origin:center;transition:opacity .5s ease,transform .6s cubic-bezier(.34,1.56,.64,1);}
-  .hero[data-svc="sites"] .s-sq,.hero[data-svc="ai"] .s-ci{opacity:1;transform:scale(1.12);}
-  .hillu .s-icon{opacity:0;transition:opacity .35s ease;}
-  .hero[data-svc="sites"] .i-code,.hero[data-svc="ai"] .i-spark{opacity:1;transition-delay:.15s;}
   /* The list answers too: each service carries the shape of the drawing; the current one opens with its description,
      and a thin bar of its colour fills during its 3.5 s. Hovering a line shows that service and holds the turn. */
   .hrow{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr) 16px;column-gap:14px;align-items:center;padding:11px 16px;border:1px solid transparent;border-radius:14px;color:var(--ink-2);text-decoration:none;transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease,color .35s ease,padding .35s ease;}
@@ -417,7 +413,6 @@
     .hvis{grid-row:2;grid-column:1;}
     .hsvc{grid-row:2;grid-column:2;display:grid;align-self:center;}
     .hleft{grid-row:3;grid-column:1/-1;}
-    .hillu{width:120px;}
     .hrow{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(6px);transition:none;}
     .hrow.on{visibility:visible;opacity:1;transform:none;transition:opacity .22s ease,transform .22s ease;}
     .hrow .harr{display:none;}
@@ -967,7 +962,7 @@
   @media (prefers-reduced-motion: reduce){
     .hgrid > *{opacity:1;animation:none;}
     .hero h1 .u svg path{stroke-dashoffset:0;animation:none;}
-    .hero h1 .rot b,.hillu .s-shape,.hillu .s-icon,.hrow,.hrow *,.hbg i,.hero .kick::before,.hero h1 .u svg path{transition:none;}
+    .hero h1 .rot b,.hrow,.hrow *,.hbg i,.hero .kick::before,.hero h1 .u svg path{transition:none;}
     .hero.turning .hrow.on .hbar::after{animation:none;}
     .fq p{animation:none;}
     .rv.kick::before{transform:none;transition:none;}
@@ -1020,7 +1015,7 @@
     .hero h1 .rot b{white-space:normal;}
     .hero h1 .u{white-space:normal;text-wrap:balance;}
     .hero .sub{font-size:16.5px;}
-    .hgrid{grid-template-columns:96px minmax(0,1fr);column-gap:12px;row-gap:20px;} .hillu{width:96px;}
+    .hgrid{grid-template-columns:96px minmax(0,1fr);column-gap:12px;row-gap:20px;}
     .hrow,.hrow.on{padding:12px 14px 13px;} .hrow b,.hrow.on b{font-size:14.5px;} .hrow .hd{font-size:13px;} .hrow .hbar{left:14px;right:14px;}
     .ctas{gap:12px;margin-top:26px;}
     .ctas .btn,form button.btn{width:100%;justify-content:center;}
@@ -1089,8 +1084,8 @@
 :focus-visible{outline:3px solid #2521d6;outline-offset:4px;box-shadow:0 0 0 4px white}
 </style>
 <link rel="stylesheet" href="/enhance.css?v=253">
-<link rel="stylesheet" href="/studio.css">
-<link rel="stylesheet" href="/offers.css?v=b54da626ff">
+<link rel="stylesheet" href="/studio.css?v=d221b10508">
+<link rel="stylesheet" href="/offers.css?v=2af01eab1d">
 </head>
 <body>
 <!-- ================= INTRO : apparition 3D du logo ================= -->
@@ -1285,65 +1280,12 @@
         <div class="kick" data-i18n="hero_kick">Onafhankelijke studio · België</div>
         <h1 data-i18n="hero_h1"><span class="vh">Websites en apps · AI en automatisering · Domotica op jouw maat.</span><span aria-hidden="true"><span class="rot"><b class="on" data-svc="sites">Websites en apps</b><b data-svc="ai">AI en automatisering</b><b data-svc="home">Domotica</b></span><br><span class="u">op jouw maat.<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M4 10 Q 75 2, 150 8 T 296 6"/></svg></span></span></h1>
       </div>
-      <div class="hvis"><svg class="house-art" viewBox="0 0 600 490" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-<defs><pattern id="homeDots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#151515" opacity=".26"/></pattern><pattern id="slats" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#2823ee"/><path d="M0 10H12" stroke="#fff" stroke-width="2"/></pattern></defs>
-<rect x="59" y="46" width="480" height="395" fill="url(#homeDots)"/>
-<g fill="none" stroke="#151515" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="426" cy="208" r="141" fill="#edaf2f"/><path stroke-width="2.5" stroke-dasharray="6 10" d="M133 413C-68 273 232 26 415 45S653 420 385 437"/>
-<path fill="#151515" d="M116 222 281 88 458 222V399H116Z"/><path fill="#fffdf8" d="M106 211 277 72 448 211V389H106Z"/>
-<path d="M76 220 277 52 480 220 460 244 277 91 96 244Z" fill="#e2452c"/>
-<path d="M63 390H483"/><rect x="149" y="220" width="116" height="127" rx="6" fill="#ecebff"/><path d="M207 220V347M149 283H265M143 348H271"/>
-<rect class="shutter" x="149" y="220" width="116" height="60" fill="url(#slats)"/>
-<path d="M306 389V224H401V389Z" fill="#2823ee"/><circle cx="380" cy="308" r="6" fill="#fff"/>
-<path d="M242 166Q277 135 312 166M255 179Q277 159 299 179"/><circle cx="277" cy="191" r="5" fill="#151515"/>
-<g transform="rotate(8 459 293)"><rect x="401" y="226" width="131" height="147" rx="20" fill="#151515"/><rect x="395" y="219" width="131" height="147" rx="20" fill="white"/><circle cx="460" cy="284" r="45" fill="#faf8f2"/><path d="M429 300A35 35 0 1 1 490 301" stroke="#e2452c" stroke-width="6"/><path class="dial" d="M460 284 484 263" stroke-width="6"/><circle cx="460" cy="284" r="6" fill="#151515"/><path d="M439 343H482"/></g>
-<g transform="rotate(-10 114 310)"><rect x="43" y="275" width="102" height="93" rx="18" fill="#2823ee"/><path d="M67 309H120V341H67ZM78 310V340M89 310V340M100 310V340M111 310V340M75 299V294M92 299V294M109 299V294" stroke="#fff"/></g>
-<path d="M120 59V95M102 77H138M524 104V136M508 120H540M322 421V451M307 436H337"/></g></svg>
-<svg viewBox="0 0 600 490" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="studio-art">
-<defs>
-<pattern id="dots-art" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#151515" opacity=".27"/></pattern>
-<pattern id="lines-art" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#151515" stroke-width="2.7"/></pattern>
-<clipPath id="window-art"><rect x="134" y="156" width="308" height="159" rx="8"/></clipPath>
-</defs>
-<rect x="59" y="51" width="484" height="391" fill="url(#dots-art)"/>
-<g stroke="#151515" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M81 282C-15 225 33 115 148 105S300 6 416 61 624 282 506 377 276 483 192 381" stroke-dasharray="6 10" stroke-width="2.6"/>
-<circle cx="432" cy="224" r="123" fill="#edaf2f"/>
-<path d="M153 229L273 413H33Z" fill="url(#lines-art)"/>
-<g transform="rotate(-6 283 234)">
-<rect x="113" y="102" width="354" height="277" rx="19" fill="#151515"/>
-<rect x="105" y="92" width="354" height="277" rx="19" fill="#fffdf8"/>
-<path d="M106 134H458"/>
-<g stroke-width="2.4"><circle cx="127" cy="113" r="6" fill="#e2452c"/><circle cx="147" cy="113" r="6" fill="#edaf2f"/><circle cx="167" cy="113" r="6" fill="#2823ee"/></g>
-<path d="M356 113H434" stroke-width="5"/>
-<g clip-path="url(#window-art)" stroke="none"><rect x="134" y="156" width="308" height="159" fill="#fffdf8"/><svg class="hillu" x="195" y="161" width="172" height="148" stroke="none" viewBox="0 0 300 270" aria-hidden="true">
-          <path class="s-shape s-tri" d="M150 8 L264 204 L36 204 Z" fill="#EDAF2F"/>
-          <rect class="s-shape s-sq" x="34" y="98" width="150" height="150" rx="36" fill="#2823EE"/>
-          <circle class="s-shape s-ci" cx="222" cy="186" r="70" fill="#E2452C"/>
-          <g class="s-icon i-code" transform="translate(109 173) scale(1.12)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M-16 -16 L-32 0 L-16 16"/><path d="M16 -16 L32 0 L16 16"/><path d="M7 -22 L-7 22"/></g>
-          <g class="s-icon i-spark" transform="translate(222 186) scale(1.12)" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"><path d="M-4 -26 C-2 -10 4 -4 20 -2 C4 0 -2 6 -4 22 C-6 6 -12 0 -28 -2 C-12 -4 -6 -10 -4 -26 Z"/><path d="M20 -26 C21 -20 23 -18 29 -17 C23 -16 21 -14 20 -8 C19 -14 17 -16 11 -17 C17 -18 19 -20 20 -26 Z" stroke-width="3.5"/></g>
-          <g class="s-icon i-flow" transform="translate(150 150) scale(1.12)" fill="none" stroke="#151515" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="-27" y="-19" width="17" height="17" rx="4"/><path d="M-1 -11H18V8m-8-7 8 8 8-8"/><rect x="9" y="15" width="18" height="12" rx="3"/><path d="M0 21H-19V8m-7 7 7-7 7 7"/></g>
-        </svg></g>
-<rect x="134" y="156" width="308" height="159" rx="8" stroke-width="2.8"/>
-<path d="M136 337H240M136 349H199" stroke-width="5"/>
-<rect x="364" y="329" width="75" height="21" rx="10.5" fill="#2823ee" stroke-width="2.5"/>
-</g>
-<g class="letter-art" transform="rotate(12 460 110)">
-<rect x="393" y="62" width="145" height="102" rx="13" fill="#151515"/>
-<rect x="388" y="56" width="145" height="102" rx="13" fill="#e2452c"/>
-<path d="M393 151L444 105M528 151L477 105"/>
-<path d="M390 65L452 112Q460 119 469 112L531 65" fill="#e2452c"/>
-<circle cx="524" cy="60" r="27" fill="#fffdf8"/><path d="M513 60L521 68L536 51" stroke-width="5"/>
-</g>
-<g transform="translate(52 247) rotate(-12)">
-<rect x="4" y="6" width="108" height="93" rx="18" fill="#151515"/><rect width="108" height="93" rx="18" fill="#2823ee"/><path d="M35 32L19 47L35 61M73 32L89 47L73 61M60 26L48 67" stroke="#fff" stroke-width="6"/>
-</g>
-<g class="cursor-art"><path d="M375 313L480 364L439 376L465 417L441 430L417 387L389 419Z" fill="#151515"/><path d="M370 307L475 358L434 370L460 411L436 424L412 381L384 413Z" fill="#fffdf8"/><path d="M349 308L330 302M357 291L347 273M381 287L390 267" stroke-width="5"/></g>
-<path d="M87 49Q88 83 119 85Q88 88 87 121Q84 88 54 85Q84 83 87 49Z" fill="#edaf2f"/>
-<path d="M539 309Q541 346 571 348Q541 350 539 385Q536 350 506 348Q536 346 539 309Z" fill="#2823ee"/>
-<path d="M288 29V54M276 41H300M202 417V442M190 429H214"/>
-</g></svg>
-</div>
+      <div class="hvis">
+        <figure class="film">
+          <video muted loop playsinline preload="none" width="1280" height="720" poster="/assets/film-nl.jpg" src="/assets/film-nl.mp4" aria-label="La Goffinerie, de film"><track kind="captions" srclang="nl" label="Nederlands" src="/assets/film-nl.vtt"></video>
+          <button type="button" class="film-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#151515"/><path d="M9.5 7.2v9.6l7.6-4.8Z" fill="#faf8f2"/></svg><span data-i18n="clip">Bekijk met geluid · 1 min</span></button>
+        </figure>
+      </div>
       <div class="hleft">
         <p class="sub" data-i18n="hero_sub">Ik ben Simon. Ik bouw websites en AI-tools, automatiseer je taken en verbind je woning.</p>
         <div class="ctas">
@@ -1748,7 +1690,7 @@
 const FR = {
   "brandAlt": "Bravo Reno sur ordinateur",
   "phoneAlt": "Bravo Reno sur mobile",
-  "clip": "Voir la vidéo · 1 min",
+  "clip": "Voir avec le son · 1 min",
   "closeFilm": "Fermer",
   "demoCaption": "Exemple fictif. Une demande de devis envoyée depuis un site devient une fiche à rappeler dans le CRM. Le client conserve le code et ses accès.",
   "guideLink": "Tester mon site en quatre questions →",
@@ -2599,7 +2541,7 @@ function heroRot(){
   };
   const turn=()=>{
     clearInterval(heroRot.t); hero.classList.remove('turning');
-    if(RM || heroRot.paused || heroRot.held || document.hidden) return;
+    if(RM || heroRot.paused || heroRot.held || heroRot.sound || document.hidden) return;
     void hero.offsetWidth; hero.classList.add('turning');
     heroRot.t=setInterval(()=>show((i+1)%ws.length, true), 3500);
   };
@@ -2614,7 +2556,7 @@ function heroRot(){
   toggle.addEventListener('click',()=>{
     heroRot.paused=!heroRot.paused; toggle.setAttribute('aria-pressed',String(heroRot.paused));
     toggle.textContent=heroRot.paused?(LANG==='nl'?'Animatie hervatten':LANG==='fr'?'Reprendre l’animation':'Resume animation'):(LANG==='nl'?'Animatie pauzeren':LANG==='fr'?'Mettre en pause':'Pause animation');
-    heroRot.turn();
+    heroRot.turn(); if(heroRot.film) heroRot.film();
   });
   const list=hero.querySelector('.hsvc');
   rs.forEach(r=>{
@@ -2628,6 +2570,41 @@ function heroRot(){
   document.addEventListener('visibilitychange', ()=>heroRot.turn());
 }
 heroRot();
+
+/* The film in the hero. It plays silently in a loop, from the frame its poster shows, once the page has loaded and the
+   logo intro has left; it stops out of view, in a hidden tab and with « Pause animation ». With prefers-reduced-motion
+   or data saving it stays on its poster and nothing is downloaded. The button (or a click on the picture) starts it
+   again from the beginning with its sound and the browser's controls; the title stops turning meanwhile. */
+(function(){
+  const box=document.querySelector('.film'); if(!box) return;
+  const v=box.querySelector('video'), b=box.querySelector('.film-btn'), POSTER=3.6;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
+  let sound=false, ended=false, ready=false, seen=false;
+  const preview=()=>{
+    if(sound || ended) return;
+    if(ready && seen && !still && !heroRot.paused && !document.hidden) v.play().catch(()=>{}); else v.pause();
+  };
+  const sync=()=>{ const on=sound && !v.paused; if(on!==!!heroRot.sound){ heroRot.sound=on; heroRot.turn(); } };
+  const start=()=>{
+    sound=true; ended=false; box.classList.add('sound');
+    v.muted=false; v.loop=false; v.controls=true; v.currentTime=0;
+    v.play().catch(()=>{}); sync(); v.focus({preventScroll:true});   // sync: no « play » event when the silent film was already running
+  };
+  b.addEventListener('click', start);
+  v.addEventListener('click', ()=>{ if(!sound) start(); });
+  v.addEventListener('loadedmetadata', ()=>{ if(!sound) v.currentTime=POSTER; }, {once:true});
+  v.addEventListener('play', sync); v.addEventListener('pause', sync);
+  v.addEventListener('ended', ()=>{                          // the closing card stays, the button comes back
+    const back=document.activeElement===v; sound=false; ended=true; v.controls=false; box.classList.remove('sound'); sync();
+    if(back) b.focus({preventScroll:true});
+  });
+  heroRot.film=()=>{ if(heroRot.paused) v.pause(); else preview(); };
+  new IntersectionObserver(es=>{ seen=es[es.length-1].isIntersecting;
+    if(sound && !seen && document.pictureInPictureElement!==v) v.pause(); preview(); }, {threshold:.25}).observe(box);
+  document.addEventListener('visibilitychange', preview);
+  const go=()=>{ if(document.documentElement.classList.contains('lg-ready')){ ready=true; preview(); } else setTimeout(go, 200); };
+  if(document.readyState==='complete') go(); else addEventListener('load', go);
+})();
 </script>
 <script src="../nav.js?v=0307d7233d" defer></script>
 <script src="../site-state.js?v=254" defer></script>

@@ -50,7 +50,7 @@ const PAGES = ['index.html', 'work.html', 'about.html', 'websites.html', 'digita
 const CHECK = process.argv.includes('--check');
 /* aria-labels written in the markup and translated only by code at run time (index.html's carousel, nav.js). */
 const ARIA = {
-  'Language': 'Langue', 'Mobile navigation': 'Navigation mobile', 'My services': 'Mes services',
+  'Language': 'Langue', 'Mobile navigation': 'Navigation mobile', 'My services': 'Mes services', 'La Goffinerie, the film': 'La Goffinerie, le film',
   'Work': 'Réalisations', 'Projects': 'Projets', 'Previous project': 'Projet précédent', 'Next project': 'Projet suivant'
 };
 
@@ -125,7 +125,7 @@ const PAGE_LINK = /^(?:\.\/?)?(?:[\w-]+\.html)?(?:[?#].*)?$/;
 const dutch = JSON.parse(fs.readFileSync(path.join(ROOT,'tools/nl.json'),'utf8'));
 function build(file, src, problems, L='fr') {
   const nl=L==='nl';
-  const labels=nl?{'Language':'Taal','Mobile navigation':'Mobiele navigatie','My services':'Mijn diensten','Work':'Projecten','Projects':'Projecten','Previous project':'Vorig project','Next project':'Volgend project'}:ARIA;
+  const labels=nl?{'Language':'Taal','Mobile navigation':'Mobiele navigatie','My services':'Mijn diensten','La Goffinerie, the film':'La Goffinerie, de film','Work':'Projecten','Projects':'Projecten','Previous project':'Vorig project','Next project':'Volgend project'}:ARIA;
   if (nl && src.includes('<div class="legal" data-lang="en">')) {
     const body = fs.readFileSync(path.join(ROOT, 'tools', file.replace('.html','-nl.html.tpl')), 'utf8');
     src = src.replace(/<div class="legal" data-lang="en">[\s\S]*?<\/div>/,
@@ -253,7 +253,8 @@ function build(file, src, problems, L='fr') {
   // 5. Render localized prices after inserting the translated keys.
   const r = renderPrices(L+'/' + file, out);
   for (const [msg, lines] of r.problems) problems.set(msg, lines);
-  return { out: r.out.replaceAll('/read/en/', '/read/'+L+'/').replaceAll('/assets/intro-en.mp4','/assets/intro-'+L+'.mp4'), missing: [...missing] };
+  return { out: r.out.replaceAll('/read/en/', '/read/'+L+'/').replace(/\/assets\/film-en\.(mp4|jpg|vtt)/g, '/assets/film-'+L+'.$1')
+    .replace('srclang="en" label="English"', `srclang="${L}" label="${nl ? 'Nederlands' : 'Français'}"`), missing: [...missing] };
 }
 
 /* The hreflang links, right after the canonical one, the same on both versions. */

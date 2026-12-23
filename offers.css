@@ -1,10 +1,5 @@
 /* Three services share the original paper, ink and primary colours. */
-.hero .hvis{position:relative}
 .house-art{display:block;width:100%;height:auto;overflow:visible}
-.hero .house-art{position:absolute;inset:0;opacity:0;transform:translateY(12px)}
-.hero .house-art,.hero .studio-art{transition:opacity .28s,transform .45s}
-.hero[data-svc=home] .house-art{opacity:1;transform:none}
-.hero[data-svc=home] .studio-art{opacity:0;transform:translateY(-8px)}
 .hero[data-svc=home]{--hc:#151515;background:radial-gradient(ellipse at 75% 45%,#edaf2f2a,transparent 58%),var(--paper)}
 .hero h1 .rot b[data-svc=home]{background:#151515;color:#faf8f2}
 .house-art .shutter{transform-origin:149px 220px;transform:scaleY(.28)}
@@ -12,11 +7,6 @@
 .demo .house-art :is(.dial,.shutter){transition:transform .65s ease}
 .demo.away .shutter{transform:scaleY(2.1)}
 .demo.away .dial{transform:rotate(-94deg)}
-.hero[data-svc=home] .shutter{animation:rollDown 2.8s .25s both}
-.hero[data-svc=home] .dial{animation:turnDial 2.8s .25s both}
-@keyframes rollDown{40%,75%{transform:scaleY(1.95)}}
-@keyframes turnDial{40%,75%{transform:rotate(-94deg)}}
-.hero:has(#rotation[aria-pressed=true]) .house-art *{animation-play-state:paused}
 @media(min-width:761px){
  .hero .hsvc{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
  .hero .hsvc .hrow{padding-inline:clamp(10px,1.35vw,22px);grid-template-columns:22px 1fr 16px;column-gap:9px}
@@ -56,7 +46,7 @@
  .hero .ctas .btn{font-size:clamp(12px,3.3vw,14px);padding-inline:10px}
 }
 @media(prefers-reduced-motion:reduce){
- .hero .house-art,.hero .studio-art,.house-art *{animation:none!important;transition:none!important}
+ .house-art *{animation:none!important;transition:none!important}
 }
 
 /* Home Assistant setup */
