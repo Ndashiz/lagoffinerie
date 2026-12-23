@@ -18,17 +18,36 @@ commit message). A commit that changes no page (docs, tools) takes no version nu
 - The older clones under `~/Documents/` (`lagoffinerie`, `lagoffinerie-git`, `lagoffinerie-wt/`) are stale
   and their git commands hang on iCloud: never work in them.
 - No build step and no dependencies: Node (for `tools/`) and a static server are enough.
-- Preview: `python3 -m http.server 8244` at the root, then <http://localhost:8244/> (French under `/fr/`).
+- Preview: `python3 -m http.server 8244` at the root, then <http://localhost:8244/> (French under `/fr/`, Dutch under `/nl/`).
   On localhost, CORS errors towards `jarvis.ndashiz.be` in the console are expected, and visits are not counted.
-- Check a change in the browser, in English and in French, at desktop width and at 390 px, before saying it works.
+- Check a change in the browser, in English, in French and in Dutch, at desktop width and at 390 px, before saying
+  it works.
+
+## Three languages, and where each text is written
+
+Every text exists in English (at the root), in French (`/fr/`) and in Dutch (`/nl/`). The pages of `fr/`, `nl/` and
+`read/` are generated: never edit them by hand, edit their source.
+
+| Text | Source |
+|---|---|
+| English | the page at the root |
+| French | the `FR` dictionary in that same page |
+| Dutch | `tools/nl.json`, one block per page |
+| Body of `cgu.html` and `donnees-personnelles.html` | English and French: the two `data-lang` blocks of the page; Dutch: `tools/*-nl.html.tpl` |
+| `404.html` | the page itself, which holds the three languages |
+| Articles, local pages and case studies (`read/`) | `tools/extra.mjs`, in the three languages |
+| `aria-label`s without a dictionary key | the two label lists in `tools/build-fr.mjs` (French and Dutch) |
+| Text written at run time | the scripts themselves (`nav.js`, `estimator.js`, `offers.js`, `consent.js`, `site-state.js`) |
 
 ## After any change to a page, in this order
 
 1. `node tools/prerender-prices.mjs`: the prices of `config.js` into the pages, and into `llms.txt`.
-2. `node tools/build-fr.mjs`: writes `fr/*.html`, the hreflang links and `sitemap.xml`. Never edit `fr/` by hand.
-3. **Bring `tools/llms.txt.tpl` up to date** (next section).
-4. Both tools with `--check` must pass before the commit.
-5. Once the push is live: `node tools/indexnow.mjs <the pages that changed>` (Bing).
+2. `node tools/build-fr.mjs`: writes `fr/*.html` and `nl/*.html`, the hreflang links and `sitemap.xml`.
+3. `node tools/extra.mjs`: writes `read/` and `extra-sitemap.xml`.
+4. **Bring `tools/llms.txt.tpl` up to date** (see « `llms.txt` must follow the site »), then run step 1 again.
+5. Before the commit, these five must pass: the three tools above with `--check`, `node tools/check-pages.mjs`
+   (links, languages, structured data) and `node tools/check-language.mjs` (language detection).
+6. Once the push is live: `node tools/indexnow.mjs <the pages that changed>` (Bing).
 
 ## The look follows the brand guidelines
 
@@ -64,6 +83,7 @@ worse than none, because the assistants repeat it as fact.
 ## Other traps
 
 - Every price lives in `config.js`; never type an amount in the HTML.
-- Every `<img>` has an English `alt` and a French one under `data-i18n-alt` in the page's `FR` dictionary.
+- Every `<img>` has an English `alt`, and its `data-i18n-alt` key has a French text in the page's `FR` dictionary and a
+  Dutch one in `tools/nl.json`.
 - The IndexNow key file at the root (`<key>.txt`) stays published; deleting it breaks every ping.
 - Anything that changes what the site measures or stores goes into `cookies.html` first.

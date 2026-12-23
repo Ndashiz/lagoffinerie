@@ -160,6 +160,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* =========================================================
+     LA GOFFINERIE v2.59 — Services label for screen readers: no count, first person.
      LA GOFFINERIE v2.58 — Contact confirmation status and signature.
      LA GOFFINERIE v2.57 — Contact draft transfer, call options and booking date checks.
      LA GOFFINERIE v2.56 — Three services across Belgium, including home automation. Updated navigation, pricing and contact.
@@ -1351,7 +1352,7 @@
         <p class="note" data-i18n="hero_note">Premier échange gratuit · Prix fixé par écrit avant de commencer</p>
         <button type="button" id="rotation" hidden data-i18n="pauseHero">Mettre en pause</button>
       </div>
-      <nav id="services" class="hsvc" aria-label="Nos quatre services">
+      <nav id="services" class="hsvc" aria-label="Mes services">
         <a class="hrow" data-svc="sites" href="websites.html" data-track="hero_card"><svg class="hm" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#2823EE"/></svg><b data-i18n="hc1_t">Sites web et SEO</b><svg class="harr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hdw"><span class="hd" data-i18n="hc1_d">Un site vitrine dès <span data-price="ess">700 €</span>, avec le SEO pensé dès le départ.</span></span><i class="hbar" aria-hidden="true"></i></a>
         <a class="hrow" data-svc="ai" href="ai-automation.html" data-track="hero_card"><svg class="hm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#E2452C"/></svg><b data-i18n="hc2_t">IA et automatisation</b><svg class="harr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hdw"><span class="hd" data-i18n="hc2_d">Résumer vos e-mails, créer des quiz ou relier vos outils.</span></span><i class="hbar" aria-hidden="true"></i></a>
         <a class="hrow" data-svc="home" href="home-automation.html" data-track="hero_card"><svg class="hm" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 2 22 11V22H2Z" fill="#faf8f2" stroke="#151515" stroke-width="2"/><path d="M9 22V13H15V22" fill="#2823ee"/></svg><b data-i18n="hc4_t">Domotique</b><svg class="harr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="hdw"><span class="hd" data-i18n="hc4_d">Des modules pour piloter vos équipements à distance.</span></span><i class="hbar" aria-hidden="true"></i></a>
@@ -2049,7 +2050,7 @@ function setLang(l, silent){
   document.getElementById('lang-fr').classList.toggle('active', LANG==='fr');
   document.getElementById('lang-en').setAttribute('aria-pressed', String(LANG==='en'));
   document.getElementById('lang-fr').setAttribute('aria-pressed', String(LANG==='fr'));
-  const hsv=document.querySelector('.hsvc'); if(hsv) hsv.setAttribute('aria-label', LANG==='fr'?'Nos quatre services':'Our four services');
+  const hsv=document.querySelector('.hsvc'); if(hsv) hsv.setAttribute('aria-label', LANG==='fr'?'Mes services':'My services');
   if(LANG==='en') document.querySelector('input[name="_next"]').value='https://lagoffinerie.be/?sent=1&lang=en#contact';
   const fl = document.getElementById('f-lang'); if(fl) fl.value = LANG;
 
