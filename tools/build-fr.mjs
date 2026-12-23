@@ -48,6 +48,8 @@ const SITE = 'https://lagoffinerie.be/';
 const PAGES = ['index.html', 'work.html', 'about.html', 'websites.html', 'digital-strategy.html', 'ai-automation.html',  'home-automation.html',
   'mentions-legales.html', 'cgu.html', 'donnees-personnelles.html', 'cookies.html'];
 const CHECK = process.argv.includes('--check');
+/* A language whose home page film was replaced: raise its number, so that no browser keeps the old film or captions. */
+const FILM_CUT = { nl: '?v=2' };
 /* aria-labels written in the markup and translated only by code at run time (index.html's carousel, nav.js). */
 const ARIA = {
   'Language': 'Langue', 'Mobile navigation': 'Navigation mobile', 'My services': 'Mes services', 'La Goffinerie, the film': 'La Goffinerie, le film',
@@ -253,7 +255,7 @@ function build(file, src, problems, L='fr') {
   // 5. Render localized prices after inserting the translated keys.
   const r = renderPrices(L+'/' + file, out);
   for (const [msg, lines] of r.problems) problems.set(msg, lines);
-  return { out: r.out.replaceAll('/read/en/', '/read/'+L+'/').replace(/\/assets\/film-en\.(mp4|jpg|vtt)/g, '/assets/film-'+L+'.$1')
+  return { out: r.out.replaceAll('/read/en/', '/read/'+L+'/').replace(/\/assets\/film-en\.(mp4|jpg|vtt)/g, (m, ext) => '/assets/film-'+L+'.'+ext+(ext === 'jpg' ? '' : FILM_CUT[L] || ''))
     .replace('srclang="en" label="English"', `srclang="${L}" label="${nl ? 'Nederlands' : 'Français'}"`), missing: [...missing] };
 }
 

@@ -128,6 +128,6 @@ node tools/extra.mjs --check
 node tools/check-pages.mjs
 ```
 
-The home page film is `assets/film-{en,fr,nl}` (`.mp4` 1280 × 720 with its voice, `.jpg` poster taken at 3.6 s, `.vtt` captions); the English page names the `en` files and `tools/build-fr.mjs` swaps the language. A new cut needs new file names or a `?v=`, since browsers cache them.
+The home page film is `assets/film-{en,fr,nl}` (`.mp4` 1280 × 720 with its voice, `.jpg` poster taken at 3.6 s, `.vtt` captions); the English page names the `en` files and `tools/build-fr.mjs` swaps the language. When a film is replaced under the same name, raise its number in `FILM_CUT` there (for English, add `?v=` in `index.html`), since browsers cache them.
 
 The silent MP4 illustrations use fictional data. Keep their text equivalents near the videos. The five suggested weekdays in the contact form use Brussels time. A request requires confirmation. A real booking link can be configured through `BOOKING_URL` in the site configuration.
